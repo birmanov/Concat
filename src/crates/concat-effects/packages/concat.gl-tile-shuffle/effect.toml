@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TileShuffle.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-tile-shuffle"
+name = "Tile Shuffle"
+kind = "transition"
+category = "Slide"
+order = 522
+description = "The frame is cut into tiles that swap places in pairs, round after round along the rows then along the columns, one tile of each pair lifting to swing over the other with a soft shadow; each tile turns to the incoming image during one of its swaps, so the incoming picture arrives scrambled and the last rounds sort it out. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ReededGlass.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-reeded-glass"
+name = "Reeded Glass"
+kind = "transition"
+category = "Wipe"
+order = 415
+description = "A wide pane of reeded glass slides across the frame: behind its rounded vertical ribs the picture breaks into narrow, flipped and squeezed slices with faint color fringes, the outgoing image on the far side of the pane and the incoming one behind it, and where the pane has passed the incoming image is left clear. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

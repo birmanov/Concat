@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TripleMatch.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-triple-match"
+name = "Triple Match"
+kind = "transition"
+category = "Shapes"
+order = 532
+description = "The outgoing picture becomes a board of square tiles; groups of three tiles in a row flash and pop, the tiles above drop into the gaps with a little bounce and tiles of the incoming picture fall in from the top, round after round, until the board is all incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

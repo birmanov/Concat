@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Viewfinder.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-viewfinder"
+name = "Viewfinder"
+kind = "transition"
+category = "Creative"
+order = 553
+description = "Classic SLR camera viewfinder overlays appear as the central split-prism shifts out of alignment and snaps sharply into focus on the incoming image before the HUD fades away. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

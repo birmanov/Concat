@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (WaterfallWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-waterfall-wipe"
+name = "Waterfall Wipe"
+kind = "transition"
+category = "Shapes"
+order = 560
+description = "Blocks of the incoming image pour down from above the frame column after column, like a waterfall: in each column they fall one behind the other, land with a small bounce and stack up from the bottom, casting soft shadows on the outgoing image until the stack fills the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

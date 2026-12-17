@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FilmStrip.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-film-strip"
+name = "Film Strip"
+kind = "transition"
+category = "Glitch"
+order = 240
+description = "The picture slips like film in a projector gate: it shrinks to show the sprocket holes, the strip runs down with motion blur and a slight weave, then the incoming frame lands in place. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

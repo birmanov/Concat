@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Blueprint.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-blueprint"
+name = "Blueprint"
+kind = "transition"
+category = "Dissolve"
+order = 123
+description = "The outgoing picture turns into a blueprint, white outlines on deep blue drafting paper with a faint grid; its lines are erased patch by patch while the incoming picture's outlines are drafted in, then the incoming picture develops in full color out of its own plan. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

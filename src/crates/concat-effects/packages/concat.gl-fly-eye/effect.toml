@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FlyEye.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-fly-eye"
+name = "Fly Eye"
+kind = "transition"
+category = "Distort"
+order = 249
+description = "The image breaks into a fly's-eye grid of lenses with color separation. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

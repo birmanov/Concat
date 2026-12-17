@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (EuclidSquares.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-euclid-squares"
+name = "Euclid Squares"
+kind = "transition"
+category = "Shapes"
+order = 226
+description = "The outgoing image settles into a wall of flat squares, each rectangle filled with the largest squares that fit and the rest with smaller and smaller ones; as the corners glide, rows of tiny squares swell out of nothing, squares of the incoming image's colors open inside them, the smallest first, and they clear up into it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

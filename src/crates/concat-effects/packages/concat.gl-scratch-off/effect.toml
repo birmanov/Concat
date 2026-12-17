@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ScratchOff.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-scratch-off"
+name = "Scratch Off"
+kind = "transition"
+category = "Wipe"
+order = 433
+description = "Overlapping diagonal zig-zag strokes scrub across the outgoing image like a silver lottery scratch-off ticket, leaving brushed foil flakes along ragged edges as the incoming image is revealed. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

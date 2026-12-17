@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Jackhammer.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-jackhammer"
+name = "Jackhammer"
+kind = "transition"
+category = "Creative"
+order = 311
+description = "The outgoing picture is a plaster wall broken up with a jackhammer: blow after blow lands here and there, each one throws out a puff of dust and sends cracks running through the plaster, then the wall crumbles away in chunks around the hit, showing raw broken edges and the incoming picture behind, until the craters join and the last chunks fall. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

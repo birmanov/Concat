@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ColorWrap.glsl) by Yoni Maltsman @friendlyspinach.
+
+format = 2
+
+[effect]
+id = "concat.gl-color-wrap"
+name = "Color Wrap"
+kind = "transition"
+category = "Glitch"
+order = 170
+description = "Each color channel of the outgoing image is shifted and wraps around into psychedelic bands, while crossfading to the incoming image. By Yoni Maltsman @friendlyspinach, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

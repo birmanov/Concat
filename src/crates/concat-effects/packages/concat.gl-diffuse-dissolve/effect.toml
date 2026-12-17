@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DiffuseDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-diffuse-dissolve"
+name = "Diffuse Dissolve"
+kind = "transition"
+category = "Glitch"
+order = 199
+description = "The outgoing image diffuses into a shimmering, grainy haze, as if its pixels were scattered further and further from where they belong, and the incoming image condenses back out of the haze as they settle into place. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GoldenSpiral.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-golden-spiral"
+name = "Golden Spiral"
+kind = "transition"
+category = "Wipe"
+order = 274
+description = "Thin guide lines divide the outgoing image like a golden rectangle into ever smaller squares; a hand sweeps a quarter turn through the biggest one, then the next and the next, faster and faster into the eye of the spiral, revealing the incoming image and tracing the golden spiral behind it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

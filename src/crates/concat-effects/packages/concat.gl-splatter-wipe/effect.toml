@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SplatterWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-splatter-wipe"
+name = "Splatter Wipe"
+kind = "transition"
+category = "Wipe"
+order = 481
+description = "Splats of paint land one after another, each popping in with a spiky outline, flung droplets and a few drips running down, revealing the incoming image until they cover the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

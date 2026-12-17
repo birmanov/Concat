@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Bounce.glsl) by Adrian Purser.
+
+format = 2
+
+[effect]
+id = "concat.gl-bounce"
+name = "Bounce"
+kind = "transition"
+category = "Slide"
+order = 127
+description = "The outgoing image drops out of the frame with a few bounces, revealing the incoming one. By Adrian Purser, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

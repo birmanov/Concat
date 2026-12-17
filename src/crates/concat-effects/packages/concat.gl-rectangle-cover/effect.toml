@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (RectangleCover.glsl) by martiniti.
+
+format = 2
+
+[effect]
+id = "concat.gl-rectangle-cover"
+name = "Rectangle Cover"
+kind = "transition"
+category = "Shapes"
+order = 413
+description = "A rectangle grows from the center to cover the outgoing image, then shrinks to reveal the incoming one. By martiniti, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

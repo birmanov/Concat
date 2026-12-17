@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SlitScan.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-slit-scan"
+name = "Slit Scan"
+kind = "transition"
+category = "Wipe"
+order = 456
+description = "A bright vertical slit sweeps across the frame like classic slit-scan photography, freezing stretched time-ribbons of the outgoing image behind it while unrolling the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

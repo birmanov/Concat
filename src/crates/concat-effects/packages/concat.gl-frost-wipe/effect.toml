@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FrostWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-frost-wipe"
+name = "Frost Wipe"
+kind = "transition"
+category = "Creative"
+order = 254
+description = "Ice crystals grow in from the edges of the frame with feathery, branching fronts, frosting the outgoing image white and blurry until it is covered, then thaw back out to the edges on the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

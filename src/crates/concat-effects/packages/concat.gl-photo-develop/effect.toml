@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PhotoDevelop.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-photo-develop"
+name = "Photo Develop"
+kind = "transition"
+category = "Glitch"
+order = 378
+description = "The outgoing image washes out to a blank cream card, then the incoming image develops on it like an instant photo: shadows first, faint and tinted, then its contrast and colors come up and it settles. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

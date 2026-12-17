@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ShadowPlay.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-shadow-play"
+name = "Shadow Play"
+kind = "transition"
+category = "Light"
+order = 436
+description = "The incoming picture is a shadow caster between three colored lamps and the outgoing picture: its shadow arrives huge, blurred and split into colored fringes, shrinks and sharpens into one crisp gray shadow on the outgoing picture, then front light catches the caster and it lights up in color, bright parts first. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

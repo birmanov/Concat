@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (WindowBlinds.glsl) by Fabien Benetou.
+
+format = 2
+
+[effect]
+id = "concat.gl-window-blinds"
+name = "Window Blinds"
+kind = "transition"
+category = "Shapes"
+order = 571
+description = "A crossfade through horizontal window blinds. By Fabien Benetou, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

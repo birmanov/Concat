@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (WedgeWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-wedge-wipe"
+name = "Wedge Wipe"
+kind = "transition"
+category = "Wipe"
+order = 563
+description = "Two hands sweep away from each other around the center, opening a widening wedge that reveals the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Linkup.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-linkup"
+name = "Linkup"
+kind = "transition"
+category = "Shapes"
+order = 340
+description = "The outgoing image breaks into a board of dots in four of its inks; neighbors of the same ink reach out and join into pills, bends and big soft-cornered shapes; dot by dot they let go, shrink and come back in the incoming image's inks, join again and swell into the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LeafWipe.glsl) by @Flexi23.
+
+format = 2
+
+[effect]
+id = "concat.gl-leaf-wipe"
+name = "Leaf Wipe"
+kind = "transition"
+category = "Wipe"
+order = 326
+description = "A leaf shape grows from the center to reveal the incoming image. By @Flexi23, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

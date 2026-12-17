@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Curtains.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-curtains"
+name = "Curtains"
+kind = "transition"
+category = "3D"
+order = 189
+description = "The outgoing image parts in the middle like stage curtains, gathering into shaded folds as it is pulled to the sides. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

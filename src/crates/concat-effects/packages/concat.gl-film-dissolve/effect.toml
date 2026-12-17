@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FilmDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-film-dissolve"
+name = "Film Dissolve"
+kind = "transition"
+category = "Light"
+order = 238
+description = "A cross-dissolve blended in linear light, as light adds up on film: the frame keeps its brightness all the way through and the highlights of each image shine through the other. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

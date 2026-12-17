@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Coalesce.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-coalesce"
+name = "Coalesce"
+kind = "transition"
+category = "Distort"
+order = 161
+description = "The outgoing image's dark and light areas run together into two large flat masses of its own colors, edged by a band of their middle tone; the masses travel across the frame, merge and part, carrying their colors along, until they settle where the incoming image is dark and light and its shapes come out of them. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

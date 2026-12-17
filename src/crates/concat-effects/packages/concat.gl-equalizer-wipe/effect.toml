@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (EqualizerWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-equalizer-wipe"
+name = "Equalizer Wipe"
+kind = "transition"
+category = "Wipe"
+order = 225
+description = "The incoming image rises from the bottom of the frame in vertical bars that bounce up and down like an audio equalizer, lit in segments and each topped by a floating peak cap that falls back slowly, their average level climbing until they fill the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

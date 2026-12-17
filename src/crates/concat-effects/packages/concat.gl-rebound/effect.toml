@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Rebound.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-rebound"
+name = "Rebound"
+kind = "transition"
+category = "Shapes"
+order = 411
+description = "Thin grooves divide the outgoing picture into a wall of bricks; a glowing ball bounces around the frame and every brick it touches flashes and shrinks away onto the incoming picture, midway the ball splits in two to clear the wall faster, and the last bricks pop out together. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

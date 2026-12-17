@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LightStreaks.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-light-streaks"
+name = "Light Streaks"
+kind = "transition"
+category = "Light"
+order = 335
+description = "The highlights of the outgoing image flare into long horizontal (or vertical) lens streaks while it smears with motion blur; at the peak the incoming image takes over and its streaks shrink back into its highlights as it sharpens. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

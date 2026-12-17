@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Simmer.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-simmer"
+name = "Simmer"
+kind = "transition"
+category = "3D"
+order = 443
+description = "The outgoing picture comes to the boil like thick hot paint: glossy domes swell all over it and burst with a crater, a ring and a little jet, and each burst lets the incoming picture spill out and spread until the surface settles. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

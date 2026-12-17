@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Woodcut.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-woodcut"
+name = "Woodcut"
+kind = "transition"
+category = "Creative"
+order = 573
+description = "Carves the outgoing image into bold black-and-cream linocut gouge strokes following image contours, morphs into the incoming woodcut, and floods back with full color. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SplitSlideInOutHorizontal.glsl) by OllyOllyOlly.
+
+format = 2
+
+[effect]
+id = "concat.gl-split-slide-in-out-horizontal"
+name = "Split Slide In Out Horizontal"
+kind = "transition"
+category = "Slide"
+order = 485
+description = "The halves of both images slide horizontally in opposite directions, out and in at once. By OllyOllyOlly, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

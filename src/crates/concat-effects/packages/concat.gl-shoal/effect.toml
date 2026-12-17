@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Shoal.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-shoal"
+name = "Shoal"
+kind = "transition"
+category = "3D"
+order = 438
+description = "The outgoing picture turns out to be a dense shoal of silvery fish, every fish carrying its patch of it; startled, they dart, flash and turn round in a wave from the middle outward, and their other flank is the incoming picture, which swims still and smooths flat. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

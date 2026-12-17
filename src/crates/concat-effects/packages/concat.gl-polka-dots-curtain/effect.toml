@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PolkaDotsCurtain.glsl) by bobylito.
+
+format = 2
+
+[effect]
+id = "concat.gl-polka-dots-curtain"
+name = "Polka Dots Curtain"
+kind = "transition"
+category = "Shapes"
+order = 390
+description = "The incoming image appears through growing polka dots. By bobylito, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

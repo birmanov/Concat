@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FallOver.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-fall-over"
+name = "Fall Over"
+kind = "transition"
+category = "3D"
+order = 233
+description = "The outgoing image falls over backward, hinged on its bottom edge, revealing the incoming one behind it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

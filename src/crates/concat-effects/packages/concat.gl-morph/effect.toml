@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Morph.glsl) by paniq.
+
+format = 2
+
+[effect]
+id = "concat.gl-morph"
+name = "Morph"
+kind = "transition"
+category = "Distort"
+order = 352
+description = "A crossfade in which each image is displaced by the other's colors, like a morph. By paniq, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

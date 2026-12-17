@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ShoreWash.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-shore-wash"
+name = "Shore Wash"
+kind = "transition"
+category = "Wipe"
+order = 440
+description = "A thin sheet of water runs up over the outgoing image like the last of a wave on a beach, its lobed front edged with bubbly foam; it slows, stops just past the far edge and drains back, leaving the incoming image wet and glossy as it dries. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

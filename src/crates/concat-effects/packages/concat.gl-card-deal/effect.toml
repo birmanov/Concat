@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CardDeal.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-card-deal"
+name = "Card Deal"
+kind = "transition"
+category = "3D"
+order = 141
+description = "The incoming image is dealt onto the frame like a hand of cards: tile after tile is flicked from below the frame, spinning through the air with a lifting shadow, and slides to a stop in its place until the picture is complete. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

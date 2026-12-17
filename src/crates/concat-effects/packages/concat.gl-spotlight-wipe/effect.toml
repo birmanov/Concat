@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SpotlightWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-spotlight-wipe"
+name = "Spotlight Wipe"
+kind = "transition"
+category = "Wipe"
+order = 490
+description = "The stage lights go down on the outgoing image and a soft oval spotlight searches across it along a curved path, comes to rest and lights the incoming image inside it, then widens until the stage lights come back up on the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

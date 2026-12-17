@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Clapperboard.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-clapperboard"
+name = "Clapperboard"
+kind = "transition"
+category = "Creative"
+order = 155
+description = "A classic black-and-white diagonal-striped cinema clapperboard bar snaps shut from the top edge onto the bottom bar, triggering a crisp white sync flash at impact, and swings back open to reveal the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

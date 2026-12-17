@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Vaporize.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-vaporize"
+name = "Vaporize"
+kind = "transition"
+category = "Wipe"
+order = 548
+description = "The outgoing image goes up in smoke: from one side, the picture itself turns to vapour that rises over what is still intact, curls into wisps and pales as it thins out, revealing the incoming image underneath. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

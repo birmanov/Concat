@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Shatter.glsl) by lbl.
+
+format = 2
+
+[effect]
+id = "concat.gl-shatter"
+name = "Shatter"
+kind = "transition"
+category = "3D"
+order = 437
+description = "The outgoing image cracks like a pane of glass from an impact point, then its shards break loose from the impact outward, tumbling in 3D and falling away with gravity to reveal the incoming image behind. By lbl, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

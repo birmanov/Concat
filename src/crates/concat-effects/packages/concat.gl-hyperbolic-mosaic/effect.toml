@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (HyperbolicMosaic.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-hyperbolic-mosaic"
+name = "Hyperbolic Mosaic"
+kind = "transition"
+category = "Creative"
+order = 301
+description = "The camera pulls back and the outgoing image turns out to be one tile of a curved mosaic on a hyperbolic plane, six tiles meeting at every corner and shrinking endlessly toward a round rim, alternating between the two images; the mosaic glides one tile over and the camera pushes into the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

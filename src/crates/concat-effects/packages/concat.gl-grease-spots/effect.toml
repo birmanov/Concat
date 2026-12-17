@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GreaseSpots.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-grease-spots"
+name = "Grease Spots"
+kind = "transition"
+category = "Distort"
+order = 277
+description = "Oil drips onto the outgoing picture as if it were printed on a paper bag: each drop soaks in as a grease spot that spreads fast, then slower, with a fibrous damp fringe and a darker oil line, and the soaked paper turns translucent, showing the incoming picture lit from behind with the old print faintly on it, until the spots join and the print fades away. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

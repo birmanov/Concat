@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SquaresWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-squares-wipe"
+name = "Squares Wipe"
+kind = "transition"
+category = "Wipe"
+order = 491
+description = "Squares grow along a diagonal sweep to reveal the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

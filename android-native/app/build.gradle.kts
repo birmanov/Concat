@@ -25,6 +25,11 @@ val concatVersionCode: Int = concatVersion.substringBefore('-').split('.').map {
 // (-Pabis=arm64-v8a,x86_64 for an emulator on an x86_64 runner).
 val abis: List<String> = (findProperty("abis") as String? ?: "arm64-v8a").split(',').map { it.trim() }
 
+// A debug build to install beside the app already on a phone rather than
+// over it (-PidSuffix=.dev): another id, so its own data and folders, and
+// a name that says which is which. Without it a debug build is the app.
+val idSuffix: String? = (findProperty("idSuffix") as String?)?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "app.concat.editor"
     compileSdk = 35
@@ -43,9 +48,13 @@ android {
         // CI's emulator build only (-Psmoke=true): exports a pushed clip on
         // launch, see Smoke.kt. The APK that ships never carries it.
         buildConfigField("boolean", "SMOKE", (findProperty("smoke") == "true").toString())
+        manifestPlaceholders["appLabel"] = if (idSuffix != null) "Concat (dev)" else "Concat"
     }
 
     buildTypes {
+        debug {
+            if (idSuffix != null) applicationIdSuffix = idSuffix
+        }
         release {
             isMinifyEnabled = false
             // Signed with the debug key here; a release's APK is signed over
@@ -199,9 +208,46 @@ val concatLocales = tasks.register<ConcatLocales>("concatLocales") {
     outputDir.set(layout.buildDirectory.dir("generated/concatLocales/res"))
 }
 
+// The catalogue's previews: the cards and reels the desktop ships
+// (src/crates/concat/cards and reels, drawn on a real GPU by each
+// package's own shader and copied in by scripts/bundle-cards.sh), packed
+// as assets - previews/<id>.jpg and previews/<id>.reel.jpg - so a phone
+// shows the very pictures the desktop does, without drawing any. A
+// package with neither, such as one a user added, keeps its plain tile.
+abstract class ConcatPreviews : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val cards: ConfigurableFileCollection
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val reels: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun run() {
+        val out = outputDir.get().asFile.resolve("previews")
+        out.deleteRecursively()
+        out.mkdirs()
+        cards.asFileTree.matching { include("*.jpg") }.forEach { it.copyTo(out.resolve(it.name)) }
+        reels.asFileTree.matching { include("*.jpg") }.forEach {
+            it.copyTo(out.resolve("${it.nameWithoutExtension}.reel.jpg"))
+        }
+    }
+}
+
+val concatPreviews = tasks.register<ConcatPreviews>("concatPreviews") {
+    cards.from(rootProject.layout.projectDirectory.dir("../src/crates/concat/cards"))
+    reels.from(rootProject.layout.projectDirectory.dir("../src/crates/concat/reels"))
+    outputDir.set(layout.buildDirectory.dir("generated/concatPreviews/assets"))
+}
+
 androidComponents {
     onVariants { variant ->
         variant.sources.res?.addGeneratedSourceDirectory(concatLocales, ConcatLocales::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(concatPreviews, ConcatPreviews::outputDir)
     }
 }
 

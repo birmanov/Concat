@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (WhipPan.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-whip-pan"
+name = "Whip Pan"
+kind = "transition"
+category = "Slide"
+order = 564
+description = "A fast camera pan that streaks both images with motion blur, the incoming one arriving from the opposite side. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

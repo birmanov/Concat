@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (WaterWindow.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-water-window"
+name = "Water Window"
+kind = "transition"
+category = "Distort"
+order = 558
+description = "Seen from under water, the surface mirrors the outgoing picture everywhere except in a trembling round window where the light gets through, and there the whole incoming picture is crammed; waves tear the rim of the window into drifting islands as it widens until the surface is all open and calm. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

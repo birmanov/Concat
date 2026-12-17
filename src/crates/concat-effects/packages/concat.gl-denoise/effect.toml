@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Denoise.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-denoise"
+name = "Denoise"
+kind = "transition"
+category = "Glitch"
+order = 197
+description = "Colored grain rises over the outgoing image while its detail melts into soft blobs, like the first steps of an image generator; then the sampler runs backward and the incoming image is generated out of the noise, broad colored masses first and fine detail last. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

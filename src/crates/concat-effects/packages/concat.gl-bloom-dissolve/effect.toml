@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BloomDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-bloom-dissolve"
+name = "Bloom Dissolve"
+kind = "transition"
+category = "Light"
+order = 121
+description = "The highlights of the outgoing image blow out into a soft, wide glow that floods the frame; under it the incoming image takes over, then the glow subsides back into its highlights while the image stays sharp. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

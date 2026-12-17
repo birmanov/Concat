@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Snowflake.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-snowflake"
+name = "Snowflake"
+kind = "transition"
+category = "Shapes"
+order = 465
+description = "A six-armed paper snowflake is cut out of the outgoing picture: the rest of the sheet drops away around it, its punched holes fall out, and the snowflake, still made of the picture, hangs by a thin tab from the top edge, swings and turns, then tears loose and falls, revealing the incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

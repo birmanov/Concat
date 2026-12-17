@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SoapFilm.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-soap-film"
+name = "Soap Film"
+kind = "transition"
+category = "Distort"
+order = 468
+description = "The outgoing picture becomes a reflection on a soap film stretched across the frame: rainbow interference bands swirl over it in slow eddies that carry the reflection round with them, and as the film drains thin from the top it turns clear in patches, revealing the incoming picture behind it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Puzzle.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-puzzle"
+name = "Puzzle"
+kind = "transition"
+category = "Spin"
+order = 401
+description = "The image is cut into jigsaw puzzle pieces that lift one after another and fall away, revealing the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

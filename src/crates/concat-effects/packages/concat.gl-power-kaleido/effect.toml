@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PowerKaleido.glsl) by Boundless.
+
+format = 2
+
+[effect]
+id = "concat.gl-power-kaleido"
+name = "Power Kaleido"
+kind = "transition"
+category = "Distort"
+order = 394
+description = "The image folds into an animated kaleidoscope before revealing the incoming one. By Boundless, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

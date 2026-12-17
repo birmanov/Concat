@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Snap.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-snap"
+name = "Snap"
+kind = "transition"
+category = "Creative"
+order = 462
+description = "The outgoing image spans the frame like a plank held at its sides: it sags in the middle under its own weight, a jagged crack runs up from the bottom, and the two halves snap apart, swing down around their outer top corners and drop out of the frame, revealing the incoming image under their shadow. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

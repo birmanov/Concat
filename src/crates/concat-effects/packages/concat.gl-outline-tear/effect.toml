@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (OutlineTear.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-outline-tear"
+name = "Outline Tear"
+kind = "transition"
+category = "Creative"
+order = 364
+description = "The outgoing image tears across along its own strongest outline, such as a horizon, showing white paper fibers; the torn top is pulled up and the bottom drops down, casting soft shadows on the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

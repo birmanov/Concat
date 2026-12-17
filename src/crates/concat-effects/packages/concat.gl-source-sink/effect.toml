@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SourceSink.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-source-sink"
+name = "Source Sink"
+kind = "transition"
+category = "Creative"
+order = 470
+description = "The incoming image wells up from one point as a round bubble while the outgoing one streams away along curved field lines and drains into a second point, both pictures flowing like a field between two charges. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

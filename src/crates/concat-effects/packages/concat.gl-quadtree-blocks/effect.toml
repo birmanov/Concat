@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (QuadtreeBlocks.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-quadtree-blocks"
+name = "Quadtree Blocks"
+kind = "transition"
+category = "Light"
+order = 404
+description = "The outgoing image breaks into a quadtree of flat color blocks, small where it is detailed and large where it is plain; the blocks merge into a few big squares that change color one by one, then split again, finer and finer, into the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

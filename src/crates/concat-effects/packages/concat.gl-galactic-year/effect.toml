@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GalacticYear.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-galactic-year"
+name = "Galactic Year"
+kind = "transition"
+category = "Spin"
+order = 258
+description = "The outgoing picture turns into a leaning galaxy of its own colors, its heart setting off first and its rim last; the incoming picture is already in the bright heart and opens outward as every circle finishes its one full turn. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CubistSplit.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-cubist-split"
+name = "Cubist Split"
+kind = "transition"
+category = "Shapes"
+order = 186
+description = "Fractures the frame into overlapping angular Cubist planes tilted at shifting perspectives with warm and cool tonal facets before unifying into the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

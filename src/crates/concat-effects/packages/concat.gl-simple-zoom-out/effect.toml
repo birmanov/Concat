@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SimpleZoomOut.glsl) by Tianshuo.
+
+format = 2
+
+[effect]
+id = "concat.gl-simple-zoom-out"
+name = "Simple Zoom Out"
+kind = "transition"
+category = "Zoom"
+order = 446
+description = "The incoming image zooms out into place while fading in. By Tianshuo, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Grisaille.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-grisaille"
+name = "Grisaille"
+kind = "transition"
+category = "Distort"
+order = 279
+description = "A warm brown wash is brushed over the outgoing picture until it is a sepia monochrome; under the brush the monochrome turns into the incoming picture, then transparent color glazes are brushed on one hue at a time, warm colors first, then greens, then blues, until it is in full color. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

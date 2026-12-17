@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Streamgraph.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-streamgraph"
+name = "Streamgraph"
+kind = "transition"
+category = "Creative"
+order = 503
+description = "The outgoing picture turns into the stacked layers of an area chart: wavy streams of the incoming picture swell up between its layers and squeeze them thinner while the layer borders undulate like live data, until the incoming streams fill the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

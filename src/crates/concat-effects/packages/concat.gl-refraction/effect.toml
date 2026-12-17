@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Refraction.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-refraction"
+name = "Refraction"
+kind = "transition"
+category = "Light"
+order = 417
+description = "The frame is seen through flowing liquid glass that bends the outgoing image more and more, with rainbow fringes, flares up as the incoming image takes over, then calms down and clears. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

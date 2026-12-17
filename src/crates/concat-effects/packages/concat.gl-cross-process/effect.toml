@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CrossProcess.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-cross-process"
+name = "Cross Process"
+kind = "transition"
+category = "Glitch"
+order = 179
+description = "The picture takes on a cross-processed look with punchy reds and yellows and lifted blue shadows while its three dye layers develop the incoming picture out of step, red from the highlights down, blue from the shadows up and green from the midtones, before the curves relax. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

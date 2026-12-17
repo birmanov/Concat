@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CrossZoom.glsl) by rectalogic.
+
+format = 2
+
+[effect]
+id = "concat.gl-cross-zoom"
+name = "Cross Zoom"
+kind = "transition"
+category = "Zoom"
+order = 181
+description = "A crossfade through a strong zoom blur. By rectalogic, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

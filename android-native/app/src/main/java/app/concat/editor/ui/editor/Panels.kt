@@ -7,6 +7,9 @@ import androidx.compose.foundation.background
 import app.concat.editor.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +40,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -165,20 +170,24 @@ fun colourOf(hex: String): Color = try {
 @Composable
 fun TextPanel(
     existing: Clip?,
-    onSave: (content: String, size: Double, colour: String, weight: Double) -> Unit,
+    onSave: (content: String, size: Double, colour: String, weight: Double, look: Library.TextLook?) -> Unit,
     onClose: () -> Unit,
     caption: Boolean = false,
 ) {
+    val context = LocalContext.current
     val style = existing?.text
     var content by remember(existing?.id) { mutableStateOf(style?.optString("content") ?: "") }
     // The document's size is a fraction of the frame's height.
     var size by remember(existing?.id) { mutableFloatStateOf((style?.optDouble("fontSize", 0.07) ?: 0.07).toFloat()) }
     var colour by remember(existing?.id) { mutableStateOf(style?.optString("color", "#ffffff") ?: "#ffffff") }
     var weight by remember(existing?.id) { mutableStateOf(style?.optDouble("fontWeight", 700.0) ?: 700.0) }
+    // A built-in look picked here: its whole style under the words, size, colour and weight.
+    var look by remember(existing?.id) { mutableStateOf<Library.TextLook?>(null) }
+    val looks = remember { Library.textLooks(context) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(existing?.id) { if (existing == null) focus.requestFocus() }
     fun save() {
-        if (content.isNotBlank()) onSave(content.trim(), size.toDouble(), colour, weight)
+        if (content.isNotBlank()) onSave(content.trim(), size.toDouble(), colour, weight, look)
         onClose()
     }
 
@@ -202,6 +211,19 @@ fun TextPanel(
                 }
             },
         )
+        if (looks.isNotEmpty()) {
+            PanelLabel(stringResource(R.string.phoneText_styles))
+            LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                items(looks, key = { it.id }) { item ->
+                    TextLookCard(item, picked = look?.id == item.id) {
+                        look = item
+                        size = item.style.optDouble("fontSize", size.toDouble()).toFloat()
+                        colour = item.style.optString("color", "#ffffff")
+                        weight = item.style.optDouble("fontWeight", 700.0)
+                    }
+                }
+            }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             ChoiceChip(stringResource(R.string.textPanel_regular), selected = weight < 600, onClick = { weight = 400.0 })
             ChoiceChip(stringResource(R.string.textPanel_bold), selected = weight >= 600 && weight < 800, onClick = { weight = 700.0 })
@@ -220,6 +242,24 @@ fun TextPanel(
                         .clickable { colour = hex },
                 )
             }
+        }
+    }
+}
+
+/** A built-in text look's card: its sample painted by concat-text, ringed when picked. */
+@Composable
+private fun TextLookCard(look: Library.TextLook, picked: Boolean, onClick: () -> Unit) {
+    val card = rememberPreview(look.card)
+    Box(
+        Modifier.size(width = 104.dp, height = 58.dp).clip(RoundedCornerShape(Radii.md)).background(ConcatColors.raised)
+            .border(if (picked) 2.dp else 0.dp, if (picked) ConcatColors.accent else Color.Transparent, RoundedCornerShape(Radii.md))
+            .clickable(onClickLabel = stringResource(R.string.phoneText_style, look.name), onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (card != null) {
+            Image(card, contentDescription = look.name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else {
+            Text(look.name, style = ConcatType.caption, color = ConcatColors.fg, maxLines = 1)
         }
     }
 }
@@ -255,6 +295,7 @@ fun PackagePanel(
         }
     }.orEmpty()
     val applied = links.map { it.third.id }.toSet()
+    val clock = rememberReelClock()
 
     ToolPanel(
         stringResource(shelf.title),
@@ -290,6 +331,8 @@ fun PackagePanel(
                     tint = tileColour(pkg),
                     selected = pkg.id in applied,
                     enabled = clip != null || shelf == Shelf.Transitions,
+                    previewId = pkg.id,
+                    clock = clock,
                 ) { editor.applyPackage(pkg.kind, pkg.id, pkg.name) }
             }
         }
@@ -332,21 +375,49 @@ private fun LinkStrength(
     }
 }
 
-/** A flat tile until the engine draws each package on the clip's own frame (#914). */
+/** The ground a tile shows under its preview, and alone for a package the APK has none of. */
 @Suppress("UNUSED_PARAMETER")
 private fun tileColour(pkg: PackageInfo): Brush = SolidColor(ConcatColors.launchRaised)
 
+/**
+ * A tile of the row: the package's reel playing (see [Previews]), else
+ * its card, else the plain ground; [previewId] null for "None".
+ */
 @Composable
-private fun PackageTileSmall(name: String, tint: Brush?, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+private fun PackageTileSmall(
+    name: String,
+    tint: Brush?,
+    selected: Boolean,
+    enabled: Boolean,
+    previewId: String? = null,
+    clock: androidx.compose.runtime.State<Long>? = null,
+    onClick: () -> Unit,
+) {
+    val card = previewId?.let { rememberPreview(Previews.card(it)) }
+    val reel = previewId?.let { rememberPreview(Previews.reel(it)) }
     Column(Modifier.width(64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         val shape = RoundedCornerShape(Radii.md)
         Box(
             Modifier.size(64.dp).clip(shape)
                 .then(if (tint != null) Modifier.background(tint) else Modifier.background(ConcatColors.raised))
+                .alpha(if (enabled || tint == null) 1f else 0.45f)
                 .border(if (selected) 2.dp else 0.dp, if (selected) ConcatColors.accent else Color.Transparent, shape)
                 .clickable(enabled = enabled, onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {
+            when {
+                reel != null && clock != null -> ReelPicture(reel, clock)
+                card != null -> androidx.compose.foundation.Image(
+                    card,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                )
+            }
+            if (selected && tint != null) {
+                // The border sits under the picture once there is one; drawn again on top.
+                Box(Modifier.fillMaxSize().border(2.dp, ConcatColors.accent, shape))
+            }
             if (tint == null) {
                 ConcatIcon(ConcatIcons.EyeOff, tint = ConcatColors.fgMuted, size = 22.dp)
             } else if (selected) {

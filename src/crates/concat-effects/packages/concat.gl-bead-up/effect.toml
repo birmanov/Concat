@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BeadUp.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-bead-up"
+name = "Bead Up"
+kind = "transition"
+category = "Distort"
+order = 113
+description = "The outgoing image is a thin film of liquid on glass that pulls itself apart like water on a waxed surface: dry holes open and grow with glossy rolled rims, meet in a web of ridges, the ridges break into round beads that magnify the picture, and the beads dry up over the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

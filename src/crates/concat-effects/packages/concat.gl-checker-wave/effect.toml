@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CheckerWave.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-checker-wave"
+name = "Checker Wave"
+kind = "transition"
+category = "3D"
+order = 147
+description = "An undulating 3D op-art checkerboard flag ripples across the frame with wave shading as light squares open onto the incoming image and swell with the wave until they merge. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

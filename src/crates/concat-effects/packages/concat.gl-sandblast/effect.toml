@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Sandblast.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-sandblast"
+name = "Sandblast"
+kind = "transition"
+category = "Wipe"
+order = 431
+description = "A jet of sand blasts across the outgoing picture in gusty streams: where the grains hit, the paint frosts to a pale scratched matte, then pits open and widen until they join, baring the incoming picture, which the jet leaves clean as it dies down. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Photocopy.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-photocopy"
+name = "Photocopy"
+kind = "transition"
+category = "Creative"
+order = 379
+description = "The outgoing image is photocopied again and again on a beat, each copy flashing out more skewed, shrunk and crushed to grainy black-and-white toner with dust and dark lid borders; at the worst copy it has become the incoming image, whose copies then come back cleaner until it is the original. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

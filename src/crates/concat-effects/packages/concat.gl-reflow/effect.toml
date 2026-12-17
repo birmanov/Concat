@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Reflow.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-reflow"
+name = "Reflow"
+kind = "transition"
+category = "Wipe"
+order = 416
+description = "The outgoing image behaves like a paragraph in a text box that narrows from the right: thin gaps open between its lines and each row wraps its end onto the next line, while beside it the incoming image grows from fragments of its own top rows and unwraps back into one image as its box widens to the full frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

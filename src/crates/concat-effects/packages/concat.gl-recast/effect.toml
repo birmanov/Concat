@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Recast.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-recast"
+name = "Recast"
+kind = "transition"
+category = "Distort"
+order = 412
+description = "The outgoing picture's own colors move to redraw the incoming one, each point finding the color around it that best matches what it must become; then the colors turn true. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

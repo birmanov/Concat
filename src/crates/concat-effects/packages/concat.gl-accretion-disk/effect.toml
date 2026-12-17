@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (AccretionDisk.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-accretion-disk"
+name = "Accretion Disk"
+kind = "transition"
+category = "3D"
+order = 101
+description = "A black hole opens in the outgoing picture and shears it into a glowing disk of its own colors; the camera swings down to the edge of the disk, whose far side is seen bent up over the dark shadow, with the incoming picture as the sky warped all around; the disk is swallowed, the hole evaporates and the sky straightens out. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

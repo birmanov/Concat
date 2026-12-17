@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (HeatHaze.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-heat-haze"
+name = "Heat Haze"
+kind = "transition"
+category = "Glitch"
+order = 285
+description = "Shimmering heat waves rise through the frame, strongest at the bottom, making the outgoing image wobble like the air over hot asphalt; the incoming image shows through the haze and settles as it calms. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

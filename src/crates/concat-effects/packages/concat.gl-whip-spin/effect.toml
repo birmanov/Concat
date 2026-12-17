@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (WhipSpin.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-whip-spin"
+name = "Whip Spin"
+kind = "transition"
+category = "Spin"
+order = 565
+description = "The camera rolls faster and faster around the center of the frame, streaking the outgoing image in a spin blur, then the incoming one takes over mid-spin and slows to a stop. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

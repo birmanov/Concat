@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BookFlip.glsl) by hong.
+
+format = 2
+
+[effect]
+id = "concat.gl-book-flip"
+name = "Book Flip"
+kind = "transition"
+category = "3D"
+order = 125
+description = "The right half of the outgoing image is a book page that turns over from right to left on the spine at the middle of the frame, curling near its free edge, its back bringing the left half of the incoming image. By hong, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

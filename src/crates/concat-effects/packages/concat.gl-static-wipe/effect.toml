@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (StaticWipe.glsl) by Ben Lucas.
+
+format = 2
+
+[effect]
+id = "concat.gl-static-wipe"
+name = "Static Wipe"
+kind = "transition"
+category = "Wipe"
+order = 496
+description = "A wipe from top to bottom with a band of TV static at its edge. By Ben Lucas, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

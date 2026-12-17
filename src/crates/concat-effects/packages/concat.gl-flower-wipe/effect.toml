@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FlowerWipe.glsl) by Fernando Kuteken.
+
+format = 2
+
+[effect]
+id = "concat.gl-flower-wipe"
+name = "Flower Wipe"
+kind = "transition"
+category = "Wipe"
+order = 247
+description = "A flower shape with several petals grows to reveal the incoming image. By Fernando Kuteken, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

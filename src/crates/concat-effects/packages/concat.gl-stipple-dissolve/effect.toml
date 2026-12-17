@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (StippleDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-stipple-dissolve"
+name = "Stipple Dissolve"
+kind = "transition"
+category = "Dissolve"
+order = 500
+description = "Breaks the image down into fine pen-and-ink stipple dots on warm paper that scatter and regroup into the incoming image's stippling before full tone fills back in. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

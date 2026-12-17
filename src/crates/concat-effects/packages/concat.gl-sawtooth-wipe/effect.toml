@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SawtoothWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-sawtooth-wipe"
+name = "Sawtooth Wipe"
+kind = "transition"
+category = "Wipe"
+order = 432
+description = "A wipe whose edge is a row of sharp, regular triangular teeth sweeps across the frame, or two toothed edges that start interlocked part from the middle like jaws opening. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

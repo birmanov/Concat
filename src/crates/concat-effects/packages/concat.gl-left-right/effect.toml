@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LeftRight.glsl) by zhmy.
+
+format = 2
+
+[effect]
+id = "concat.gl-left-right"
+name = "Left Right"
+kind = "transition"
+category = "Slide"
+order = 328
+description = "The outgoing image shrinks away to the left while the incoming one slides in from the right. By zhmy, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

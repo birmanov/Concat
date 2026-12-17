@@ -34,3 +34,21 @@ for card in "$from"/*-????????????????.jpg; do
   count=$((count + 1))
 done
 echo "bundled $count cards into $out ($(du -sh "$out" | cut -f1))"
+
+# The reels beside them: <package id>-reel-<print>.jpg, sixteen pictures of
+# the package at work in one strip, into src/crates/concat/reels/<id>.jpg.
+# The desktop draws its own; the Android app has none of its own and packs
+# these as assets (android-native/app/build.gradle.kts, concatPreviews).
+reels="$root/src/crates/concat/reels"
+mkdir -p "$reels"
+rm -f "$reels"/*.jpg
+count=0
+for reel in "$from"/*-reel-????????????????.jpg; do
+  [ -f "$reel" ] || continue
+  name="$(basename "$reel")"
+  id="${name%-reel-*}"
+  [ -d "$root/src/crates/concat-effects/packages/$id" ] || continue
+  cp "$reel" "$reels/$id.jpg"
+  count=$((count + 1))
+done
+echo "bundled $count reels into $reels ($(du -sh "$reels" | cut -f1))"

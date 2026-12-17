@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (RoughToFine.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-rough-to-fine"
+name = "Rough To Fine"
+kind = "transition"
+category = "Shapes"
+order = 427
+description = "Huge flat tilted squares in the incoming image's colors slap over the frame, then smaller ones tilted another way, and smaller still, layer on layer, until the heap of squares turns out to be the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BrushWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-brush-wipe"
+name = "Brush Wipe"
+kind = "transition"
+category = "Wipe"
+order = 133
+description = "A few broad brush strokes sweep across the frame in turn, back and forth, painting in the incoming image with streaky bristle edges and dry, ragged ends. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

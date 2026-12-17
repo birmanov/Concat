@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CornerPin.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-corner-pin"
+name = "Corner Pin"
+kind = "transition"
+category = "Creative"
+order = 175
+description = "The incoming image appears as a small card in the middle of the frame, then its corners are pinned out to the corners of the frame one after another, each snapping into place with a springy overshoot that skews the card in perspective, until it lies flat over the whole frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

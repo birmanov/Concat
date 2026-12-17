@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (StretchSlide.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-stretch-slide"
+name = "Stretch Slide"
+kind = "transition"
+category = "Slide"
+order = 504
+description = "The outgoing image stretches out long as it shoots away to one side, pulling in the incoming one squashed behind it, which overshoots and springs back to its shape. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

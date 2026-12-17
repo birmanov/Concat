@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SpiralBlockWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-spiral-block-wipe"
+name = "Spiral Block Wipe"
+kind = "transition"
+category = "Wipe"
+order = 478
+description = "Square blocks switch to the incoming image one after another along a rectangular spiral, from the border inward or from the center outward. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

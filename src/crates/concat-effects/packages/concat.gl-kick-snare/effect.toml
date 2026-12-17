@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (KickSnare.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-kick-snare"
+name = "Kick Snare"
+kind = "transition"
+category = "Zoom"
+order = 317
+description = "The change lands on two beats: the first punch swaps only the light and color masses, so the outgoing picture's details stand drawn over the incoming one's blurred colors; the second snaps the details over too. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

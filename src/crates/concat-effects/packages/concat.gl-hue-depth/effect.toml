@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (HueDepth.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-hue-depth"
+name = "Hue Depth"
+kind = "transition"
+category = "Light"
+order = 300
+description = "The outgoing picture's colors are read as depth, reds and oranges nearest, greens farther and blues farthest, and the camera flies forward into it: each color swells and leaves in its turn, warm parts first, holes opening from the middle of the view, and the blues go last onto the incoming picture, which draws closer behind them. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

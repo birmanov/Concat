@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SnowballFight.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-snowball-fight"
+name = "Snowball Fight"
+kind = "transition"
+category = "Creative"
+order = 464
+description = "Snowballs are thrown at the outgoing picture from behind the viewer: each one shrinks onto its target, bursts into a ragged white pack with a puff of powder, clings and creeps for a moment, then drops off and crumbles away, leaving the incoming picture underneath, darker and wet where the snow was until it dries. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

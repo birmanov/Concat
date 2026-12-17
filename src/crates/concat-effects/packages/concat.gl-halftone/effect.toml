@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Halftone.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-halftone"
+name = "Halftone"
+kind = "transition"
+category = "Glitch"
+order = 280
+description = "The image breaks into printed halftone dots whose size follows its shades, the dots reshape into the incoming image, then merge back into it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

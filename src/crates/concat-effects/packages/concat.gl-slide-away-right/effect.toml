@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SlideAwayRight.glsl) by lizhongjian.
+
+format = 2
+
+[effect]
+id = "concat.gl-slide-away-right"
+name = "Slide Away Right"
+kind = "transition"
+category = "Slide"
+order = 451
+description = "The outgoing image slides to the right, uncovering a crossfade to the incoming one. By lizhongjian, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

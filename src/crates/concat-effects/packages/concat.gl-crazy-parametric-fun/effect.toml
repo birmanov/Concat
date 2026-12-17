@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CrazyParametricFun.glsl) by mandubian.
+
+format = 2
+
+[effect]
+id = "concat.gl-crazy-parametric-fun"
+name = "Crazy Parametric Fun"
+kind = "transition"
+category = "Distort"
+order = 178
+description = "The outgoing image is pulled along a parametric curve into a psychedelic swirl. By mandubian, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

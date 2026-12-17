@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (XorWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-xor-wipe"
+name = "Xor Wipe"
+kind = "transition"
+category = "Wipe"
+order = 577
+description = "Discs grow one after another from five points across the frame and every disc edge flips what it passes over, so crescents and lenses of the two images alternate until the last disc sweeps the frame onto the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

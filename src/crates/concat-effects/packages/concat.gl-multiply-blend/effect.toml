@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (MultiplyBlend.glsl) by Fernando Kuteken.
+
+format = 2
+
+[effect]
+id = "concat.gl-multiply-blend"
+name = "Multiply Blend"
+kind = "transition"
+category = "Dissolve"
+order = 355
+description = "A crossfade through the multiplied blend of both images. By Fernando Kuteken, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LensWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-lens-wipe"
+name = "Lens Wipe"
+kind = "transition"
+category = "Wipe"
+order = 331
+description = "A round glass lens grows from a point over the outgoing image, casting a soft shadow on it, and shows the incoming image magnified through it, with a bright bevelled rim and faint color fringes; as the lens fills the frame the magnification relaxes until the incoming image lies flat. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

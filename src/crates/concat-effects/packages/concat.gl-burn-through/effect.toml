@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BurnThrough.glsl) by liubailin2020@gmail.com.
+
+format = 2
+
+[effect]
+id = "concat.gl-burn-through"
+name = "Burn Through"
+kind = "transition"
+category = "Glitch"
+order = 136
+description = "The outgoing image burns away in noisy, glowing patches. By liubailin2020@gmail.com, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

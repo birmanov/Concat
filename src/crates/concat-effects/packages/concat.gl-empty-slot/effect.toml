@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (EmptySlot.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-empty-slot"
+name = "Empty Slot"
+kind = "transition"
+category = "Slide"
+order = 224
+description = "The picture becomes a sliding tile puzzle: one tile is lifted out, the empty slot wanders through the grid as each neighbouring tile slides into it and turns over to show its part of the incoming picture, then the missing tile drops back in. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

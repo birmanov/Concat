@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LayoutGrid.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-layout-grid"
+name = "Layout Grid"
+kind = "transition"
+category = "Slide"
+order = 325
+description = "The frame splits into an asymmetric magazine grid as paper gutters open between the panels; panel after panel in reading order, the incoming image pushes the outgoing one out of its panel from a different side, a colored accent band between them, then the gutters close over the full incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

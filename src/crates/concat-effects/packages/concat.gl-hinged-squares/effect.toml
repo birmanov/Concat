@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (HingedSquares.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-hinged-squares"
+name = "Hinged Squares"
+kind = "transition"
+category = "Spin"
+order = 291
+description = "The image is cut into squares that turn in alternate directions while staying hinged at their corners, so the sheet opens into a checkerboard of diamonds showing the incoming image; those diamonds then turn back into place and close the sheet. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DefocusBlur.glsl) by Sergey Kosarevsky.
+
+format = 2
+
+[effect]
+id = "concat.gl-defocus-blur"
+name = "Defocus Blur"
+kind = "transition"
+category = "Dissolve"
+order = 195
+description = "A crossfade through an out-of-focus blur. By Sergey Kosarevsky, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

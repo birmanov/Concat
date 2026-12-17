@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (WhipTilt.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-whip-tilt"
+name = "Whip Tilt"
+kind = "transition"
+category = "3D"
+order = 566
+description = "The camera tilts fast from the outgoing image to the incoming one, set edge to edge at an angle above it, streaking both in perspective with a vertical motion blur. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

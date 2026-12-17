@@ -4,6 +4,16 @@
 package app.concat.editor.ui.editor
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import android.content.Context
 import androidx.annotation.StringRes
@@ -17,9 +27,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -67,20 +74,56 @@ private val LOOKS = mapOf(
 fun stickerName(context: Context, card: ShapeCard): String = LOOKS[card.id]?.label?.let(context::getString) ?: card.id
 
 /**
- * The Stickers page: every card the engine offers (`shapes.list`), in its
- * order. A tap lays the figure at the playhead over the picture, on the
- * first free lane above it, and selects it.
+ * The Stickers page: a row of shelves - the engine's figures
+ * (`shapes.list`) first, then the picture stickers the APK carries
+ * ([Library.stickers]) - over a grid of the shelf's stickers. A figure is
+ * laid at the playhead as a shape clip; a picture as an image on a new lane
+ * on top, a third of the frame wide. Either way it is selected.
  */
 @Composable
-fun StickersPanel(cards: List<ShapeCard>, onPick: (ShapeCard) -> Unit, onClose: () -> Unit) {
-    ToolPanel(stringResource(R.string.mediaPane_stickers), onClose = onClose, onConfirm = onClose) {
-        if (cards.isEmpty()) {
-            PanelLabel(stringResource(R.string.phoneStickers_none))
-            return@ToolPanel
+fun StickersPanel(
+    cards: List<ShapeCard>,
+    onPick: (ShapeCard) -> Unit,
+    onPickPicture: (Library.Sticker) -> Unit,
+    onClose: () -> Unit,
+) {
+    val context = LocalContext.current
+    val shelves = remember { Library.stickers(context) }
+    var shelf by rememberSaveable { mutableStateOf(if (shelves.isNotEmpty()) shelves.first().id else SHAPES) }
+    ToolPanel(stringResource(R.string.mediaPane_stickers), onClose = onClose, onConfirm = onClose, scroll = false) {
+        val names = listOf(SHAPES) + shelves.map { it.id }
+        val shapesName = stringResource(R.string.phoneStickers_shapes)
+        ChoiceChips(names, shelf, { id -> if (id == SHAPES) shapesName else shelves.first { it.id == id }.name }) { shelf = it }
+        val grid = Modifier.fillMaxWidth().height(232.dp).padding(top = Spacing.xs)
+        if (shelf == SHAPES) {
+            if (cards.isEmpty()) {
+                PanelLabel(stringResource(R.string.phoneStickers_none))
+                return@ToolPanel
+            }
+            LazyVerticalGrid(GridCells.Adaptive(64.dp), grid, horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                items(cards, key = { it.id }) { card -> StickerCard(card) { onPick(card) } }
+            }
+        } else {
+            val items = shelves.firstOrNull { it.id == shelf }?.items.orEmpty()
+            LazyVerticalGrid(GridCells.Adaptive(56.dp), grid, horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                items(items, key = { it.asset }) { sticker -> PictureSticker(sticker) { onPickPicture(sticker) } }
+            }
         }
-        LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            items(cards, key = { it.id }) { card -> StickerCard(card) { onPick(card) } }
-        }
+    }
+}
+
+private const val SHAPES = "shapes"
+
+@Composable
+private fun PictureSticker(sticker: Library.Sticker, onClick: () -> Unit) {
+    val picture = rememberStickerThumb(sticker.asset)
+    Box(
+        Modifier.size(56.dp).clip(RoundedCornerShape(Radii.md)).background(ConcatColors.raised)
+            .clickable(onClickLabel = stringResource(R.string.phoneStickers_add, sticker.char), onClick = onClick)
+            .padding(6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (picture != null) Image(picture, contentDescription = sticker.char, modifier = Modifier.fillMaxSize())
     }
 }
 
@@ -88,9 +131,11 @@ fun StickersPanel(cards: List<ShapeCard>, onPick: (ShapeCard) -> Unit, onClose: 
 private fun StickerCard(card: ShapeCard, onClick: () -> Unit) {
     val look = LOOKS[card.id]
     val path = remember(card.id) { look?.let { PathParser().parsePathString(it.path).toPath() } }
-    val tint = ConcatColors.fg
+    val accent = ConcatColors.accent
+    // A line or an arrow has no inside: it is drawn as the stroke it is.
+    val outline = card.id == "line" || card.id == "arrow" || card.id == "double-arrow" || card.id == "ring"
     Column(
-        Modifier.width(64.dp).clip(RoundedCornerShape(Radii.md)).clickable(onClickLabel = stringResource(R.string.phoneStickers_add, stickerName(LocalContext.current, card)), onClick = onClick)
+        Modifier.clip(RoundedCornerShape(Radii.md)).clickable(onClickLabel = stringResource(R.string.phoneStickers_add, stickerName(LocalContext.current, card)), onClick = onClick)
             .padding(Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -99,10 +144,14 @@ private fun StickerCard(card: ShapeCard, onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             if (path != null) {
-                Canvas(Modifier.size(30.dp)) {
+                Canvas(Modifier.size(34.dp)) {
                     // The paths are drawn on a 24-unit square, as an icon is.
                     scale(size.width / 24f, size.height / 24f, pivot = androidx.compose.ui.geometry.Offset.Zero) {
-                        drawPath(path, tint, style = Stroke(width = 1.8f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        if (outline) {
+                            drawPath(path, accent, style = Stroke(width = 2.4f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        } else {
+                            drawPath(path, accent)
+                        }
                     }
                 }
             }

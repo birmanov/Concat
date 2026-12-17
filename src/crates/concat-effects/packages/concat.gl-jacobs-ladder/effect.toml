@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (JacobsLadder.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-jacobs-ladder"
+name = "Jacobs Ladder"
+kind = "transition"
+category = "Wipe"
+order = 312
+description = "A writhing electric arc buzzes between the two sides of the frame and climbs the picture like on a Jacob's ladder, bowing upward as the hot air carries it and making the air shimmer above it; behind it the incoming picture shows through a fading violet afterglow, until the arc runs off the top. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

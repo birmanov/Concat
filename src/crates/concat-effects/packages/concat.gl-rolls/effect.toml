@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Rolls.glsl) by Mark Craig.
+
+format = 2
+
+[effect]
+id = "concat.gl-rolls"
+name = "Rolls"
+kind = "transition"
+category = "Spin"
+order = 424
+description = "The outgoing image rolls away around a corner, revealing the incoming one. By Mark Craig, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

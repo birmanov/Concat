@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ZoomWipeRight.glsl) by Handk.
+
+format = 2
+
+[effect]
+id = "concat.gl-zoom-wipe-right"
+name = "Zoom Wipe Right"
+kind = "transition"
+category = "Wipe"
+order = 581
+description = "Zooms into the outgoing image, then the incoming one wipes in from left to right. By Handk, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

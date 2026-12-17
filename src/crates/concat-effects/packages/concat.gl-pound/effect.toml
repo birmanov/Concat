@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Pound.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-pound"
+name = "Pound"
+kind = "transition"
+category = "Distort"
+order = 393
+description = "Blow after blow lands on the outgoing picture as if pounding dough thin: each blow jolts the frame and spreads the picture outward from where it hit, the spread stays, and where it has been beaten thinnest it tears into lacy pores that stretch with it and open onto the incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

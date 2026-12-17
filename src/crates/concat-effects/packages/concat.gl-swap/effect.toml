@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Swap.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-swap"
+name = "Swap"
+kind = "transition"
+category = "3D"
+order = 510
+description = "The two images swap places in 3D, with a floor reflection. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

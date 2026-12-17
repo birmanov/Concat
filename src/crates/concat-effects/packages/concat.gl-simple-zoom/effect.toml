@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SimpleZoom.glsl) by 0gust1.
+
+format = 2
+
+[effect]
+id = "concat.gl-simple-zoom"
+name = "Simple Zoom"
+kind = "transition"
+category = "Zoom"
+order = 445
+description = "Zooms into the outgoing image, then fades to the incoming one. By 0gust1, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

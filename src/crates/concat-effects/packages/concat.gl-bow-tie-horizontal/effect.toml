@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BowTieHorizontal.glsl) by huynx.
+
+format = 2
+
+[effect]
+id = "concat.gl-bow-tie-horizontal"
+name = "Bow Tie Horizontal"
+kind = "transition"
+category = "Wipe"
+order = 129
+description = "Two triangles grow from the left and right edges into a bow tie that reveals the incoming image. By huynx, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

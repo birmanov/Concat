@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TangentMotionBlur.glsl) by chenkai.
+
+format = 2
+
+[effect]
+id = "concat.gl-tangent-motion-blur"
+name = "Tangent Motion Blur"
+kind = "transition"
+category = "Slide"
+order = 515
+description = "The outgoing image is flung away along a curve with motion blur. By chenkai, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

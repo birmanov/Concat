@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Fade.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-fade"
+name = "Fade"
+kind = "transition"
+category = "Dissolve"
+order = 229
+description = "A linear crossfade between the two images. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

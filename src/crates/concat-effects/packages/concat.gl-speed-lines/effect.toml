@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SpeedLines.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-speed-lines"
+name = "Speed Lines"
+kind = "transition"
+category = "Zoom"
+order = 475
+description = "Comic-style speed lines shoot in from the edges of the frame toward a focus point as the outgoing image punches in; at the peak it cuts to the incoming image, which settles back as the lines retract to the edges. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

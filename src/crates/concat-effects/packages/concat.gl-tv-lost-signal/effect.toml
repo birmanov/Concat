@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TvLostSignal.glsl) by mernking (gitlab.com/Godswork).
+
+format = 2
+
+[effect]
+id = "concat.gl-tv-lost-signal"
+name = "Tv Lost Signal"
+kind = "transition"
+category = "Glitch"
+order = 536
+description = "A crossfade with drifting tracking lines and tearing, like a TV losing its signal. By mernking (gitlab.com/Godswork), gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

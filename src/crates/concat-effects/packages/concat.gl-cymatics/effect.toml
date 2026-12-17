@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Cymatics.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-cymatics"
+name = "Cymatics"
+kind = "transition"
+category = "Wipe"
+order = 192
+description = "The outgoing image is a layer of sand on a vibrating plate: it shivers, then runs together into the symmetric lines of a sound figure, uncovering the incoming image beneath as the plate, before the lines thin out and their grains hop off. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

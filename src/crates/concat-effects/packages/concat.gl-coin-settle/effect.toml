@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CoinSettle.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-coin-settle"
+name = "Coin Settle"
+kind = "transition"
+category = "3D"
+order = 163
+description = "The incoming image settles onto the outgoing one like a spun coin coming to rest: it starts standing on its edge, then leans over while its lifted side whirls around faster and faster with a sweeping shadow, rocking on its corners in a quickening rattle, until it drops flat and still over the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

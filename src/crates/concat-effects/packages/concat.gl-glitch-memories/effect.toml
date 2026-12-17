@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GlitchMemories.glsl) by Gunnar Roth.
+
+format = 2
+
+[effect]
+id = "concat.gl-glitch-memories"
+name = "Glitch Memories"
+kind = "transition"
+category = "Glitch"
+order = 268
+description = "A crossfade with glitchy, color-shifted blocks. By Gunnar Roth, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

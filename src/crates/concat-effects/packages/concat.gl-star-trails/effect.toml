@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (StarTrails.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-star-trails"
+name = "Star Trails"
+kind = "transition"
+category = "Spin"
+order = 493
+description = "The outgoing image starts to turn around a pole like the night sky in a long exposure: its lights leave trails that lengthen into concentric arcs over the smeared image, their colors change to those of the incoming image along the arcs, and the trails catch up into the sharp incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

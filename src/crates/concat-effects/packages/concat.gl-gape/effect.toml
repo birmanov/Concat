@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Gape.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-gape"
+name = "Gape"
+kind = "transition"
+category = "Creative"
+order = 260
+description = "The outgoing image is a rubber sheet with a short slit, pulled from its left and right sides: the slit gapes into an almond and then a wide oval hole, the picture around it stretching along the rim and squeezed across it, until the hole has swallowed the frame and shows the whole incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

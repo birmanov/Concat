@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Slipstream.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-slipstream"
+name = "Slipstream"
+kind = "transition"
+category = "Shapes"
+order = 455
+description = "The outgoing image settles into flowing bands of its flat tones; a pale and a dark disc of the incoming image's colors glide past each other, the bands parting around them and taking the incoming colors in their wake, then the bands reshape into the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

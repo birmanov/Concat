@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FacetedGlass.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-faceted-glass"
+name = "Faceted Glass"
+kind = "transition"
+category = "Creative"
+order = 228
+description = "The frame is seen through a pane of irregular cut-glass facets, each one showing its own shifted, zoomed and tilted view of the image, with bright beveled edges and thin dark seams; the facets turn to the incoming image one by one, then the glass flattens out and clears. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

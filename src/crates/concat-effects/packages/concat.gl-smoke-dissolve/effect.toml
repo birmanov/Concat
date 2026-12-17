@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SmokeDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-smoke-dissolve"
+name = "Smoke Dissolve"
+kind = "transition"
+category = "Glitch"
+order = 460
+description = "Billowing smoke drifts in across the outgoing image, with lit tops, darker folds and wispy edges, and thickens until it covers the frame; as it thins out and drifts away, the incoming image shows through. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

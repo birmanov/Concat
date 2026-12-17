@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DuotoneFade.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-duotone-fade"
+name = "Duotone Fade"
+kind = "transition"
+category = "Light"
+order = 221
+description = "The outgoing image is printed in two inks, shadows first, as a bold high-contrast duotone; the incoming image is printed over it in the same two inks, its dark tones landing before its highlights, then its own colors come back, highlights first. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

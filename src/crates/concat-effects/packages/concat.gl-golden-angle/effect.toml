@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GoldenAngle.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-golden-angle"
+name = "Golden Angle"
+kind = "transition"
+category = "Creative"
+order = 272
+description = "The outgoing image turns into a sunflower of flat color seeds; the angle between them drifts off the golden angle, so they line up into sweeping spirals, then thirteen straight rays, then spirals the other way, while one arm after another takes the colors of the incoming image, and the seeds clear up into it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

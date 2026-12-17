@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (AirShow.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-air-show"
+name = "Air Show"
+kind = "transition"
+category = "Wipe"
+order = 102
+description = "Nine jets in a tight arrow formation fly across the outgoing picture, leader ahead and wingmen staggered behind, each laying a trail of colored smoke; the trails billow, swell and merge into one bank of smoke over the frame, and as it drifts apart and thins out the incoming picture shows through. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SlitStretch.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-slit-stretch"
+name = "Slit Stretch"
+kind = "transition"
+category = "3D"
+order = 457
+description = "The outgoing image is a sheet cut with rows of staggered slits that is pulled from both ends: it lengthens, the slits open into diamonds and the strands between them twist and thin out like expanded metal until only the incoming image is left behind. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

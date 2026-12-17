@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (MotionDrift.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-motion-drift"
+name = "Motion Drift"
+kind = "transition"
+category = "Glitch"
+order = 354
+description = "The video loses its key frame: the pixels of the outgoing picture keep drifting along the motion of the incoming one, block by block, until its outlines and then the rest of it break through. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

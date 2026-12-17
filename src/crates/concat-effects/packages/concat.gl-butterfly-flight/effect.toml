@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ButterflyFlight.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-butterfly-flight"
+name = "Butterfly Flight"
+kind = "transition"
+category = "3D"
+order = 137
+description = "The outgoing picture becomes a butterfly: its two halves round off into wings that start beating, folding toward the viewer on the center line, and the butterfly flutters away up and to the right, growing smaller as it bobs along, until it leaves the frame and its shadow fades off the incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

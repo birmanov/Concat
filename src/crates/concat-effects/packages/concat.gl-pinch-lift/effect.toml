@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PinchLift.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-pinch-lift"
+name = "Pinch Lift"
+kind = "transition"
+category = "Creative"
+order = 381
+description = "The outgoing image is pinched at one point like a handkerchief: its sides drop and swing in under the pinch, gathering into hanging pleats, then it is let go and falls down out of the frame, revealing the incoming image behind its shadow. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

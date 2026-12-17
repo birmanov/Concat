@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DotMatrix.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-dot-matrix"
+name = "Dot Matrix"
+kind = "transition"
+category = "Glitch"
+order = 213
+description = "Quantizes the image into a 4-shade olive-green handheld dot-matrix LCD grid with pixel-gap shadows, sweeps in the next frame by scanline, and restores full color. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

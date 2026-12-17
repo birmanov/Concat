@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PrimaryLights.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-primary-lights"
+name = "Primary Lights"
+kind = "transition"
+category = "Light"
+order = 395
+description = "The lights dim on the outgoing image and three round beams of red, green and blue light glide in from three sides, each showing the incoming image in its own color; where they overlap the colors add up, and where all three meet the incoming image appears in full color, until the merged beam fills the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

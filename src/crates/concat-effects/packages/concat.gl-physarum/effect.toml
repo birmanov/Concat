@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Physarum.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-physarum"
+name = "Physarum"
+kind = "transition"
+category = "Wipe"
+order = 380
+description = "A slime mold spreads over the outgoing picture as in a time-lapse: a glowing yellow fan with a lobed margin creeps out from one spot, and behind the margin it breaks up into a mesh of yellow tubes that open onto the incoming picture; the tubes swell, lose their yellow and merge as they age until the mesh closes into the whole incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

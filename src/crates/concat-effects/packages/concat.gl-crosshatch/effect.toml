@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Crosshatch.glsl) by pthrasher.
+
+format = 2
+
+[effect]
+id = "concat.gl-crosshatch"
+name = "Crosshatch"
+kind = "transition"
+category = "Glitch"
+order = 182
+description = "The incoming image appears through a crosshatch of lines spreading from the center. By pthrasher, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

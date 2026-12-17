@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PaintDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-paint-dissolve"
+name = "Paint Dissolve"
+kind = "transition"
+category = "Dissolve"
+order = 367
+description = "The incoming image is painted over the outgoing one in layers of brush strokes, broad flat strokes of its colors first, then smaller and smaller ones, until the last fine strokes lay down its full detail. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

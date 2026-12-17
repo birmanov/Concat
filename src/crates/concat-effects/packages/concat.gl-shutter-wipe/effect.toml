@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ShutterWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-shutter-wipe"
+name = "Shutter Wipe"
+kind = "transition"
+category = "Wipe"
+order = 442
+description = "A camera's focal-plane shutter fires across the frame, seen through the camera's gate: thin metal blades fan down from a tight stack above it until they overlap over the whole frame, then keep running down and stack below it, uncovering the incoming image from the top. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

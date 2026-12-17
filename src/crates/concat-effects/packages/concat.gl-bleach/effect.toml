@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Bleach.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-bleach"
+name = "Bleach"
+kind = "transition"
+category = "Distort"
+order = 118
+description = "Bleach is splashed on the outgoing image like on a dark T-shirt: two ragged stains spread from the splashes, running fast through the image's dark areas and slowly through its light ones, the dye lifting at their edges to a soft rusty orange, then to cream, and the incoming image comes up from the cream until the stains cover the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

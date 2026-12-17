@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Knead.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-knead"
+name = "Knead"
+kind = "transition"
+category = "Shapes"
+order = 320
+description = "The outgoing image is kneaded like dough: its two halves squeeze and slide past each other into two rows, again and again, until the picture is drawn out into thin layers; the layers of the incoming image are pressed in between them, then the incoming image is unkneaded back into one picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

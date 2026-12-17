@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LightningFlash.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-lightning-flash"
+name = "Lightning Flash"
+kind = "transition"
+category = "Light"
+order = 337
+description = "Forked lightning bolts crack down from the top of the frame, the screen flashes white in a few stuttering strobes, and the incoming image appears lit by the last flickers as they fade out. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

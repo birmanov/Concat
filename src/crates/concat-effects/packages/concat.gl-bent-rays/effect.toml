@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BentRays.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-bent-rays"
+name = "Bent Rays"
+kind = "transition"
+category = "Shapes"
+order = 114
+description = "The outgoing image is drawn out into flat rays of its own colors that zigzag in and out from the center like a jagged star; the star turns and keeps growing, the colors of the incoming image open along every ray, and the zigzags straighten out into it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

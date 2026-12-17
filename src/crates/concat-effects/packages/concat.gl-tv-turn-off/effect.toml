@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TvTurnOff.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-tv-turn-off"
+name = "Tv Turn Off"
+kind = "transition"
+category = "Glitch"
+order = 539
+description = "The outgoing image collapses into a glowing line and a dot, like an old TV turned off, then the incoming image powers on from the dot. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

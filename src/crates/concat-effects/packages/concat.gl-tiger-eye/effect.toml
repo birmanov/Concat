@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TigerEye.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-tiger-eye"
+name = "Tiger Eye"
+kind = "transition"
+category = "Distort"
+order = 518
+description = "The outgoing image turns into the silky, wavy fibers of a polished stone; as the stone tilts, a band of light travels along the bends of the fibers, which show the incoming image once it has passed, and smooth into it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

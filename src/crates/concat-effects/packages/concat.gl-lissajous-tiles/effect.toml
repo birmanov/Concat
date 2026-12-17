@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LissajousTiles.glsl) by Boundless <info@boundless-beta.com>.
+
+format = 2
+
+[effect]
+id = "concat.gl-lissajous-tiles"
+name = "Lissajous Tiles"
+kind = "transition"
+category = "Glitch"
+order = 342
+description = "The image breaks into a grid of tiles that swirl along Lissajous curves, in a Scanimate style, and flip one by one to the incoming image before settling back. By Boundless <info@boundless-beta.com>, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

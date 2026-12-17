@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Tunnel.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-tunnel"
+name = "Tunnel"
+kind = "transition"
+category = "3D"
+order = 535
+description = "The camera flies down a tunnel lined with the outgoing image toward the incoming one, which opens at its far end and grows to fill the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

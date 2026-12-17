@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LensPush.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-lens-push"
+name = "Lens Push"
+kind = "transition"
+category = "Slide"
+order = 330
+description = "The incoming image pushes the outgoing one out of frame as if seen through a wide-angle lens: the frame bulges and bends the seam while the images speed past, with motion blur, color fringes toward the edges and a light vignette, then flattens back as the push lands. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TruchetWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-truchet-wipe"
+name = "Truchet Wipe"
+kind = "transition"
+category = "Wipe"
+order = 533
+description = "A grid of square tiles, each holding two quarter-circle arcs, links into long winding paths; starting from the middle and spreading outward, the paths are drawn as thin lines of the incoming image, then thicken into bands with a dark outline and a soft shadow until they merge over the whole frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

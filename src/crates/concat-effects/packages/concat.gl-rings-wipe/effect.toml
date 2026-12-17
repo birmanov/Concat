@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (RingsWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-rings-wipe"
+name = "Rings Wipe"
+kind = "transition"
+category = "Wipe"
+order = 422
+description = "Concentric rings ripple out from the center and, one after another, each sweeps around like a clock hand in the opposite direction of its neighbors to reveal the incoming image, or fills across its width, with optional colored borders between the rings. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

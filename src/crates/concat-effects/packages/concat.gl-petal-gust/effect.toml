@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PetalGust.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-petal-gust"
+name = "Petal Gust"
+kind = "transition"
+category = "Creative"
+order = 377
+description = "A gust of wind blows a storm of cherry blossom petals across the outgoing picture from the left: hundreds of pink petals tumble, flip and flutter past at three depths, the nearest ones big and soft, and the picture changes to the incoming one under the thick of the storm, and the last stragglers thin out as the gust dies down on the right. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

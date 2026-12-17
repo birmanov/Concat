@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Fold.glsl) by nwoeanhinnogaehr.
+
+format = 2
+
+[effect]
+id = "concat.gl-fold"
+name = "Fold"
+kind = "transition"
+category = "Slide"
+order = 251
+description = "The incoming image unfolds from the left while the outgoing one folds away to the right. By nwoeanhinnogaehr, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

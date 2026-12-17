@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SplitDiopter.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-split-diopter"
+name = "Split Diopter"
+kind = "transition"
+category = "Creative"
+order = 482
+description = "A cinema split-diopter lens seam slides across the frame with one side razor sharp and the other in dreamy optical defocus, swapping focus onto the incoming image as the refracting glass edge sweeps past. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

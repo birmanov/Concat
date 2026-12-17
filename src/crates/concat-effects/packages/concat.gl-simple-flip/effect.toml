@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SimpleFlip.glsl) by nwoeanhinnogaehr.
+
+format = 2
+
+[effect]
+id = "concat.gl-simple-flip"
+name = "Simple Flip"
+kind = "transition"
+category = "Spin"
+order = 444
+description = "The outgoing image flips around the vertical axis into the incoming one. By nwoeanhinnogaehr, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

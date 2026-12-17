@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Craze.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-craze"
+name = "Craze"
+kind = "transition"
+category = "Creative"
+order = 177
+description = "The outgoing image is a brittle coat on a sheet pulled from both sides: it stretches, a crack runs down its middle and gapes open, then cracks run down the middle of every piece in turn, each strip snapping back to its own width as the gaps widen onto the incoming image, until the strips lose their grip and drop out of the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

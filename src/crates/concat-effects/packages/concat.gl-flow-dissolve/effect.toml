@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FlowDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-flow-dissolve"
+name = "Flow Dissolve"
+kind = "transition"
+category = "Wipe"
+order = 246
+description = "Both images ride one current full of eddies: a sharp front sweeps across it and is wound into curls by every eddy it crosses, the outgoing image carried downstream ahead of it while the incoming one pours in behind, until the incoming image settles sharp. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

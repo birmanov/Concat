@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Inchworm.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-inchworm"
+name = "Inchworm"
+kind = "transition"
+category = "3D"
+order = 304
+description = "The outgoing image crawls out of the frame like an inchworm: its back edge creeps forward and the picture humps up into a tall shaded arch, then its front edge reaches ahead and the arch flattens, two strides, uncovering the incoming image behind. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

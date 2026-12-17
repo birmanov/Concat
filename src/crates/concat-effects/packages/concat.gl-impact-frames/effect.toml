@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ImpactFrames.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-impact-frames"
+name = "Impact Frames"
+kind = "transition"
+category = "Zoom"
+order = 303
+description = "The outgoing image takes a hit: jagged rays close in and snap it into a stark black and white ink drawing, scratched by speed lines that are redrawn on a beat; the incoming image bursts out of the center as a second drawing, in red on white, then its real colors shoot out along the same rays. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

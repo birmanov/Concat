@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PopIn.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-pop-in"
+name = "Pop In"
+kind = "transition"
+category = "Zoom"
+order = 391
+description = "The incoming image pops in as a rounded card over the outgoing one, with an elastic overshoot: too big, a bit small, then it settles into the full frame as its corners square off. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

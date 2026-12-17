@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SlashSplit.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-slash-split"
+name = "Slash Split"
+kind = "transition"
+category = "Slide"
+order = 450
+description = "A bright blade stroke slashes diagonally across the outgoing image with a flash, then the two cut halves slip along the cut in opposite directions and fly off the frame, casting soft shadows on the incoming image beneath. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

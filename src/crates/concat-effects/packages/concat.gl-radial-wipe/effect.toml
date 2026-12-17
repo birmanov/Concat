@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (RadialWipe.glsl) by Xaychru.
+
+format = 2
+
+[effect]
+id = "concat.gl-radial-wipe"
+name = "Radial Wipe"
+kind = "transition"
+category = "Wipe"
+order = 407
+description = "A radial wipe that sweeps around the center like a clock hand. By Xaychru, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DiscCascade.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-disc-cascade"
+name = "Disc Cascade"
+kind = "transition"
+category = "Spin"
+order = 205
+description = "A disc cut from the middle of the outgoing image makes a half turn, then the four discs inscribed in the quarters of the frame, then sixteen smaller ones; the smallest discs spin a full turn while the image changes to the incoming one, whose larger discs then turn back one size at a time until it is whole. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

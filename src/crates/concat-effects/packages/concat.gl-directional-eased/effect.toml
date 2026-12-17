@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DirectionalEased.glsl) by Max Plotnikov.
+
+format = 2
+
+[effect]
+id = "concat.gl-directional-eased"
+name = "Directional Eased"
+kind = "transition"
+category = "Slide"
+order = 201
+description = "Like Directional, with an eased movement. By Max Plotnikov, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

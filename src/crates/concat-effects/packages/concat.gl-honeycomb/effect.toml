@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Honeycomb.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-honeycomb"
+name = "Honeycomb"
+kind = "transition"
+category = "Spin"
+order = 294
+description = "The image splits into hexagons that spin and shrink away in a wave from the center, uncovering the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

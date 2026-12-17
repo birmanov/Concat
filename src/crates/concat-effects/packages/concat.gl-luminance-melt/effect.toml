@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LuminanceMelt.glsl) by 0gust1.
+
+format = 2
+
+[effect]
+id = "concat.gl-luminance-melt"
+name = "Luminance Melt"
+kind = "transition"
+category = "Glitch"
+order = 344
+description = "The outgoing image melts away in noisy vertical streaks, depending on its brightness. By 0gust1, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

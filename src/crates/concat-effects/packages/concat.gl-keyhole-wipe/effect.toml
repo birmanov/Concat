@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (KeyholeWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-keyhole-wipe"
+name = "Keyhole Wipe"
+kind = "transition"
+category = "Wipe"
+order = 316
+description = "A keyhole grows steadily from the center until the incoming image fills the frame, its bevelled rim and inner shadow making it read as a hole cut in a plate. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

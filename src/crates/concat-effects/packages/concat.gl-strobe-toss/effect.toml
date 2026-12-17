@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (StrobeToss.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-strobe-toss"
+name = "Strobe Toss"
+kind = "transition"
+category = "Creative"
+order = 506
+description = "The incoming image is tossed in as a small card that flies along an arc over the outgoing image and lands full frame, lit by a strobe: every flash freezes a crisp copy of the card where it was, so a trail of pictures records its flight. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

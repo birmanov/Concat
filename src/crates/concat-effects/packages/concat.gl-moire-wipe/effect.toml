@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (MoireWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-moire-wipe"
+name = "Moire Wipe"
+kind = "transition"
+category = "Wipe"
+order = 351
+description = "Two sets of fine concentric rings, centered on two points that drift toward each other, overlay the image and interfere into a shifting moire of wide bands; the bands open onto the incoming image and widen until it fills the frame, while the thin dark and light ring lines fade away. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

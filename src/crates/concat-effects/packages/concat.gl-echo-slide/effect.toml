@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (EchoSlide.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-echo-slide"
+name = "Echo Slide"
+kind = "transition"
+category = "Slide"
+order = 222
+description = "The outgoing image slides away leaving a trail of discrete fading copies of itself, a stroboscopic echo, and the incoming image's echoes converge into place. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DarkAdapt.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-dark-adapt"
+name = "Dark Adapt"
+kind = "transition"
+category = "Light"
+order = 194
+description = "The lights go down and the eye switches to night vision: reds sink to black first while blues stay bright, color drains into a grainy blue-gray where the very center goes dim, the picture changes in the dark, and the incoming one regains its colors as day vision returns. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -46,9 +46,36 @@ pub const HEIGHT: u32 = 360;
 /// highlight to work on.
 pub const STILL: &[u8] = include_bytes!("../assets/card-still.jpg");
 
+/// The picture a transition's card cuts to: another shot altogether - a
+/// beach at sunset, warm where the still is blue, wide where it is close -
+/// so a cut reads as one shot giving way to the next, the way it does on a
+/// timeline, rather than as the still melting into a copy of itself.
+pub const STILL_B: &[u8] = include_bytes!("../assets/card-still-b.jpg");
+
 /// Bumped whenever the way a card is drawn changes - the still, the moment,
 /// the title, the size, the encoding - so every kept card is drawn again.
-const EDITION: u64 = 2;
+const EDITION: u64 = 3;
+
+/// How many pictures a card's reel holds: the loop a card plays while the
+/// pointer is over it.
+pub const REEL_FRAMES: u32 = 16;
+
+/// One picture of a reel, in pixels a side: half a card, which is still
+/// twice what a card is shown at on a standard screen.
+pub const REEL_SIDE: u32 = WIDTH / 2;
+
+/// Bumped whenever the way a reel is drawn changes, so every kept reel is
+/// drawn again.
+const REEL_EDITION: u64 = 1;
+
+/// The stretch of its one-second clip an effect's reel spans, in seconds:
+/// from just after the start to just short of the end, so a one-shot look
+/// is seen arriving and a looping one turns over.
+const REEL_SPAN: (f64, f64) = (0.04, 0.98);
+
+/// How many of a transition reel's pictures hold the outgoing shot before
+/// the cut starts, and the incoming one after it ends.
+const REEL_HOLD: u32 = 2;
 
 /// The instant a card shows, in seconds into its clip: late enough that a
 /// reveal is under way and a pulse is lit, early enough that a one-shot
@@ -87,6 +114,10 @@ pub struct Card {
     pub id: String,
     /// The JPEG the card is kept in; see [`Card::is_drawn`].
     pub path: PathBuf,
+    /// The JPEG its reel is kept in: [`REEL_FRAMES`] pictures of
+    /// [`REEL_SIDE`] pixels a side, left to right in one strip, which the
+    /// card plays while the pointer is over it; see [`Card::is_reeled`].
+    pub reel: PathBuf,
     drawing: Drawing,
     /// Seconds into the clip the card shows.
     moment: f64,
@@ -120,14 +151,16 @@ impl Card {
                 }
             }
         };
-        let name = format!(
-            "{}-{:016x}.jpg",
-            package.id(),
-            fingerprint(&drawing, moment)
-        );
+        let print = fingerprint(&drawing, moment);
+        let name = format!("{}-{print:016x}.jpg", package.id());
+        // The reel's own name: what the card is drawn from, and how reels
+        // are drawn. Named like a card, `-` and sixteen hex digits last, so
+        // `prune` sweeps a stale one away the same way.
+        let reel = format!("{}-reel-{:016x}.jpg", package.id(), reel_print(print));
         Some(Card {
             id: package.id().to_owned(),
             path: dir.join(name),
+            reel: dir.join(reel),
             drawing,
             moment,
         })
@@ -137,6 +170,36 @@ impl Card {
     pub fn is_drawn(&self) -> bool {
         self.path.is_file()
     }
+
+    /// Whether the card's reel is drawn and kept.
+    pub fn is_reeled(&self) -> bool {
+        self.reel.is_file()
+    }
+
+    /// Whether anything of the card is still to be drawn.
+    pub fn is_missing(&self) -> bool {
+        !self.is_drawn() || !self.is_reeled()
+    }
+}
+
+/// A reel's fingerprint: its card's, and everything a reel adds.
+fn reel_print(card: u64) -> u64 {
+    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+    for word in [
+        card,
+        REEL_EDITION,
+        u64::from(REEL_FRAMES),
+        u64::from(REEL_SIDE),
+        REEL_SPAN.0.to_bits(),
+        REEL_SPAN.1.to_bits(),
+        u64::from(REEL_HOLD),
+    ] {
+        for byte in word.to_le_bytes() {
+            hash ^= u64::from(byte);
+            hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+        }
+    }
+    hash
 }
 
 /// Every card the catalogue's picture packages have, kept under `dir`.
@@ -151,7 +214,10 @@ pub fn cards(catalogue: &Catalogue, dir: &Path) -> Vec<Card> {
 /// older drawing of a package that has changed, or the card of one that
 /// is gone. Anything in the folder that is not named like a card is left.
 pub fn prune(dir: &Path, cards: &[Card]) {
-    let keep: HashSet<&Path> = cards.iter().map(|card| card.path.as_path()).collect();
+    let keep: HashSet<&Path> = cards
+        .iter()
+        .flat_map(|card| [card.path.as_path(), card.reel.as_path()])
+        .collect();
     let Ok(entries) = std::fs::read_dir(dir) else {
         return;
     };
@@ -232,6 +298,8 @@ fn fingerprint(drawing: &Drawing, moment: f64) -> u64 {
 pub struct Painter {
     compositor: WgpuCompositor,
     still: Arc<Frame>,
+    /// The picture a transition cuts to: the still's turned copy, unless
+    /// [`Painter::cutting_to`] gave it a shot of its own.
     turned: Arc<Frame>,
     checker: Arc<Frame>,
     title: Option<(Arc<Frame>, Arc<RevealMap>)>,
@@ -261,6 +329,110 @@ impl Painter {
             checker: Arc::new(checker),
             title: None,
         })
+    }
+
+    /// The painter, cutting its transitions to the picture at `other`,
+    /// scaled to the still's size, rather than to the still's turned copy.
+    pub fn cutting_to(mut self, other: &Path) -> Result<Painter, String> {
+        let (width, height) = (self.still.width(), self.still.height());
+        let mut decoder = Decoder::open(other, &DecodeOptions::default().scaled_to(width, height))
+            .map_err(|error| error.to_string())?;
+        let other_frame = decoder
+            .next_frame()
+            .map_err(|error| error.to_string())?
+            .ok_or_else(|| format!("{} holds no picture", other.display()))?;
+        if (other_frame.width(), other_frame.height()) != (width, height) {
+            return Err(format!("{} came back the wrong size", other.display()));
+        }
+        self.turned = Arc::new(other_frame);
+        Ok(self)
+    }
+
+    /// Draws `card`'s reel and writes it to its path, whole or not at all:
+    /// [`REEL_FRAMES`] pictures in one strip. An effect's runs through its
+    /// clip; a transition's cuts from one shot to the other, held a moment
+    /// at each end; a look that does not move with time is wiped across
+    /// the still, untreated left of the line and treated right of it, so
+    /// the reel shows what it changes.
+    pub fn draw_reel(&mut self, card: &Card) -> Result<(), String> {
+        let side = REEL_SIDE;
+        let mut strip = Frame::transparent(side * REEL_FRAMES, side);
+        let put = |strip: &mut Frame, index: u32, frame: &Frame| {
+            strip.blit(&shrunk(frame, side, side), index * side, 0);
+        };
+        let last = REEL_FRAMES - 1;
+        match &card.drawing {
+            Drawing::Cut(cut) => {
+                let span = (last - 2 * REEL_HOLD).max(1);
+                for index in 0..REEL_FRAMES {
+                    let linear = (index.saturating_sub(REEL_HOLD) as f32 / span as f32).min(1.0);
+                    let mut cut = cut.clone();
+                    cut.progress = smoothstep(linear);
+                    let frame = self.cut(&cut, card.moment as f32)?;
+                    put(&mut strip, index, &frame);
+                }
+            }
+            Drawing::Picture { .. } | Drawing::Title(_) => {
+                let at = |index: u32| {
+                    REEL_SPAN.0 + (REEL_SPAN.1 - REEL_SPAN.0) * f64::from(index) / f64::from(last)
+                };
+                let first = self.frame_at(card, at(0))?;
+                let middle = self.frame_at(card, at(last / 2))?;
+                if moves(&first, &middle) {
+                    put(&mut strip, 0, &first);
+                    for index in 1..REEL_FRAMES {
+                        let frame = if index == last / 2 {
+                            middle.clone()
+                        } else {
+                            self.frame_at(card, at(index))?
+                        };
+                        put(&mut strip, index, &frame);
+                    }
+                } else {
+                    // A look: the same picture at every moment, so one is
+                    // drawn and wiped across what it started from.
+                    let before = self.untreated(card);
+                    let span = (last - 2 * REEL_HOLD).max(1);
+                    for index in 0..REEL_FRAMES {
+                        let linear =
+                            (index.saturating_sub(REEL_HOLD) as f32 / span as f32).min(1.0);
+                        let frame = wiped(&before, &first, smoothstep(linear));
+                        put(&mut strip, index, &frame);
+                    }
+                }
+            }
+        }
+        if self.compositor.lost() {
+            return Err("the GPU device was lost".to_owned());
+        }
+        write_card(&strip, &card.reel)
+    }
+
+    /// The picture `card` starts from, before its package: the still, or
+    /// the still before its screen for a key.
+    fn untreated(&self, card: &Card) -> Frame {
+        match &card.drawing {
+            Drawing::Picture {
+                screen: Some(colour),
+                ..
+            } => screened(&self.still, *colour),
+            _ => (*self.still).clone(),
+        }
+    }
+
+    /// The cut `cut` between the still and the picture it cuts to.
+    fn cut(&mut self, cut: &TransitionPass, time: f32) -> Result<Frame, String> {
+        let (width, height) = (self.still.width(), self.still.height());
+        self.compositor
+            .combine(width, height, time, &self.still, &self.turned, cut)
+            .ok_or_else(|| "the transition's shader would not run".to_owned())
+    }
+
+    /// `card` drawn as it is `moment` seconds into its clip.
+    fn frame_at(&mut self, card: &Card, moment: f64) -> Result<Frame, String> {
+        let mut at = card.clone();
+        at.moment = moment;
+        self.frame(&at)
     }
 
     /// Draws `card` and writes it to its path, whole or not at all.
@@ -312,17 +484,7 @@ impl Painter {
                     ..FramePlan::empty(width, height)
                 })
             }
-            Drawing::Cut(cut) => self
-                .compositor
-                .combine(
-                    width,
-                    height,
-                    card.moment as f32,
-                    &self.still,
-                    &self.turned,
-                    cut,
-                )
-                .ok_or("the transition's shader would not run")?,
+            Drawing::Cut(cut) => self.cut(cut, card.moment as f32)?,
         };
         if self.compositor.lost() {
             return Err("the GPU device was lost".to_owned());
@@ -439,7 +601,8 @@ pub fn draw_all(
             {
                 return Err("a software adapter only; the cards are left undrawn".to_owned());
             }
-            Painter::new(compositor, &still_in(dir)?, WIDTH, HEIGHT)
+            Painter::new(compositor, &still_in(dir)?, WIDTH, HEIGHT)?
+                .cutting_to(&still_b_in(dir)?)
         });
     let mut painter = match painter {
         Ok(painter) => painter,
@@ -449,8 +612,11 @@ pub fn draw_all(
             return;
         }
     };
+    // The stills first, every one, so a shelf has its pictures before any
+    // reel is drawn; then the reels, which are sixteen pictures a card and
+    // only seen under the pointer.
     let mut batch = Vec::new();
-    for card in cards {
+    for card in cards.iter().filter(|card| !card.is_drawn()) {
         match painter.draw(card) {
             Ok(()) => batch.push(card.id.clone()),
             Err(error) => log::warn!("card {}: {error}", card.id),
@@ -459,7 +625,108 @@ pub fn draw_all(
             report(std::mem::take(&mut batch), false);
         }
     }
+    for card in cards.iter().filter(|card| !card.is_reeled()) {
+        match painter.draw_reel(card) {
+            Ok(()) => batch.push(card.id.clone()),
+            Err(error) => log::warn!("reel {}: {error}", card.id),
+        }
+        if batch.len() >= BATCH {
+            report(std::mem::take(&mut batch), false);
+        }
+    }
     report(batch, true);
+}
+
+/// Eased in and out: a reel's cut or wipe starts and ends gently, the way
+/// a cut on a timeline is seen, rather than at a constant crawl.
+fn smoothstep(linear: f32) -> f32 {
+    let t = linear.clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+/// Whether two pictures of one card differ enough to be called motion:
+/// more than half a level a channel on average. A look drawn at two
+/// moments comes out the same to the byte, or all but.
+fn moves(a: &Frame, b: &Frame) -> bool {
+    if (a.width(), a.height()) != (b.width(), b.height()) {
+        return true;
+    }
+    let total: u64 = a
+        .pixels()
+        .iter()
+        .zip(b.pixels())
+        .map(|(x, y)| u64::from(x.abs_diff(*y)))
+        .sum();
+    total * 2 > a.pixels().len() as u64
+}
+
+/// `after` wiped across `before`: untreated left of a line `at` of the way
+/// across, treated right of it, with a thin white line between, so a look
+/// that does not move shows what it changes.
+fn wiped(before: &Frame, after: &Frame, at: f32) -> Frame {
+    let (width, height) = (after.width(), after.height());
+    // Built afresh at eight bits, whatever depth the two came in at.
+    let mut out = Frame::transparent(width, height);
+    // The line travels from the right edge to the left, uncovering the
+    // treated picture behind it.
+    let line = ((1.0 - at) * width as f32).round() as i64;
+    let thickness = i64::from((width / 120).max(1));
+    let drawn = line > 0 && line < i64::from(width);
+    for y in 0..height {
+        for x in 0..width {
+            let column = i64::from(x);
+            let pixel = if drawn && (line - thickness..line + thickness).contains(&column) {
+                [255, 255, 255, 255]
+            } else if column < line {
+                before.pixel(x, y).unwrap_or([0, 0, 0, 255])
+            } else {
+                after.pixel(x, y).unwrap_or([0, 0, 0, 255])
+            };
+            out.set_pixel(x, y, pixel);
+        }
+    }
+    out
+}
+
+/// `frame` shrunk to `width` by `height` by averaging boxes of pixels: a
+/// reel's pictures are half a card a side, and a box average is what a
+/// halving wants.
+fn shrunk(frame: &Frame, width: u32, height: u32) -> Frame {
+    if (frame.width(), frame.height()) == (width, height) {
+        return frame.clone();
+    }
+    let (fx, fy) = (
+        f64::from(frame.width()) / f64::from(width),
+        f64::from(frame.height()) / f64::from(height),
+    );
+    let mut out = Frame::transparent(width, height);
+    for y in 0..height {
+        let (y0, y1) = (
+            (f64::from(y) * fy) as u32,
+            ((f64::from(y + 1) * fy).ceil() as u32).min(frame.height()),
+        );
+        for x in 0..width {
+            let (x0, x1) = (
+                (f64::from(x) * fx) as u32,
+                ((f64::from(x + 1) * fx).ceil() as u32).min(frame.width()),
+            );
+            let mut sum = [0u32; 4];
+            let mut count = 0u32;
+            for sy in y0..y1.max(y0 + 1) {
+                for sx in x0..x1.max(x0 + 1) {
+                    if let Some(pixel) = frame.pixel(sx, sy) {
+                        for (total, channel) in sum.iter_mut().zip(pixel) {
+                            *total += u32::from(channel);
+                        }
+                        count += 1;
+                    }
+                }
+            }
+            let count = count.max(1);
+            out.set_pixel(x, y, sum.map(|total| ((total + count / 2) / count) as u8));
+        }
+    }
+    out
 }
 
 /// What shows through where a card is transparent: grey squares a
@@ -515,6 +782,17 @@ pub fn still_in(dir: &Path) -> Result<PathBuf, String> {
     Ok(path)
 }
 
+/// The picture transitions cut to, written into `dir` beside the still,
+/// and its path; rewritten when it differs, as the still is.
+pub fn still_b_in(dir: &Path) -> Result<PathBuf, String> {
+    let path = dir.join("still-b.jpg");
+    if std::fs::read(&path).ok().as_deref() != Some(STILL_B) {
+        std::fs::create_dir_all(dir).map_err(|error| error.to_string())?;
+        std::fs::write(&path, STILL_B).map_err(|error| error.to_string())?;
+    }
+    Ok(path)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -538,8 +816,10 @@ mod tests {
         let dir = PathBuf::from(std::env::var("CONCAT_CARDS_OUT").expect("CONCAT_CARDS_OUT"));
         let cards = cards(Catalogue::builtin(), &dir);
         let mut drawn = 0;
+        let fresh = cards.iter().filter(|card| !card.is_drawn()).count()
+            + cards.iter().filter(|card| !card.is_reeled()).count();
         draw_all(&dir, &cards, None, |batch, _| drawn += batch.len());
-        assert_eq!(drawn, cards.len(), "every card is drawn");
+        assert_eq!(drawn, fresh, "every card and every reel is drawn");
     }
 
     #[test]

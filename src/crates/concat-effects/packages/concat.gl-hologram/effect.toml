@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Hologram.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-hologram"
+name = "Hologram"
+kind = "transition"
+category = "Glitch"
+order = 292
+description = "The outgoing image turns into a flickering hologram (blue by default) with scanlines and jittering rows, breaks up, and the hologram resolves into the incoming image in full color. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

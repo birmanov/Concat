@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Curdle.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-curdle"
+name = "Curdle"
+kind = "transition"
+category = "Glitch"
+order = 187
+description = "The outgoing picture curdles: it separates into soft lumps with pale, milky whey opening between them onto the incoming picture, and each lump's content squeezes in toward its own middle as the lumps shrink away, until only the incoming picture remains. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

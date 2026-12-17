@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ForceField.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-force-field"
+name = "Force Field"
+kind = "transition"
+category = "Creative"
+order = 253
+description = "The outgoing image sits behind a hexagonal energy shield that takes four shots in a row: each hit flares, a wave of lit hexagons ripples out from it and bends the picture like a lens, and every hexagon the wave passes turns into the incoming image from its center. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

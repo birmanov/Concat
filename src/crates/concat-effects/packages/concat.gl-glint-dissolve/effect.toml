@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GlintDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-glint-dissolve"
+name = "Glint Dissolve"
+kind = "transition"
+category = "Light"
+order = 264
+description = "The bright points of the outgoing image sparkle into crisp four-point star glints that swell and twinkle up to the cut, then shrink back into the highlights of the incoming image, which stays sharp. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

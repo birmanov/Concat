@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ZoomInCircles.glsl) by dycm8009.
+
+format = 2
+
+[effect]
+id = "concat.gl-zoom-in-circles"
+name = "Zoom In Circles"
+kind = "transition"
+category = "Zoom"
+order = 578
+description = "Concentric rings of the outgoing image zoom at different speeds before revealing the incoming one. By dycm8009, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

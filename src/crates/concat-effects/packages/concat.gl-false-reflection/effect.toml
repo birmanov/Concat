@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FalseReflection.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-false-reflection"
+name = "False Reflection"
+kind = "transition"
+category = "Distort"
+order = 234
+description = "The lower half of the outgoing picture turns to rippling water that reflects the incoming one instead; the whole world then turns upside down around the waterline, the reflection becomes real and the old picture is left shimmering in the water, until the water clears and goes still. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

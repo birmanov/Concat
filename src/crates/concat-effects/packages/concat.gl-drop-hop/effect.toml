@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DropHop.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-drop-hop"
+name = "Drop Hop"
+kind = "transition"
+category = "Distort"
+order = 219
+description = "The outgoing picture beads up into a glossy drop resting on a pool of the incoming picture; it drains into the pool with a ring of ripples but leaves a smaller drop that hops up and lands a little further on, again and again, until the last drop melts into the pool. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ViscousFingers.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-viscous-fingers"
+name = "Viscous Fingers"
+kind = "transition"
+category = "Distort"
+order = 554
+description = "The incoming image is pushed into the outgoing one like air into oil squeezed between two glass plates: a bubble grows into a few rounded fingers that keep splitting in two at their tips, shoving the old picture aside into thin glossy threads, until the fingers swell and close the last gaps. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

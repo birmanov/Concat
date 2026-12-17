@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Lichen.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-lichen"
+name = "Lichen"
+kind = "transition"
+category = "Wipe"
+order = 332
+description = "Lichen colonizes the outgoing picture like a rock in time-lapse: lobed rosettes of pale sage and orange crust start at scattered spots and creep outward, with a paler growing margin, radial lobes and tiny fruiting cups; behind the margin the old crust flakes away in islands onto the incoming picture, until the colonies meet and the last of the crust falls off. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

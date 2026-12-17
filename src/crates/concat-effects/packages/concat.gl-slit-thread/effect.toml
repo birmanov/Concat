@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SlitThread.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-slit-thread"
+name = "Slit Thread"
+kind = "transition"
+category = "Creative"
+order = 458
+description = "A slit is cut across the middle of the outgoing image and the incoming image is pulled down through it from behind, bulging the old picture above the slit, then swings back up in front of it to cover the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

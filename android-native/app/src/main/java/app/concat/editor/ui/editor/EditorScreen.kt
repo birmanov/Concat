@@ -36,6 +36,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -109,7 +112,7 @@ import kotlinx.coroutines.delay
 private enum class Menu { Root, Audio, Text }
 
 /** A tool's options, open above the toolbar. */
-private enum class Panel { Speed, Volume, Opacity, Fade, Crop, Mask, Animation, TextNew, TextEdit, Effects, Filters, Transitions, Aspect, Background, Captions, Speech, Voiceover, Stickers, Cover }
+private enum class Panel { Speed, Volume, Opacity, Fade, Crop, Mask, Animation, TextNew, TextEdit, Effects, Filters, Transitions, Aspect, Background, Captions, Speech, Voiceover, Stickers, Sounds, Cover }
 
 /** The panels that belong to the selected clip, closed when it is let go. */
 private val CLIP_PANELS = setOf(Panel.Speed, Panel.Volume, Panel.Opacity, Panel.Fade, Panel.Crop, Panel.Mask, Panel.Animation, Panel.TextEdit, Panel.Effects, Panel.Filters)
@@ -243,7 +246,21 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
     BoxWithConstraints(Modifier.fillMaxSize().background(ConcatColors.page).safeDrawingPadding()) {
         val total = maxHeight
         val imeVisible = WindowInsets.isImeVisible
-        val previewHeight: Dp = if (fullscreen) total - Dimens.topBar - Dimens.transport else total * Dimens.PREVIEW_SHARE
+        // The keyboard's rise takes the screen's height down a little every
+        // frame. The preview is sized from the height without it, so it
+        // changes once as the keyboard opens - smaller, to leave the panel
+        // room - and not on each frame of the slide, which made the engine
+        // paint a frame at every size in between.
+        val density = LocalDensity.current
+        val keyboard = with(density) {
+            (WindowInsets.ime.getBottom(density) - WindowInsets.navigationBars.getBottom(density)).coerceAtLeast(0).toDp()
+        }
+        val steady = total + keyboard
+        val previewHeight: Dp = when {
+            fullscreen -> total - Dimens.topBar - Dimens.transport
+            imeVisible -> steady * Dimens.PREVIEW_SHARE_TYPING
+            else -> steady * Dimens.PREVIEW_SHARE
+        }
         Column(Modifier.fillMaxSize()) {
             TopBar(
                 name = view?.name ?: "",
@@ -322,7 +339,8 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
                 // Clipped, so a panel sliding up never draws over the toolbar.
                 BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
                     val room = maxHeight
-                    if (view != null) {
+                    // While the keyboard is up the panel being typed in has the room.
+                    if (view != null && !imeVisible) {
                         Timeline(
                             view = view,
                             projectPath = path,
@@ -360,11 +378,11 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
                                 Panel.Crop -> selected?.let { CropPanel(it, { patch -> model.setLook(R.string.clipInspector_crop, patch) }, close) }
                                 Panel.Mask -> selected?.let { MaskPanel(it, { patch -> model.setLook(R.string.mask_title, patch) }, close) }
                                 Panel.Animation -> selected?.let { AnimationPanel(it, { patch -> model.setLook(R.string.phoneClipLook_animation, patch) }, close) }
-                                Panel.TextNew -> TextPanel(null, { c, s, col, wt -> model.saveText(null, c, s, col, wt) }, close)
+                                Panel.TextNew -> TextPanel(null, { c, s, col, wt, look -> model.saveText(null, c, s, col, wt, look) }, close)
                                 Panel.TextEdit -> selected?.let { clip ->
                                     TextPanel(
                                         clip,
-                                        { c, s, col, wt -> model.saveText(clip.id, c, s, col, wt) },
+                                        { c, s, col, wt, look -> model.saveText(clip.id, c, s, col, wt, look) },
                                         close,
                                         caption = view?.tracks?.firstOrNull { it.id == clip.trackId }?.captions != null,
                                     )
@@ -391,7 +409,8 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
                                     onReset = model::resetCover,
                                     onClose = close,
                                 )
-                                Panel.Stickers -> StickersPanel(ui.stickers, { card -> model.addSticker(card, stickerName(application, card)) }, close)
+                                Panel.Stickers -> StickersPanel(ui.stickers, { card -> model.addSticker(card, stickerName(application, card)) }, model::addPictureSticker, close)
+                                Panel.Sounds -> SoundsPanel(model::addLibrarySound, close)
                                 Panel.Captions -> CaptionsSheet(captions, model, preferClip = selected?.id, onDismiss = close)
                                 Panel.Speech -> SpeechSheet(speech, model, onDismiss = close)
                                 Panel.Voiceover -> VoiceoverSheet(voiceover, model, onDismiss = close)
@@ -649,6 +668,7 @@ private fun toolsFor(selected: Clip?, menu: Menu, mainTrackId: String?, panel: P
             )
             Menu.Audio -> listOf(
                 Tool(ConcatIcons.ChevronLeft, "") { a.setMenu(Menu.Root) },
+                Tool(ConcatIcons.Music, stringResource(R.string.phoneSounds_title), active = panel == Panel.Sounds, onClick = open(Panel.Sounds)),
                 Tool(ConcatIcons.Import, stringResource(R.string.sounds_sounds), onClick = a.addAudio),
                 Tool(ConcatIcons.Mic, stringResource(R.string.voiceover_title), active = panel == Panel.Voiceover, onClick = open(Panel.Voiceover)),
                 Tool(ConcatIcons.Waveform, stringResource(R.string.speech_textToSpeech), active = panel == Panel.Speech, onClick = open(Panel.Speech)),

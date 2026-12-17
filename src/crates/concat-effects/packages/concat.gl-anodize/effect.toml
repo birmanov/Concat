@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Anodize.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-anodize"
+name = "Anodize"
+kind = "transition"
+category = "Light"
+order = 105
+description = "The outgoing picture is anodized like titanium: as the voltage climbs, interference colors run over it through bronze, purple, blue, gold, pink and green, its bright and dark parts a step apart so its shapes stay readable, and under the running colors it becomes the incoming picture, which loses the oxide and gets its own colors back. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

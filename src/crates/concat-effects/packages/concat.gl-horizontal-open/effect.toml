@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (HorizontalOpen.glsl) by martiniti.
+
+format = 2
+
+[effect]
+id = "concat.gl-horizontal-open"
+name = "Horizontal Open"
+kind = "transition"
+category = "Wipe"
+order = 298
+description = "The incoming image opens from a line in the middle toward the top and bottom edges. By martiniti, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

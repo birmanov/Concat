@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (WindowSlices.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-window-slices"
+name = "Window Slices"
+kind = "transition"
+category = "Wipe"
+order = 572
+description = "The incoming image appears through vertical slices that widen. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

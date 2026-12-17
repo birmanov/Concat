@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (RibbonTwist.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-ribbon-twist"
+name = "Ribbon Twist"
+kind = "transition"
+category = "3D"
+order = 420
+description = "The image twists like a ribbon around its horizontal center line, the twist travelling smoothly across its width, the outgoing image on its front and the incoming one on its back. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

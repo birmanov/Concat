@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ArrowWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-arrow-wipe"
+name = "Arrow Wipe"
+kind = "transition"
+category = "Wipe"
+order = 108
+description = "A notched arrowhead window onto the incoming image flies in from the edge behind it (or appears at the center), then swells until it fills the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

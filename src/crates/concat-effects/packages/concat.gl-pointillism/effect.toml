@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Pointillism.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-pointillism"
+name = "Pointillism"
+kind = "transition"
+category = "Creative"
+order = 389
+description = "Dissolves both images into vibrant pointillist dabbed paint dots of pure hues on warm woven canvas that swirl and regroup into the incoming photograph. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

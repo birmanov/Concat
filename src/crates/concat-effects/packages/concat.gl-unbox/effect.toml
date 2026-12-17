@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Unbox.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-unbox"
+name = "Unbox"
+kind = "transition"
+category = "3D"
+order = 542
+description = "The incoming image is tossed in folded up as an open card box, its middle the floor and its borders the walls, lands with a small bounce after its shadow, then its walls fall open flat one pair after the other, each with a bounce, until the unfolded sheet covers the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

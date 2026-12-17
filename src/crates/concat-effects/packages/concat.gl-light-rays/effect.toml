@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LightRays.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-light-rays"
+name = "Light Rays"
+kind = "transition"
+category = "Light"
+order = 334
+description = "Shafts of light burst from the highlights of the outgoing image and stream outward from a slowly drifting center; at their peak the incoming image takes over and its own rays shrink back into its highlights. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

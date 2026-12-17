@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Downburst.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-downburst"
+name = "Downburst"
+kind = "transition"
+category = "Wipe"
+order = 214
+description = "A storm darkens the outgoing picture and a heavy shaft of rain falls from its cloud base, hits the ground and bursts out both ways in curling gust fronts that race to the edges and swell up to fill the frame; behind the rain the incoming picture shows grey and streaked, then clears as the shower passes. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

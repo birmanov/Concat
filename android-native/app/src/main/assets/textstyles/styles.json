@@ -1,0 +1,671 @@
+{
+  "styles": [
+    {
+      "id": "default",
+      "language": "Latin",
+      "name": "Title",
+      "offsetY": 0.0,
+      "order": 0.0,
+      "style": {
+        "content": "New title",
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": 0.09,
+        "fontWeight": 600
+      }
+    },
+    {
+      "id": "concat.poster",
+      "language": "Latin",
+      "name": "Poster",
+      "offsetY": 0.0,
+      "order": 1.0,
+      "style": {
+        "content": "POSTER",
+        "fontFamily": "Bebas Neue",
+        "fontSize": 0.18,
+        "fontWeight": 400,
+        "tracking": 0.03
+      }
+    },
+    {
+      "id": "concat.bold-caption",
+      "language": "Latin",
+      "name": "Bold caption",
+      "offsetY": 0.3,
+      "order": 2.0,
+      "style": {
+        "content": "Bold caption",
+        "fontFamily": "Montserrat",
+        "fontSize": 0.07,
+        "fontWeight": 900,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.012
+      }
+    },
+    {
+      "id": "concat.comic",
+      "language": "Latin",
+      "name": "Comic",
+      "offsetY": 0.0,
+      "order": 3.0,
+      "style": {
+        "color": "#ffe14a",
+        "content": "POW!",
+        "fontFamily": "Bangers",
+        "fontSize": 0.14,
+        "fontWeight": 400,
+        "strokeColor": "#111111",
+        "strokeWidth": 0.014,
+        "tracking": 0.02
+      }
+    },
+    {
+      "id": "concat.editorial",
+      "language": "Latin",
+      "name": "Editorial",
+      "offsetY": 0.0,
+      "order": 4.0,
+      "style": {
+        "content": "Editorial",
+        "fontFamily": "DM Serif Display",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "italic": true,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.retro",
+      "language": "Latin",
+      "name": "Retro",
+      "offsetY": 0.0,
+      "order": 5.0,
+      "style": {
+        "color": "#ff6fb5",
+        "content": "Retro",
+        "fontFamily": "Pacifico",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "strokeColor": "#3a0b2a",
+        "strokeWidth": 0.006
+      }
+    },
+    {
+      "id": "concat.tech",
+      "language": "Latin",
+      "name": "Tech",
+      "offsetY": 0.0,
+      "order": 6.0,
+      "style": {
+        "color": "#9be7ff",
+        "content": "Tech",
+        "fontFamily": "Space Grotesk",
+        "fontSize": 0.08,
+        "fontWeight": 500,
+        "shadow": false,
+        "tracking": 0.02
+      }
+    },
+    {
+      "id": "concat.block",
+      "language": "Latin",
+      "name": "Block",
+      "offsetY": 0.0,
+      "order": 7.0,
+      "style": {
+        "background": "#ffe14a",
+        "color": "#111111",
+        "content": "Block",
+        "fontFamily": "Archivo Black",
+        "fontSize": 0.07,
+        "fontWeight": 400,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.marker",
+      "language": "Latin",
+      "name": "Marker",
+      "offsetY": 0.0,
+      "order": 8.0,
+      "style": {
+        "content": "Marker",
+        "fontFamily": "Permanent Marker",
+        "fontSize": 0.09,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.impact",
+      "language": "Latin",
+      "name": "Impact",
+      "offsetY": 0.0,
+      "order": 9.0,
+      "style": {
+        "content": "IMPACT",
+        "fontFamily": "Anton",
+        "fontSize": 0.15,
+        "fontWeight": 400,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.01
+      }
+    },
+    {
+      "id": "concat.fashion",
+      "language": "Latin",
+      "name": "Fashion",
+      "offsetY": 0.0,
+      "order": 10.0,
+      "style": {
+        "content": "Fashion",
+        "fontFamily": "Abril Fatface",
+        "fontSize": 0.11,
+        "fontWeight": 400,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.pixel",
+      "language": "Latin",
+      "name": "Pixel",
+      "offsetY": 0.0,
+      "order": 11.0,
+      "style": {
+        "color": "#7dff6a",
+        "content": "Pixel",
+        "fontFamily": "Pixelify Sans",
+        "fontSize": 0.09,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.lower-third",
+      "language": "Latin",
+      "name": "Lower third",
+      "offsetY": 0.32,
+      "order": 12.0,
+      "style": {
+        "align": "left",
+        "background": "#c6f432",
+        "color": "#10160a",
+        "content": "Name — Title",
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": 0.05,
+        "fontWeight": 600,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.western",
+      "language": "Latin",
+      "name": "Western",
+      "offsetY": 0.0,
+      "order": 13.0,
+      "style": {
+        "color": "#f2c46d",
+        "content": "WESTERN",
+        "fontFamily": "Frijole",
+        "fontSize": 0.09,
+        "fontWeight": 400,
+        "strokeColor": "#3b1f0a",
+        "strokeWidth": 0.006
+      }
+    },
+    {
+      "id": "concat.diner",
+      "language": "Latin",
+      "name": "Diner",
+      "offsetY": 0.0,
+      "order": 14.0,
+      "style": {
+        "color": "#ff4d4d",
+        "content": "Diner",
+        "fontFamily": "Lobster",
+        "fontSize": 0.11,
+        "fontWeight": 400,
+        "strokeColor": "#ffffff",
+        "strokeWidth": 0.006
+      }
+    },
+    {
+      "id": "concat.stencil",
+      "language": "Latin",
+      "name": "Stencil",
+      "offsetY": 0.0,
+      "order": 15.0,
+      "style": {
+        "content": "STENCIL",
+        "fontFamily": "Staatliches",
+        "fontSize": 0.12,
+        "fontWeight": 400,
+        "tracking": 0.04
+      }
+    },
+    {
+      "id": "concat.cartoon",
+      "language": "Latin",
+      "name": "Cartoon",
+      "offsetY": 0.0,
+      "order": 16.0,
+      "style": {
+        "color": "#ff8a3d",
+        "content": "Cartoon",
+        "fontFamily": "Londrina Solid",
+        "fontSize": 0.12,
+        "fontWeight": 900,
+        "strokeColor": "#ffffff",
+        "strokeWidth": 0.01
+      }
+    },
+    {
+      "id": "concat.handwritten",
+      "language": "Latin",
+      "name": "Handwritten",
+      "offsetY": 0.0,
+      "order": 17.0,
+      "style": {
+        "content": "Handwritten",
+        "fontFamily": "Caveat Brush",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.code",
+      "language": "Latin",
+      "name": "Code",
+      "offsetY": 0.0,
+      "order": 18.0,
+      "style": {
+        "align": "left",
+        "background": "#0d1117e6",
+        "color": "#e6edf3",
+        "content": "code()",
+        "fontFamily": "Google Sans Code",
+        "fontSize": 0.05,
+        "fontWeight": 400,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.mission",
+      "language": "Latin",
+      "name": "Mission",
+      "offsetY": 0.0,
+      "order": 19.0,
+      "style": {
+        "color": "#c8d6a0",
+        "content": "MISSION",
+        "fontFamily": "Black Ops One",
+        "fontSize": 0.1,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.clean",
+      "language": "Latin",
+      "name": "Clean",
+      "offsetY": 0.0,
+      "order": 20.0,
+      "style": {
+        "content": "Clean",
+        "fontFamily": "Inter",
+        "fontSize": 0.08,
+        "fontWeight": 600,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.candy",
+      "language": "Latin",
+      "name": "Candy",
+      "offsetY": 0.0,
+      "order": 21.0,
+      "style": {
+        "color": "#ff9ad5",
+        "content": "Candy",
+        "fontFamily": "Emilys Candy",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "strokeColor": "#5a1440",
+        "strokeWidth": 0.006
+      }
+    },
+    {
+      "id": "concat.atomic",
+      "language": "Latin",
+      "name": "Atomic",
+      "offsetY": 0.0,
+      "order": 22.0,
+      "style": {
+        "color": "#7fffd4",
+        "content": "Atomic",
+        "fontFamily": "Atomic Age",
+        "fontSize": 0.09,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.blackletter",
+      "language": "Latin",
+      "name": "Blackletter",
+      "offsetY": 0.0,
+      "order": 23.0,
+      "style": {
+        "content": "Headline",
+        "fontFamily": "Germania One",
+        "fontSize": 0.11,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.zoo",
+      "language": "Latin",
+      "name": "Zoo",
+      "offsetY": 0.0,
+      "order": 24.0,
+      "style": {
+        "color": "#ffd23f",
+        "content": "ZOO",
+        "fontFamily": "Zen Tokyo Zoo",
+        "fontSize": 0.12,
+        "fontWeight": 400,
+        "strokeColor": "#1a1a1a",
+        "strokeWidth": 0.006
+      }
+    },
+    {
+      "id": "concat.hairline",
+      "language": "Latin",
+      "name": "Hairline",
+      "offsetY": 0.0,
+      "order": 25.0,
+      "style": {
+        "content": "HAIRLINE",
+        "fontFamily": "Bungee Hairline",
+        "fontSize": 0.09,
+        "fontWeight": 400,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.scribble",
+      "language": "Latin",
+      "name": "Scribble",
+      "offsetY": 0.0,
+      "order": 26.0,
+      "style": {
+        "content": "Scribble",
+        "fontFamily": "Rubik Scribble",
+        "fontSize": 0.11,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.mystery",
+      "language": "Latin",
+      "name": "Mystery",
+      "offsetY": 0.0,
+      "order": 27.0,
+      "style": {
+        "color": "#c9b6ff",
+        "content": "Mystery",
+        "fontFamily": "Mystery Quest",
+        "fontSize": 0.1,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.friendly",
+      "language": "Latin",
+      "name": "Friendly",
+      "offsetY": 0.0,
+      "order": 28.0,
+      "style": {
+        "content": "Friendly",
+        "fontFamily": "Hammersmith One",
+        "fontSize": 0.08,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.notes",
+      "language": "Latin",
+      "name": "Notes",
+      "offsetY": 0.0,
+      "order": 29.0,
+      "style": {
+        "content": "Notes",
+        "fontFamily": "Shadows Into Light Two",
+        "fontSize": 0.09,
+        "fontWeight": 400,
+        "shadow": false
+      }
+    },
+    {
+      "id": "concat.japanese",
+      "language": "Japanese",
+      "name": "Japanese",
+      "offsetY": 0.0,
+      "order": 30.0,
+      "style": {
+        "content": "こんにちは",
+        "fontFamily": "Kosugi Maru",
+        "fontSize": 0.09,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.hebrew",
+      "language": "Hebrew",
+      "name": "Hebrew",
+      "offsetY": 0.0,
+      "order": 31.0,
+      "style": {
+        "content": "שלום",
+        "fontFamily": "Secular One",
+        "fontSize": 0.1,
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "concat.chinese",
+      "language": "Chinese",
+      "name": "Chinese",
+      "offsetY": 0.0,
+      "order": 32.0,
+      "style": {
+        "content": "你好",
+        "fontFamily": "Noto Sans CJK SC",
+        "fontSize": 0.09,
+        "fontWeight": 400,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.chinese-traditional",
+      "language": "Chinese",
+      "name": "Chinese (Traditional)",
+      "offsetY": 0.0,
+      "order": 33.0,
+      "style": {
+        "color": "#FFE14D",
+        "content": "歡迎",
+        "fontFamily": "Noto Sans CJK SC",
+        "fontSize": 0.09,
+        "fontWeight": 400,
+        "strokeColor": "#1A1A1A",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.korean",
+      "language": "Korean",
+      "name": "Korean",
+      "offsetY": 0.0,
+      "order": 34.0,
+      "style": {
+        "content": "안녕하세요",
+        "fontFamily": "Noto Sans CJK SC",
+        "fontSize": 0.08,
+        "fontWeight": 400,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.007
+      }
+    },
+    {
+      "id": "concat.arabic",
+      "language": "Arabic",
+      "name": "Arabic",
+      "offsetY": 0.0,
+      "order": 40.0,
+      "style": {
+        "content": "مرحبا",
+        "fontFamily": "Noto Sans Arabic UI",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.persian",
+      "language": "Persian",
+      "name": "Persian",
+      "offsetY": 0.0,
+      "order": 41.0,
+      "style": {
+        "color": "#FFE14D",
+        "content": "سلام",
+        "fontFamily": "Noto Sans Arabic UI",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "strokeColor": "#1A1A1A",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.urdu",
+      "language": "Urdu",
+      "name": "Urdu",
+      "offsetY": 0.0,
+      "order": 42.0,
+      "style": {
+        "content": "خوش آمدید",
+        "fontFamily": "Noto Sans Arabic UI",
+        "fontSize": 0.09,
+        "fontWeight": 400,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.hindi",
+      "language": "Hindi",
+      "name": "Hindi",
+      "offsetY": 0.0,
+      "order": 50.0,
+      "style": {
+        "content": "नमस्ते",
+        "fontFamily": "Noto Sans Devanagari",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.bengali",
+      "language": "Bengali",
+      "name": "Bengali",
+      "offsetY": 0.0,
+      "order": 51.0,
+      "style": {
+        "content": "স্বাগতম",
+        "fontFamily": "Noto Sans Bengali",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.thai",
+      "language": "Thai",
+      "name": "Thai",
+      "offsetY": 0.0,
+      "order": 52.0,
+      "style": {
+        "content": "สวัสดี",
+        "fontFamily": "Noto Sans Thai",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.vietnamese",
+      "language": "Vietnamese",
+      "name": "Vietnamese",
+      "offsetY": 0.0,
+      "order": 60.0,
+      "style": {
+        "content": "Xin chào",
+        "fontFamily": "Montserrat",
+        "fontSize": 0.09,
+        "fontWeight": 900,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.01
+      }
+    },
+    {
+      "id": "concat.russian",
+      "language": "Cyrillic",
+      "name": "Russian",
+      "offsetY": 0.0,
+      "order": 61.0,
+      "style": {
+        "content": "Привет",
+        "fontFamily": "Montserrat",
+        "fontSize": 0.09,
+        "fontWeight": 800,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.01
+      }
+    },
+    {
+      "id": "concat.ukrainian",
+      "language": "Cyrillic",
+      "name": "Ukrainian",
+      "offsetY": 0.0,
+      "order": 62.0,
+      "style": {
+        "color": "#FFD500",
+        "content": "Привіт",
+        "fontFamily": "Lobster",
+        "fontSize": 0.1,
+        "fontWeight": 400,
+        "strokeColor": "#0057B7",
+        "strokeWidth": 0.008
+      }
+    },
+    {
+      "id": "concat.greek",
+      "language": "Greek",
+      "name": "Greek",
+      "offsetY": 0.0,
+      "order": 63.0,
+      "style": {
+        "content": "Γειά σου",
+        "fontFamily": "Inter",
+        "fontSize": 0.09,
+        "fontWeight": 700,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.008
+      }
+    }
+  ]
+}

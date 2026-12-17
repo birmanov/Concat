@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FoilBalloon.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-foil-balloon"
+name = "Foil Balloon"
+kind = "transition"
+category = "3D"
+order = 250
+description = "The outgoing picture is blown up into a shiny foil balloon, its welded seams drawing in and puckering, its skin catching bright reflections; it floats off, tumbles over in the air, and its back is the incoming picture, which lets the air out and flattens into the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

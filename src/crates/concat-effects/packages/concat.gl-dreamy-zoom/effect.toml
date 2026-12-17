@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (DreamyZoom.glsl) by Zeh Fernando.
+
+format = 2
+
+[effect]
+id = "concat.gl-dreamy-zoom"
+name = "Dreamy Zoom"
+kind = "transition"
+category = "Zoom"
+order = 217
+description = "Zooms and rotates into a bright flash, then out to the incoming image. By Zeh Fernando, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

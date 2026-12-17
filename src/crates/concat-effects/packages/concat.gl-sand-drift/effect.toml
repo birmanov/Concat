@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SandDrift.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-sand-drift"
+name = "Sand Drift"
+kind = "transition"
+category = "Distort"
+order = 429
+description = "The outgoing picture turns into a sand drawing on a glowing light table; gusts of wind lift the grains, which drift and curl in eddies all over the frame and settle again into the incoming picture's sand drawing, which then takes its colours back. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

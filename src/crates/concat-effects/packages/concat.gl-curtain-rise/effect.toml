@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CurtainRise.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-curtain-rise"
+name = "Curtain Rise"
+kind = "transition"
+category = "3D"
+order = 188
+description = "The outgoing image rises like a theater festoon curtain: cords lift its hem into scalloped swags while the fabric gathers into shaded ruffles, and it is drawn up out of the frame over the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

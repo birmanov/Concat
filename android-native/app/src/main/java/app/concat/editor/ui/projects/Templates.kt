@@ -83,6 +83,8 @@ class TemplatesViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun load() {
         viewModelScope.launch {
+            // A fresh install's gallery: the starting set, made once by the engine.
+            runCatching { TemplateSeeder.seed(getApplication()) }
             val templates = runCatching { app.api.templates() }
             _ui.update {
                 it.copy(loading = false, templates = templates.getOrDefault(emptyList()), message = templates.exceptionOrNull()?.message)

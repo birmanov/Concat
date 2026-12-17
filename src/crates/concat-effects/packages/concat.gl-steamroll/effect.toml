@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Steamroll.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-steamroll"
+name = "Steamroll"
+kind = "transition"
+category = "3D"
+order = 497
+description = "The incoming picture arrives wound on a heavy roller that rolls across the outgoing one from left to right, pressing it down and bunching it up in its shadow just ahead of its contact line, and lays the incoming picture down flat behind it as it unrolls. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

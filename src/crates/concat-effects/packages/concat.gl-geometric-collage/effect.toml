@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GeometricCollage.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-geometric-collage"
+name = "Geometric Collage"
+kind = "transition"
+category = "Spin"
+order = 261
+description = "The incoming image arrives cut into a geometric poster of quarter discs, half discs, triangles and their complements: piece after piece swings in around a corner of its cell, a flat plate of color just ahead of it, and lands flat with a soft paper shadow. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

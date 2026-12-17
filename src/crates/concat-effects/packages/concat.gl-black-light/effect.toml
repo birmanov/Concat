@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BlackLight.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-black-light"
+name = "Black Light"
+kind = "transition"
+category = "Light"
+order = 117
+description = "The house lights go out and ultraviolet comes on: the outgoing picture's whites glow lavender and its saturated colors turn neon with a soft halo over a deep violet dark; the incoming picture's most fluorescent parts light up first, the rest follows, then white light comes back on it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

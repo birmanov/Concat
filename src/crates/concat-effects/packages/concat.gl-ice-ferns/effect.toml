@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (IceFerns.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-ice-ferns"
+name = "Ice Ferns"
+kind = "transition"
+category = "Creative"
+order = 302
+description = "Ferns of ice shoot out one after another across the outgoing picture and grow needle by needle until they meet; each needle is a clear facet that shows the incoming picture a little out of place, then the ice clears and every facet slides into line. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GooeyWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-gooey-wipe"
+name = "Gooey Wipe"
+kind = "transition"
+category = "Wipe"
+order = 275
+description = "Soft, glossy blobs of liquid pop up over the outgoing image, swell and melt into each other, revealing the incoming image until they cover the whole frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

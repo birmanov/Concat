@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ScreenPrintWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-screen-print-wipe"
+name = "Screen Print Wipe"
+kind = "transition"
+category = "Wipe"
+order = 434
+description = "A squeegee sweeps back and forth across the frame four times, pushing a bead of ink ahead of its blade and printing the incoming image one halftone ink at a time, yellow, magenta, cyan then black, slightly out of register and streaky, until the layers settle into register and the dots melt into the full picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

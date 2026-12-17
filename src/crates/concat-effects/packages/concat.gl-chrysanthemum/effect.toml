@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Chrysanthemum.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-chrysanthemum"
+name = "Chrysanthemum"
+kind = "transition"
+category = "Wipe"
+order = 150
+description = "Firework shells burst one after another over the outgoing picture, each into a sphere of colored sparks whose trails droop under gravity; every trail is a streak of the incoming picture that widens behind its spark until the bursts fill the frame with it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

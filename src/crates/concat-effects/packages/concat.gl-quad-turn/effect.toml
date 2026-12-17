@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (QuadTurn.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-quad-turn"
+name = "Quad Turn"
+kind = "transition"
+category = "Spin"
+order = 403
+description = "The image is cut into square tiles that turn in blocks of four like little turntables, a quarter turn at a time on two staggered grids, lifting over their neighbours and scrambling the outgoing image; a wave flips the tiles over to the incoming image, then the blocks turn back the same way until every tile is home. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

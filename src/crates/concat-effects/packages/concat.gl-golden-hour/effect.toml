@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GoldenHour.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-golden-hour"
+name = "Golden Hour"
+kind = "transition"
+category = "Light"
+order = 273
+description = "The sun sinks over the outgoing picture: its light turns golden, then red, and the bright parts cast long shadows that stretch sideways across it; at dusk the picture changes and the sun rises from the other side on the incoming one, its shadows pointing the other way and shortening back to noon. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

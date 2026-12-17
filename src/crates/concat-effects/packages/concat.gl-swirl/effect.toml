@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Swirl.glsl) by Sergey Kosarevsky.
+
+format = 2
+
+[effect]
+id = "concat.gl-swirl"
+name = "Swirl"
+kind = "transition"
+category = "Spin"
+order = 513
+description = "The image twists into a round swirl around the center that peaks mid-way, where the outgoing image dissolves into the incoming one, then untwists. By Sergey Kosarevsky, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

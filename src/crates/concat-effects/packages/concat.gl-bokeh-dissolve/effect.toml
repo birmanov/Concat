@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BokehDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-bokeh-dissolve"
+name = "Bokeh Dissolve"
+kind = "transition"
+category = "Light"
+order = 124
+description = "The image falls out of focus like a camera lens, its highlights swelling into large bright bokeh discs, and the incoming image sharpens back out of its own bokeh. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

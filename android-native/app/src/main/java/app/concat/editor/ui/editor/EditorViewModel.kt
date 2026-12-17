@@ -71,6 +71,9 @@ data class EditorUi(
  * then `preview.refresh()`, and the reply is the new state, so the screen
  * never guesses. Engine calls run on the IO dispatcher, one edit at a time.
  */
+/** A picture sticker's width over the frame's fitted width, as it lands. */
+private const val STICKER_SCALE = 0.34
+
 class EditorViewModel(application: Application, val path: String) : AndroidViewModel(application) {
     private val app = application.concat
     private val api = app.api
@@ -611,7 +614,7 @@ class EditorViewModel(application: Application, val path: String) : AndroidViewM
     }
 
     /** A new title at the playhead, or the selected one restyled when [clipId] names it. */
-    fun saveText(clipId: String?, content: String, fontSize: Double, color: String, fontWeight: Double? = null) {
+    fun saveText(clipId: String?, content: String, fontSize: Double, color: String, fontWeight: Double? = null, look: Library.TextLook? = null) {
         if (content.isBlank()) return
         val existing = _ui.value.view?.clip(clipId)
         val lane = existing?.let { clip -> _ui.value.view?.tracks?.firstOrNull { it.id == clip.trackId } }
@@ -620,16 +623,19 @@ class EditorViewModel(application: Application, val path: String) : AndroidViewM
             if (existing != null && lane != null && captions != null) {
                 // A caption: its words are its own, its look is the lane's,
                 // and the lane's look restyles every caption on it - one edit.
-                val words = Commands.updateClip(existing.id, JSONObject().put("text", Commands.textStyle(content, fontSize, color, existing.text, fontWeight)))
-                val style = Commands.textStyle("", fontSize, color, captions.optJSONObject("style"), fontWeight)
+                val words = Commands.updateClip(existing.id, JSONObject().put("text", Commands.textStyle(content, fontSize, color, look?.style ?: existing.text, fontWeight)))
+                val style = Commands.textStyle("", fontSize, color, look?.style ?: captions.optJSONObject("style"), fontWeight)
                 val look = JSONObject(captions.toString()).put("style", style)
                 apply(Commands.batch(listOf(words, Commands.setCaptionLook(lane.id, look))))
             } else if (existing != null) {
-                apply(Commands.updateClip(existing.id, JSONObject().put("text", Commands.textStyle(content, fontSize, color, existing.text, fontWeight))))
+                apply(Commands.updateClip(existing.id, JSONObject().put("text", Commands.textStyle(content, fontSize, color, look?.style ?: existing.text, fontWeight))))
             } else {
-                val view = apply(Commands.addTextClip(_ui.value.position, Commands.textStyle(content, fontSize, color, fontWeight = fontWeight)))
-                view.createdId?.let { id -> _ui.update { it.copy(selected = id) } }
-                view
+                val view = apply(Commands.addTextClip(_ui.value.position, Commands.textStyle(content, fontSize, color, look?.style, fontWeight)))
+                val id = view.createdId ?: return@change view
+                _ui.update { it.copy(selected = id) }
+                // A look made to sit low (a lower third) lands there.
+                val below = look?.offsetY ?: 0.0
+                if (below != 0.0) apply(Commands.setClipTransform(id, 1.0, 0.0, below, 0.0)) else view
             }
         }
     }
@@ -663,6 +669,33 @@ class EditorViewModel(application: Application, val path: String) : AndroidViewM
             val view = apply(Commands.addShapeClip(_ui.value.position, card.style, name))
             view.createdId?.let { id -> _ui.update { it.copy(selected = id) } }
             view
+        }
+    }
+
+    /**
+     * A picture sticker from the APK's shelves at the playhead: the picture
+     * on a new lane on top, a third of the frame wide in the middle, and
+     * selected, as one undo step.
+     */
+    fun addPictureSticker(sticker: Library.Sticker) {
+        change(t(R.string.phoneEditor_sticker)) {
+            val file = Library.file(getApplication(), app.mediaDir, sticker.asset)
+            val after = api.import(path, file.absolutePath)
+            val id = after.createdId ?: after.media.firstOrNull { it.path == file.absolutePath }?.id ?: return@change after
+            val lane = apply(Commands.addTrack(bottom = false))
+            val trackId = lane.createdId ?: lane.tracks.last().id
+            val placed = apply(Commands.addClip(id, trackId, _ui.value.position, ripple = false))
+            val clip = placed.createdId ?: return@change placed
+            _ui.update { it.copy(selected = clip) }
+            apply(Commands.setClipTransform(clip, STICKER_SCALE, 0.0, 0.0, 0.0))
+        }
+    }
+
+    /** A sound effect from the APK's library at the playhead, selected. */
+    fun addLibrarySound(sound: Library.Sound) {
+        viewModelScope.launch {
+            val file = Library.file(getApplication(), app.mediaDir, sound.asset)
+            placeSound(file.absolutePath, _ui.value.position, sound.name)
         }
     }
 

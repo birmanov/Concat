@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GlassRelief.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-glass-relief"
+name = "Glass Relief"
+kind = "transition"
+category = "Dissolve"
+order = 262
+description = "The shapes of the incoming image rise through the outgoing one as clear molded glass, bending it and catching the light along their outlines; then the glass fills with the incoming image's colors, brightest parts first, and melts flat into it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Supergraphic.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-supergraphic"
+name = "Supergraphic"
+kind = "transition"
+category = "Glitch"
+order = 509
+description = "The outgoing image's flat tones straighten into one big S of parallel stripes that slowly turns; round-headed stripes of the incoming image's colors race along the S, each at its own start, then the stripes bend into the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

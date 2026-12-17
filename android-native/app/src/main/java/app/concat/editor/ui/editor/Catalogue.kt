@@ -7,8 +7,13 @@ import android.app.Application
 import androidx.annotation.StringRes
 import app.concat.editor.R
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.State
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -134,6 +139,7 @@ fun CatalogueSheet(shelf: Shelf, catalogue: CatalogueViewModel, editor: EditorVi
     var tab by remember { mutableStateOf(if (adjustFirst) 1 else 0) }
     var query by remember { mutableStateOf("") }
     var category by remember { mutableStateOf<String?>(null) }
+    val clock = rememberReelClock()
     LaunchedEffect(Unit) { catalogue.load() }
 
     val offered = state.packages.filter { it.kind in kinds }
@@ -177,7 +183,7 @@ fun CatalogueSheet(shelf: Shelf, catalogue: CatalogueViewModel, editor: EditorVi
                             Text(group, color = Palette.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
                         }
                         items(packages, key = { it.id }) { pkg ->
-                            PackageTile(pkg, enabled = clip != null || shelf == Shelf.Transitions) {
+                            PackageTile(pkg, enabled = clip != null || shelf == Shelf.Transitions, clock = clock) {
                                 editor.applyPackage(pkg.kind, pkg.id, pkg.name)
                                 if (pkg.params.any { it.sliderable }) tab = 1
                             }
@@ -192,19 +198,33 @@ fun CatalogueSheet(shelf: Shelf, catalogue: CatalogueViewModel, editor: EditorVi
     }
 }
 
+/**
+ * A package's tile: its reel playing, as the desktop's card plays under the
+ * pointer - every tile on screen at once, a phone having no pointer to
+ * wait for - else its card while the reel is read or when it has none,
+ * else, for a package the APK carries no pictures of, its initials on a
+ * colour of its own.
+ */
 @Composable
-private fun PackageTile(pkg: PackageInfo, enabled: Boolean, onClick: () -> Unit) {
+private fun PackageTile(pkg: PackageInfo, enabled: Boolean, clock: State<Long>, onClick: () -> Unit) {
     val hue = (pkg.id.hashCode() and 0xff) * 360f / 256f
+    val card = rememberPreview(Previews.card(pkg.id))
+    val reel = rememberPreview(Previews.reel(pkg.id))
     Column(
         Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = enabled, onClick = onClick).padding(4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(10.dp))
-                .background(Color.hsv(hue, 0.45f, if (enabled) 0.55f else 0.3f)),
+                .background(Color.hsv(hue, 0.45f, if (enabled) 0.55f else 0.3f))
+                .alpha(if (enabled) 1f else 0.45f),
             contentAlignment = Alignment.Center,
         ) {
-            Text(pkg.name.take(2), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            when {
+                reel != null -> ReelPicture(reel, clock)
+                card != null -> Image(card, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                else -> Text(pkg.name.take(2), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            }
         }
         Spacer(Modifier.height(4.dp))
         Text(pkg.name, color = Palette.text, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)

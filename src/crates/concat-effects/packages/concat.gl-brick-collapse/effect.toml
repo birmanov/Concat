@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BrickCollapse.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-brick-collapse"
+name = "Brick Collapse"
+kind = "transition"
+category = "Creative"
+order = 132
+description = "Faint mortar joints turn the outgoing image into a brick wall: one brick of the bottom course is yanked out downward, the steep wedge of bricks it held drops through the hole, and the collapse spreads sideways course by course until the last bricks at the edges tumble out and the incoming image stands where the wall was. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

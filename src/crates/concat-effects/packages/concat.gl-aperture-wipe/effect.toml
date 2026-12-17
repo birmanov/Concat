@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ApertureWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-aperture-wipe"
+name = "Aperture Wipe"
+kind = "transition"
+category = "Wipe"
+order = 106
+description = "A camera aperture opens its turning blades to reveal the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

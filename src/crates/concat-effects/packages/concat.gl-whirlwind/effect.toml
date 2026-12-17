@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Whirlwind.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-whirlwind"
+name = "Whirlwind"
+kind = "transition"
+category = "Slide"
+order = 568
+description = "A whirlwind crosses the frame from left to right: it winds the outgoing image into a spiral around its eye and draws it inward as it passes, and leaves the incoming image in its wake, which unwinds and straightens out behind it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

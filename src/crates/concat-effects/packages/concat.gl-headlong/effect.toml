@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Headlong.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-headlong"
+name = "Headlong"
+kind = "transition"
+category = "Zoom"
+order = 283
+description = "The outgoing image turns into flat dark shapes on an empty page and the view plunges headlong into its emptiest spot, the shapes rushing out past; in the void a tiny silhouette of the incoming image appears, grows all the way and fills in with its colors. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

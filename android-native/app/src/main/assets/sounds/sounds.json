@@ -1,0 +1,503 @@
+{
+ "categories": [
+  {
+   "id": "whoosh",
+   "ru": "Переходы",
+   "en": "Whooshes"
+  },
+  {
+   "id": "impact",
+   "ru": "Удары",
+   "en": "Impacts"
+  },
+  {
+   "id": "riser",
+   "ru": "Нарастания",
+   "en": "Risers"
+  },
+  {
+   "id": "ui",
+   "ru": "Интерфейс",
+   "en": "Interface"
+  },
+  {
+   "id": "fun",
+   "ru": "Смешные",
+   "en": "Fun"
+  },
+  {
+   "id": "ambience",
+   "ru": "Атмосфера",
+   "en": "Ambience"
+  },
+  {
+   "id": "music",
+   "ru": "Музыка",
+   "en": "Music"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "whoosh-fast",
+   "category": "whoosh",
+   "ru": "Свист быстрый",
+   "en": "Fast whoosh",
+   "seconds": 0.55
+  },
+  {
+   "id": "whoosh-slow",
+   "category": "whoosh",
+   "ru": "Свист плавный",
+   "en": "Slow whoosh",
+   "seconds": 1.3
+  },
+  {
+   "id": "whoosh-deep",
+   "category": "whoosh",
+   "ru": "Глубокий пролёт",
+   "en": "Deep whoosh",
+   "seconds": 1.0
+  },
+  {
+   "id": "swoosh-up",
+   "category": "whoosh",
+   "ru": "Взмах вверх",
+   "en": "Swoosh up",
+   "seconds": 0.7
+  },
+  {
+   "id": "swoosh-down",
+   "category": "whoosh",
+   "ru": "Взмах вниз",
+   "en": "Swoosh down",
+   "seconds": 0.7
+  },
+  {
+   "id": "swipe",
+   "category": "whoosh",
+   "ru": "Смахивание",
+   "en": "Swipe",
+   "seconds": 0.3
+  },
+  {
+   "id": "double-whoosh",
+   "category": "whoosh",
+   "ru": "Двойной свист",
+   "en": "Double whoosh",
+   "seconds": 1.0
+  },
+  {
+   "id": "fly-by",
+   "category": "whoosh",
+   "ru": "Пролёт мимо",
+   "en": "Fly-by",
+   "seconds": 1.6
+  },
+  {
+   "id": "boom",
+   "category": "impact",
+   "ru": "Бум",
+   "en": "Boom",
+   "seconds": 3.7
+  },
+  {
+   "id": "hit",
+   "category": "impact",
+   "ru": "Удар",
+   "en": "Hit",
+   "seconds": 0.6
+  },
+  {
+   "id": "punch",
+   "category": "impact",
+   "ru": "Удар кулаком",
+   "en": "Punch",
+   "seconds": 0.4
+  },
+  {
+   "id": "thud",
+   "category": "impact",
+   "ru": "Глухой стук",
+   "en": "Thud",
+   "seconds": 0.5
+  },
+  {
+   "id": "cinematic-hit",
+   "category": "impact",
+   "ru": "Кино-удар",
+   "en": "Cinematic hit",
+   "seconds": 5.5
+  },
+  {
+   "id": "bass-drop",
+   "category": "impact",
+   "ru": "Бас-дроп",
+   "en": "Bass drop",
+   "seconds": 2.5
+  },
+  {
+   "id": "slam",
+   "category": "impact",
+   "ru": "Хлопок двери",
+   "en": "Slam",
+   "seconds": 1.5
+  },
+  {
+   "id": "glass",
+   "category": "impact",
+   "ru": "Звон стекла",
+   "en": "Glass",
+   "seconds": 1.4
+  },
+  {
+   "id": "riser-noise",
+   "category": "riser",
+   "ru": "Нарастание шум",
+   "en": "Noise riser",
+   "seconds": 3.0
+  },
+  {
+   "id": "riser-tone",
+   "category": "riser",
+   "ru": "Нарастание тон",
+   "en": "Tone riser",
+   "seconds": 3.0
+  },
+  {
+   "id": "tension",
+   "category": "riser",
+   "ru": "Напряжение",
+   "en": "Tension",
+   "seconds": 4.0
+  },
+  {
+   "id": "reverse-hit",
+   "category": "riser",
+   "ru": "Обратный удар",
+   "en": "Reverse hit",
+   "seconds": 1.6
+  },
+  {
+   "id": "power-up",
+   "category": "riser",
+   "ru": "Заряд",
+   "en": "Power up",
+   "seconds": 1.2
+  },
+  {
+   "id": "power-down",
+   "category": "riser",
+   "ru": "Разрядка",
+   "en": "Power down",
+   "seconds": 1.4
+  },
+  {
+   "id": "click",
+   "category": "ui",
+   "ru": "Клик",
+   "en": "Click",
+   "seconds": 0.06
+  },
+  {
+   "id": "tap",
+   "category": "ui",
+   "ru": "Тап",
+   "en": "Tap",
+   "seconds": 0.1
+  },
+  {
+   "id": "pop",
+   "category": "ui",
+   "ru": "Поп",
+   "en": "Pop",
+   "seconds": 0.18
+  },
+  {
+   "id": "bubble",
+   "category": "ui",
+   "ru": "Пузырь",
+   "en": "Bubble",
+   "seconds": 0.25
+  },
+  {
+   "id": "ding",
+   "category": "ui",
+   "ru": "Дзынь",
+   "en": "Ding",
+   "seconds": 1.6
+  },
+  {
+   "id": "bell",
+   "category": "ui",
+   "ru": "Колокольчик",
+   "en": "Bell",
+   "seconds": 3.5
+  },
+  {
+   "id": "notification",
+   "category": "ui",
+   "ru": "Уведомление",
+   "en": "Notification",
+   "seconds": 1.2
+  },
+  {
+   "id": "success",
+   "category": "ui",
+   "ru": "Успех",
+   "en": "Success",
+   "seconds": 2.2
+  },
+  {
+   "id": "error",
+   "category": "ui",
+   "ru": "Ошибка",
+   "en": "Error",
+   "seconds": 0.5
+  },
+  {
+   "id": "beep",
+   "category": "ui",
+   "ru": "Бип",
+   "en": "Beep",
+   "seconds": 0.25
+  },
+  {
+   "id": "censor",
+   "category": "ui",
+   "ru": "Запикивание",
+   "en": "Censor bleep",
+   "seconds": 0.8
+  },
+  {
+   "id": "typing",
+   "category": "ui",
+   "ru": "Печать",
+   "en": "Typing",
+   "seconds": 1.6
+  },
+  {
+   "id": "camera",
+   "category": "ui",
+   "ru": "Затвор камеры",
+   "en": "Camera shutter",
+   "seconds": 0.3
+  },
+  {
+   "id": "coin",
+   "category": "ui",
+   "ru": "Монетка",
+   "en": "Coin",
+   "seconds": 0.6
+  },
+  {
+   "id": "cash",
+   "category": "ui",
+   "ru": "Касса",
+   "en": "Cash register",
+   "seconds": 1.4
+  },
+  {
+   "id": "boing",
+   "category": "fun",
+   "ru": "Боинг",
+   "en": "Boing",
+   "seconds": 0.9
+  },
+  {
+   "id": "spring",
+   "category": "fun",
+   "ru": "Пружина",
+   "en": "Spring",
+   "seconds": 0.7
+  },
+  {
+   "id": "slide-up",
+   "category": "fun",
+   "ru": "Свисток вверх",
+   "en": "Slide whistle up",
+   "seconds": 0.9
+  },
+  {
+   "id": "slide-down",
+   "category": "fun",
+   "ru": "Свисток вниз",
+   "en": "Slide whistle down",
+   "seconds": 0.9
+  },
+  {
+   "id": "fail",
+   "category": "fun",
+   "ru": "Провал",
+   "en": "Fail trombone",
+   "seconds": 3.4
+  },
+  {
+   "id": "tada",
+   "category": "fun",
+   "ru": "Та-да!",
+   "en": "Ta-da",
+   "seconds": 3.0
+  },
+  {
+   "id": "rimshot",
+   "category": "fun",
+   "ru": "Ба-дум-тсс",
+   "en": "Rimshot",
+   "seconds": 1.4
+  },
+  {
+   "id": "drumroll",
+   "category": "fun",
+   "ru": "Барабанная дробь",
+   "en": "Drum roll",
+   "seconds": 3.4
+  },
+  {
+   "id": "laser",
+   "category": "fun",
+   "ru": "Лазер",
+   "en": "Laser",
+   "seconds": 0.35
+  },
+  {
+   "id": "zap",
+   "category": "fun",
+   "ru": "Разряд",
+   "en": "Zap",
+   "seconds": 0.4
+  },
+  {
+   "id": "glitch",
+   "category": "fun",
+   "ru": "Глитч",
+   "en": "Glitch",
+   "seconds": 0.9
+  },
+  {
+   "id": "robot",
+   "category": "fun",
+   "ru": "Робот",
+   "en": "Robot beeps",
+   "seconds": 1.0
+  },
+  {
+   "id": "pop-cork",
+   "category": "fun",
+   "ru": "Пробка",
+   "en": "Cork pop",
+   "seconds": 0.5
+  },
+  {
+   "id": "kiss",
+   "category": "fun",
+   "ru": "Чмок",
+   "en": "Kiss",
+   "seconds": 0.15
+  },
+  {
+   "id": "wind",
+   "category": "ambience",
+   "ru": "Ветер",
+   "en": "Wind",
+   "seconds": 8.0
+  },
+  {
+   "id": "rain",
+   "category": "ambience",
+   "ru": "Дождь",
+   "en": "Rain",
+   "seconds": 8.0
+  },
+  {
+   "id": "ocean",
+   "category": "ambience",
+   "ru": "Море",
+   "en": "Ocean waves",
+   "seconds": 10.0
+  },
+  {
+   "id": "fire",
+   "category": "ambience",
+   "ru": "Костёр",
+   "en": "Campfire",
+   "seconds": 8.0
+  },
+  {
+   "id": "heartbeat",
+   "category": "ambience",
+   "ru": "Сердцебиение",
+   "en": "Heartbeat",
+   "seconds": 4.6
+  },
+  {
+   "id": "clock",
+   "category": "ambience",
+   "ru": "Часы тикают",
+   "en": "Clock ticking",
+   "seconds": 4.1
+  },
+  {
+   "id": "crowd-cheer",
+   "category": "ambience",
+   "ru": "Ликование",
+   "en": "Cheer",
+   "seconds": 3.5
+  },
+  {
+   "id": "applause",
+   "category": "ambience",
+   "ru": "Аплодисменты",
+   "en": "Applause",
+   "seconds": 4.0
+  },
+  {
+   "id": "jingle-happy",
+   "category": "music",
+   "ru": "Весёлая заставка",
+   "en": "Happy jingle",
+   "seconds": 3.0
+  },
+  {
+   "id": "jingle-win",
+   "category": "music",
+   "ru": "Победа",
+   "en": "Win jingle",
+   "seconds": 2.8
+  },
+  {
+   "id": "jingle-mystery",
+   "category": "music",
+   "ru": "Загадка",
+   "en": "Mystery sting",
+   "seconds": 5.0
+  },
+  {
+   "id": "jingle-sad",
+   "category": "music",
+   "ru": "Грустно",
+   "en": "Sad sting",
+   "seconds": 4.3
+  },
+  {
+   "id": "beat-pop",
+   "category": "music",
+   "ru": "Бит поп (8 с)",
+   "en": "Pop beat (8 s)",
+   "seconds": 8.4
+  },
+  {
+   "id": "beat-lofi",
+   "category": "music",
+   "ru": "Лоу-фай (8 с)",
+   "en": "Lo-fi loop (8 s)",
+   "seconds": 6.6
+  },
+  {
+   "id": "beat-trap",
+   "category": "music",
+   "ru": "Трэп (8 с)",
+   "en": "Trap beat (8 s)",
+   "seconds": 7.36
+  }
+ ]
+}

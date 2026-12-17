@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Gallery.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-gallery"
+name = "Gallery"
+kind = "transition"
+category = "3D"
+order = 259
+description = "The camera pulls back from the outgoing image to show it as a slide hanging in a row on a wall in perspective, the row glides along as each slide turns away from the center, and the camera moves back in on the incoming slide until it fills the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

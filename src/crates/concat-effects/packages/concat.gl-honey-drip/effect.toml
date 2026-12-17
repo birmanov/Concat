@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (HoneyDrip.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-honey-drip"
+name = "Honey Drip"
+kind = "transition"
+category = "Distort"
+order = 293
+description = "The outgoing image sags like honey hanging from the top of the frame: its bottom gathers into one heavy amber drop that pulls the middle into a thinning glossy thread, the thread snaps, the drop falls out of the frame and the rest springs back up, revealing the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

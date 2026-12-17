@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TileBlast.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-tile-blast"
+name = "Tile Blast"
+kind = "transition"
+category = "3D"
+order = 519
+description = "The outgoing image breaks into square tiles that blast toward the viewer from a point, the nearest ones first, each one tumbling and growing in perspective as it flies out past the frame, uncovering the incoming image behind them. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

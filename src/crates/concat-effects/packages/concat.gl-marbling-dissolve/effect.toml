@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (MarblingDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-marbling-dissolve"
+name = "Marbling Dissolve"
+kind = "transition"
+category = "Distort"
+order = 346
+description = "The incoming image floats onto the outgoing one in thin bands of ink that a rake drags into zigzags and a fine comb pulls into feathers, like marbled paper; the bands widen until they cover the frame and the combs pull back out, leaving the incoming image clean. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

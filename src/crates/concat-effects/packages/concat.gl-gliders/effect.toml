@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Gliders.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-gliders"
+name = "Gliders"
+kind = "transition"
+category = "Shapes"
+order = 263
+description = "A flock of tiny five-cell gliders from the cellular automaton wriggles diagonally across a faint grid on the outgoing picture; every cell a glider brings to life turns into the incoming picture, so the new image is laid down in their wake. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

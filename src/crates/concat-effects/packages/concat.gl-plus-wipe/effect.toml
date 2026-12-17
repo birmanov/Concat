@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PlusWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-plus-wipe"
+name = "Plus Wipe"
+kind = "transition"
+category = "Wipe"
+order = 387
+description = "A plus-shaped cross grows from the center and widens its arms until the incoming image fills the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

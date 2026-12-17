@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PaintBucket.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-paint-bucket"
+name = "Paint Bucket"
+kind = "transition"
+category = "Creative"
+order = 366
+description = "The incoming image is poured in like a paint-bucket fill from two points: the areas of its picture that match the paint's colour flood in almost at once and stop at their outlines, then the bucket's tolerance widens and the other shapes fill in one after another, a light sheen running along the advancing fill. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

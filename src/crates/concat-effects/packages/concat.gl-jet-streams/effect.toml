@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (JetStreams.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-jet-streams"
+name = "Jet Streams"
+kind = "transition"
+category = "Distort"
+order = 314
+description = "Winds blow in opposite directions along rows of the outgoing picture, drawing it into the bands, curls and oval storm of a giant planet; the bands take the colors of the incoming picture strand by strand, and the same winds carry it into place. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

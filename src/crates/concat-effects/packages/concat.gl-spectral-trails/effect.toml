@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SpectralTrails.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-spectral-trails"
+name = "Spectral Trails"
+kind = "transition"
+category = "Zoom"
+order = 473
+description = "The image whirls round and zooms while each color of the spectrum lives at a slightly different moment, red leading and violet trailing, so everything drags rainbow streaks; the swap itself runs through the spectrum, and the colors lock back into white light as the incoming image settles. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

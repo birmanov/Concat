@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Prisms.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-prisms"
+name = "Prisms"
+kind = "transition"
+category = "3D"
+order = 397
+description = "The frame is cut into 3D prisms that turn in a cascade, like a rotating billboard, from the outgoing image on one face to the incoming one on the next. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PerlinDissolve.glsl) by Rich Harris.
+
+format = 2
+
+[effect]
+id = "concat.gl-perlin-dissolve"
+name = "Perlin Dissolve"
+kind = "transition"
+category = "Glitch"
+order = 376
+description = "The incoming image appears through blobs of Perlin noise. By Rich Harris, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

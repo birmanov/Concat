@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Treemap.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-treemap"
+name = "Treemap"
+kind = "transition"
+category = "Shapes"
+order = 530
+description = "Thin gutters split the outgoing picture into a treemap of tiles; in each tile a block of the incoming picture grows in from one side and squeezes the old one out while the tile borders slide into a new layout, until the incoming picture fills every tile and the gutters close. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

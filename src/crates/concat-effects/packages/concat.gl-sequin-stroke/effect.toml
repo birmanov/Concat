@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SequinStroke.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-sequin-stroke"
+name = "Sequin Stroke"
+kind = "transition"
+category = "3D"
+order = 435
+description = "The picture becomes a field of overlapping reversible sequins; an unseen hand strokes across it in three sweeps from top to bottom, and the sequins under its round tip turn over in the direction of the stroke with a glint, showing the incoming picture on their backs, while those just outside each sweep lift and fall back. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Oscilloscope.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-oscilloscope"
+name = "Oscilloscope"
+kind = "transition"
+category = "Glitch"
+order = 361
+description = "Collapses the image into glowing green analog oscilloscope waveform scanlines driven by luminance, morphs into the incoming waveforms, and expands back to full color. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LiquidFill.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-liquid-fill"
+name = "Liquid Fill"
+kind = "transition"
+category = "Wipe"
+order = 341
+description = "The incoming image rises over the outgoing one like liquid filling a glass, its surface sloshing in waves, lit by a bright meniscus line, bending the image just below it, with a few bubbles rising through it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

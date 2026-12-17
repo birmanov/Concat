@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FurShake.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-fur-shake"
+name = "Fur Shake"
+kind = "transition"
+category = "Distort"
+order = 257
+description = "The outgoing picture grows a thick coat of fur and shakes itself like a wet animal: the skin rolls from side to side, the long hair whips after it, and each lash leaves more of the coat in the colors of the incoming picture, which settles and grows smooth again. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

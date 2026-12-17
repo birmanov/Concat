@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SnakeBlockWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-snake-block-wipe"
+name = "Snake Block Wipe"
+kind = "transition"
+category = "Wipe"
+order = 461
+description = "Blocks switch to the incoming image one at a time, row after row from the top (or column after column from the left), each line running the opposite way to the one before, like a snake winding across the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

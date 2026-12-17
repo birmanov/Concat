@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ComicPanels.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-comic-panels"
+name = "Comic Panels"
+kind = "transition"
+category = "Zoom"
+order = 172
+description = "The frame splits into slanted comic-book panels with gutters and ink borders; one after another in reading order, each panel lifts off the page with a zoom kick and a drop shadow and punches over to the incoming image, then the gutters close up over the full incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Donut.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-donut"
+name = "Donut"
+kind = "transition"
+category = "3D"
+order = 210
+description = "The outgoing image curls back into a tube along its longer side, then the tube bends round until its two ends meet in a ring, which rolls away out of the frame like a wheel, uncovering the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

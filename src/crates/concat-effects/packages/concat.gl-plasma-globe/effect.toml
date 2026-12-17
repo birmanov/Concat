@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (PlasmaGlobe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-plasma-globe"
+name = "Plasma Globe"
+kind = "transition"
+category = "Wipe"
+order = 386
+description = "The outgoing picture becomes the glass of a plasma globe: the room dims, an electrode lights up in the middle and pink filaments of plasma shoot out from it to the edges of the frame one after another, writhing and drifting; each filament carries the incoming picture, which spreads out along it in a fuzzy violet fringe until the bands merge and the globe switches off on the incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

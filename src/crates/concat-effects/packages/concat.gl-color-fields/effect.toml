@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ColorFields.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-color-fields"
+name = "Color Fields"
+kind = "transition"
+category = "Distort"
+order = 166
+description = "Every part of the outgoing image is drawn toward one of fourteen drifting points, so the image stretches into large soft-cornered fields of flat color edged with the squeezed rest of the picture; field by field the colors turn to the incoming image's, then the fields let go and it spreads back. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

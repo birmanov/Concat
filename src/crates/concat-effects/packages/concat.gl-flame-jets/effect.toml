@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FlameJets.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-flame-jets"
+name = "Flame Jets"
+kind = "transition"
+category = "Wipe"
+order = 243
+description = "A row of six flame jets along the bottom of the frame fires in a chase from the middle pair outward; each jet roars up as a white-hot column with ragged tongues breaking off its top, and the heat plume widening behind it shimmers open onto the incoming image until the plumes meet. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

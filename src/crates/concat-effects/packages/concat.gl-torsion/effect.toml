@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Torsion.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-torsion"
+name = "Torsion"
+kind = "transition"
+category = "Distort"
+order = 529
+description = "Twisting waves run out from the center, each ring of the outgoing image rocking against the next until its shapes stretch into circles of flame-like tongues; the incoming image comes in along the rings, which widen until they meet, and the rocking dies down on it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

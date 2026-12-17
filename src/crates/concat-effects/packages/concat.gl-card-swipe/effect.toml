@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CardSwipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-card-swipe"
+name = "Card Swipe"
+kind = "transition"
+category = "Slide"
+order = 143
+description = "The outgoing image is flicked off like the top card of a stack, swinging around a point below it as it flies out, while the incoming card behind it grows to fill the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

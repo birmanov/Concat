@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Tumble.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-tumble"
+name = "Tumble"
+kind = "transition"
+category = "3D"
+order = 534
+description = "The outgoing image is thrown away like a rigid card, tumbling end over end with a slight spin as it flies off into the distance in perspective, its darker back showing on every flip and its soft shadow shrinking on the incoming image behind it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

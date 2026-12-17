@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ProjectorThrow.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-projector-throw"
+name = "Projector Throw"
+kind = "transition"
+category = "Wipe"
+order = 399
+description = "The lights go down on the outgoing image and a projector throws the incoming one onto it: a small, blurred, keystoned picture of light lands on the scene, tinted by the colors it falls on, then grows, comes into focus and squares up until it fills the frame as the scene beneath it fades away. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

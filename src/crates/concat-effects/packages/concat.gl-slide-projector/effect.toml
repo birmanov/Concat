@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SlideProjector.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-slide-projector"
+name = "Slide Projector"
+kind = "transition"
+category = "Slide"
+order = 452
+description = "A slide projector changes slides: the outgoing picture is jerked up out of the frame, blurring as it leaves the focal plane, the bare lamp flickers on the screen for an instant, then the incoming picture drops in from the top, bounces and hunts for focus before it sharpens. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

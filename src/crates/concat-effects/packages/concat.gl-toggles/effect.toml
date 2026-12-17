@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Toggles.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-toggles"
+name = "Toggles"
+kind = "transition"
+category = "Spin"
+order = 525
+description = "The picture becomes a grid of cards; pressing a card turns it over together with its four neighbours in a plus shape, some cards flipping back to the outgoing picture on the way, until eight presses later every card shows the incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

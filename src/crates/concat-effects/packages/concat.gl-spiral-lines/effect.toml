@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SpiralLines.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-spiral-lines"
+name = "Spiral Lines"
+kind = "transition"
+category = "Creative"
+order = 479
+description = "The outgoing picture is redrawn as one continuous spiral line winding inward on paper, thick in its darks and thin in its lights; the line thins to a hairline spiral from the center out, swells again into the shapes of the incoming picture and spreads back into the full photo. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

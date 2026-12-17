@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (OffsetPrint.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-offset-print"
+name = "Offset Print"
+kind = "transition"
+category = "Glitch"
+order = 360
+description = "Separates the image into grainy fluorescent pink, teal, and yellow soy-ink offset plates that drift out of registration, swap to the incoming plates, and snap back together. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

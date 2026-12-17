@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (IrisFold.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-iris-fold"
+name = "Iris Fold"
+kind = "transition"
+category = "Wipe"
+order = 310
+description = "Folded paper strips of the incoming image slide in one after another around a shrinking polygonal hole, each turned a little from the last so their creased edges spiral inward, until the hole closes on the center. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

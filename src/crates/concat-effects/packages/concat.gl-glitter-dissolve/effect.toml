@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (GlitterDissolve.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-glitter-dissolve"
+name = "Glitter Dissolve"
+kind = "transition"
+category = "3D"
+order = 269
+description = "The image becomes a shimmering field of tiny diamond sequins that flip over in 3D at random moments, each lifting and tilting on its own axis and flashing a glint of light, and land on the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

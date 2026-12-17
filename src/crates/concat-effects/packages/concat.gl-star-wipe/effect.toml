@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (StarWipe.glsl) by Ben Lucas.
+
+format = 2
+
+[effect]
+id = "concat.gl-star-wipe"
+name = "Star Wipe"
+kind = "transition"
+category = "Wipe"
+order = 494
+description = "A growing star reveals the incoming image. By Ben Lucas, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

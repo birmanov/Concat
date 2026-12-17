@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FieldReversal.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-field-reversal"
+name = "Field Reversal"
+kind = "transition"
+category = "Spin"
+order = 235
+description = "The outgoing picture combs itself into thousands of small colored needles lined up on the field between two magnetic poles; the poles wheel round half a turn, every needle swings with the field and rolls over to the incoming picture's color as it reverses, and the needles sharpen back into the incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

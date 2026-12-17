@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Pinwheel.glsl) by Mr Speaker.
+
+format = 2
+
+[effect]
+id = "concat.gl-pinwheel"
+name = "Pinwheel"
+kind = "transition"
+category = "Spin"
+order = 382
+description = "A spinning pinwheel reveals the incoming image. By Mr Speaker, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

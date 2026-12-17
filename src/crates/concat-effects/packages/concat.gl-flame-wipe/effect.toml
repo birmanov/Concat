@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FlameWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-flame-wipe"
+name = "Flame Wipe"
+kind = "transition"
+category = "Wipe"
+order = 244
+description = "A wall of flames sweeps across the frame, scorching the outgoing image ahead of it and leaving the incoming image under a fading warm glow. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

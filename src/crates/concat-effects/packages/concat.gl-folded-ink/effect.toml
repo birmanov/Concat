@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (FoldedInk.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-folded-ink"
+name = "Folded Ink"
+kind = "transition"
+category = "Distort"
+order = 252
+description = "Ink by ink, the outgoing image's tones fold over the middle of the frame into a symmetrical blot of its own colors on a pale ground; the blot changes into the incoming image's, which unfolds ink by ink, and its colors seep back slowly, light tones first. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

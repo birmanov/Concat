@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CircleIris.glsl) by Fernando Kuteken.
+
+format = 2
+
+[effect]
+id = "concat.gl-circle-iris"
+name = "Circle Iris"
+kind = "transition"
+category = "Shapes"
+order = 152
+description = "The outgoing image closes into a circle over a background color, then the incoming one opens from it. By Fernando Kuteken, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CameraShake.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-camera-shake"
+name = "Camera Shake"
+kind = "transition"
+category = "Creative"
+order = 139
+description = "The camera jolts violently in random directions, with motion blur and color fringes along each jolt; the cut happens at the peak of the shake, which then settles on the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

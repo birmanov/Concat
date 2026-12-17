@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Buffering.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-buffering"
+name = "Buffering"
+kind = "transition"
+category = "Wipe"
+order = 134
+description = "Five dots of the incoming picture pop up in a row and hop in a staggered wave like a loading indicator, stretching in the air and squashing on landing, then huddle together, melt into one gooey bar and swell into the full frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CirclePacking.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-circle-packing"
+name = "Circle Packing"
+kind = "transition"
+category = "Wipe"
+order = 154
+description = "Fine, slowly turning guide circles pack the outgoing picture into an Apollonian gasket; the biggest circles open first, each swelling from its own center into a bright-rimmed window on the incoming picture, then the next sizes follow, faster and faster down into the ever smaller gaps. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

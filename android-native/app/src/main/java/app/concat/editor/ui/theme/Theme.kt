@@ -144,6 +144,8 @@ object Dimens {
     val emptyLane = 20.dp
     val ruler = 28.dp
     const val PREVIEW_SHARE = 0.42f
+    /** The preview's share while the keyboard is up: smaller, so the panel being typed in fits above it. */
+    const val PREVIEW_SHARE_TYPING = 0.26f
 }
 
 /** 200-250ms standard easing; springs for the playhead knob. */

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LensFlare.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-lens-flare"
+name = "Lens Flare"
+kind = "transition"
+category = "Light"
+order = 329
+description = "A bright light sweeps across the frame and flares the lens: a long thin horizontal streak, a glowing core and a trail of colored ghost reflections; at its peak the incoming image spreads out from the light under its glare. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

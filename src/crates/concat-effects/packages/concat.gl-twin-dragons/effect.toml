@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (TwinDragons.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-twin-dragons"
+name = "Twin Dragons"
+kind = "transition"
+category = "Shapes"
+order = 540
+description = "The grains of the outgoing image join in pairs, and the pairs in pairs, each time growing into a bigger dragon-shaped patch of flat color with the same ragged outline at every size, until a few huge interlocked dragons fill the frame; they are repainted along their own curl and split back down into the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

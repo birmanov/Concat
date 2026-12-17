@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BillowWipe.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-billow-wipe"
+name = "Billow Wipe"
+kind = "transition"
+category = "Wipe"
+order = 115
+description = "The incoming image flows over the outgoing one like one fluid sliding over another, its front rolling up into a row of curling spirals that wind the two images into each other, tighten as they sweep across the frame and drift sideways, then leave it. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Braid.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-braid"
+name = "Braid"
+kind = "transition"
+category = "Creative"
+order = 131
+description = "The outgoing image's tones draw out into four broad flat ribbons braided over and under each other, running across the frame; the incoming image's colors travel down them one ribbon at a time while the ground changes behind, then the braid loosens into the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SunDisc.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-sun-disc"
+name = "Sun Disc"
+kind = "transition"
+category = "Shapes"
+order = 508
+description = "The outgoing image's tones draw together into nested flat discs around its brightest place, like a paper sun; the sun swings over the frame to where the incoming image is brightest, taking its colors from the heart outward, then the incoming image spreads from the sun to the corners. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

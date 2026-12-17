@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Nightfall.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-nightfall"
+name = "Nightfall"
+kind = "transition"
+category = "Wipe"
+order = 358
+description = "Night crosses the frame like the shadow line of a turning globe: a warm dusk glows along its curved edge and dims the outgoing image into blue moonlight that keeps it legible, then a second curved edge glows rose as dawn and brings up the daylight on the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

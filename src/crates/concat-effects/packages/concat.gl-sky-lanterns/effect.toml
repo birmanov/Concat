@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (SkyLanterns.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-sky-lanterns"
+name = "Sky Lanterns"
+kind = "transition"
+category = "Light"
+order = 449
+description = "The outgoing picture rounds into a paper lantern lit warmly from inside and drifts off into the dusk over the incoming picture, while little lanterns made of the same picture rise on both sides; as the last ones float away, day breaks on the incoming picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Swell.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-swell"
+name = "Swell"
+kind = "transition"
+category = "Light"
+order = 511
+description = "Points of light all over the outgoing image swell into flat, crisp discs of their own colors, the brightest first and on top, until it is a pile of big soft-colored confetti; the incoming image's lights swell up through them, and inside each one the sharp picture swells in turn until it fills the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

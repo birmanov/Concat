@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Shred.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-shred"
+name = "Shred"
+kind = "transition"
+category = "Shapes"
+order = 441
+description = "The outgoing image is cut into paper strips that drop away at uneven speeds, tilting as they fall, revealing the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

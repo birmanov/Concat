@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (MeltedCrayons.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-melted-crayons"
+name = "Melted Crayons"
+kind = "transition"
+category = "Distort"
+order = 347
+description = "A row of crayons melts along the top edge and their colored wax runs down over the outgoing image as a wavy sheet led by wobbly drips with a heavy bead at each tip; through the wax the incoming image shows, stained with the crayon colors in the fresh drips and clearing as the wax settles. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

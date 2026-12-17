@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Unstir.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-unstir"
+name = "Unstir"
+kind = "transition"
+category = "Distort"
+order = 547
+description = "The outgoing picture is a liquid that whirls stir one after another, stretching it into curls, ribbons and fine marbled filaments; the filaments take the colors of the incoming picture and the stirring undoes itself, curl by curl, until the incoming picture is whole. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

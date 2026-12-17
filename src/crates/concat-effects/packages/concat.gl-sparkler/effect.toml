@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Sparkler.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-sparkler"
+name = "Sparkler"
+kind = "transition"
+category = "Wipe"
+order = 472
+description = "A crackling sparkler writes a looping joined-up line across the outgoing image; its glowing trail shows the incoming image, and the written loops swell and merge behind the spitting tip until they fill the frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

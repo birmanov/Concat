@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (ColorDistance.glsl) by P-Seebauer.
+
+format = 2
+
+[effect]
+id = "concat.gl-color-distance"
+name = "Color Distance"
+kind = "transition"
+category = "Light"
+order = 165
+description = "Pixels switch to the incoming image in order of how close their colors are. By P-Seebauer, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (StopMotion.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-stop-motion"
+name = "Stop Motion"
+kind = "transition"
+category = "Slide"
+order = 501
+description = "The outgoing image is a paper cutout that jerks off the frame in choppy stop-motion steps, with a tiny new tilt and offset each step and a drop shadow, while the incoming cutout jerks in the same way and lands. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

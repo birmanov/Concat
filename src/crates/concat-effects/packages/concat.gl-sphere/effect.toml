@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Sphere.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-sphere"
+name = "Sphere"
+kind = "transition"
+category = "3D"
+order = 476
+description = "The outgoing image wraps itself onto a shaded ball that shrinks and rolls away, revealing the incoming image under its shadow. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

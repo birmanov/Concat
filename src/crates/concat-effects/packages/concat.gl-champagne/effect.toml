@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (Champagne.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-champagne"
+name = "Champagne"
+kind = "transition"
+category = "Wipe"
+order = 146
+description = "A frothy jet of champagne shoots up from the bottom middle of the frame, throwing droplets ahead of it; wherever the spray lands it splats into cream foam, the splats spread outward and merge, and as the jet flies off the foam fizzes away onto the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

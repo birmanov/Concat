@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (CircleBurst.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-circle-burst"
+name = "Circle Burst"
+kind = "transition"
+category = "Wipe"
+order = 151
+description = "Discs of three solid colors burst out of a point one after another, each covering the last, then a hole bursts open from the same point in the last one to reveal the incoming image. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

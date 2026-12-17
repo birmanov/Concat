@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LedWall.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-led-wall"
+name = "Led Wall"
+kind = "transition"
+category = "Distort"
+order = 327
+description = "The picture zooms into a giant LED screen of round glowing diodes on a dark panel; a refresh wave sweeps across it, each diode flicking with a bright pop as it switches to the incoming image, then the diodes melt back into the plain picture. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

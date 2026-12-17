@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (LavaLamp.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-lava-lamp"
+name = "Lava Lamp"
+kind = "transition"
+category = "Distort"
+order = 324
+description = "Buoyant glossy metaball wax blobs rise and sink lazily across the frame, merging with smooth surface tension and refracting the incoming image inside until they coalesce over the whole frame. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"

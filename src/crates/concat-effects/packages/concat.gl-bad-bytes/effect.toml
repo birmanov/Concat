@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# From gl-transitions (BadBytes.glsl) by gre.
+
+format = 2
+
+[effect]
+id = "concat.gl-bad-bytes"
+name = "Bad Bytes"
+kind = "transition"
+category = "Glitch"
+order = 111
+description = "Bytes of the compressed outgoing picture go bad one after another: everything after each bad byte slips sideways and takes a wrong color, until the incoming picture is decoded instead and recovers segment by segment. By gre, gl-transitions."
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+xfade = "fade"
