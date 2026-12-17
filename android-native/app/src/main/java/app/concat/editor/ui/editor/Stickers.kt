@@ -21,6 +21,14 @@ import app.concat.editor.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.material3.OutlinedTextField
@@ -95,6 +103,7 @@ fun StickersPanel(
     onPick: (ShapeCard) -> Unit,
     onPickPicture: (Library.Sticker) -> Unit,
     onPickAnimated: (Library.Animated) -> Unit,
+    onPickKlipy: (Klipy.Item) -> Unit,
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -105,18 +114,41 @@ fun StickersPanel(
     var shelf by rememberSaveable { mutableStateOf(moving.firstOrNull()?.let { "a:${it.id}" } ?: SHAPES) }
     val toggle = { key: String -> favourites = Library.toggleFavourite(context, key) }
     ToolPanel(stringResource(R.string.mediaPane_stickers), onClose = onClose, onConfirm = onClose, scroll = false) {
+        val grid = Modifier.fillMaxWidth().height(300.dp).padding(top = Spacing.xs)
+        val cell = GridCells.Adaptive(56.dp)
+        val gap = Arrangement.spacedBy(Spacing.xs)
+        val names = buildList {
+            if (Klipy.enabled) add(KLIPY)
+            if (favourites.isNotEmpty()) add(FAVOURITES)
+            moving.forEach { add("a:${it.id}") }
+            add(SHAPES)
+            shelves.forEach { add("s:${it.id}") }
+        }
+        if (shelf !in names) shelf = names.first()
+        val shapesName = stringResource(R.string.phoneStickers_shapes)
+        val favouritesName = stringResource(R.string.phoneStickers_favourites)
+        ChoiceChips(names, shelf, { id ->
+            when {
+                id == KLIPY -> "KLIPY"
+                id == SHAPES -> shapesName
+                id == FAVOURITES -> "\u2605 $favouritesName"
+                id.startsWith("a:") -> "GIF \u00b7 " + moving.first { "a:${it.id}" == id }.name
+                else -> shelves.first { "s:${it.id}" == id }.name
+            }
+        }) { shelf = it }
+        if (shelf == KLIPY) {
+            KlipyBrowser(onPickKlipy)
+            return@ToolPanel
+        }
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.xs),
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs),
             singleLine = true,
             textStyle = ConcatType.body,
             leadingIcon = { ConcatIcon(ConcatIcons.Search, tint = ConcatColors.fgMuted, size = 18.dp) },
             placeholder = { Text(stringResource(R.string.phoneStickers_search), style = ConcatType.body) },
         )
-        val grid = Modifier.fillMaxWidth().height(300.dp).padding(top = Spacing.xs)
-        val cell = GridCells.Adaptive(56.dp)
-        val gap = Arrangement.spacedBy(Spacing.xs)
         if (query.isNotBlank()) {
             val (found, still) = remember(query) { Library.search(context, query) }
             if (found.isEmpty() && still.isEmpty()) {
@@ -129,23 +161,6 @@ fun StickersPanel(
             }
             return@ToolPanel
         }
-        val names = buildList {
-            if (favourites.isNotEmpty()) add(FAVOURITES)
-            moving.forEach { add("a:${it.id}") }
-            add(SHAPES)
-            shelves.forEach { add("s:${it.id}") }
-        }
-        if (shelf !in names) shelf = names.first()
-        val shapesName = stringResource(R.string.phoneStickers_shapes)
-        val favouritesName = stringResource(R.string.phoneStickers_favourites)
-        ChoiceChips(names, shelf, { id ->
-            when {
-                id == SHAPES -> shapesName
-                id == FAVOURITES -> "\u2605 $favouritesName"
-                id.startsWith("a:") -> "GIF \u00b7 " + moving.first { "a:${it.id}" == id }.name
-                else -> shelves.first { "s:${it.id}" == id }.name
-            }
-        }) { shelf = it }
         Text(
             stringResource(R.string.phoneStickers_hint),
             style = ConcatType.caption,
@@ -190,6 +205,113 @@ fun StickersPanel(
 
 private const val SHAPES = "shapes"
 private const val FAVOURITES = "favourites"
+private const val KLIPY = "klipy"
+
+/**
+ * KLIPY's shelves - GIFs, stickers, meme pictures, meme clips - with its
+ * search ("Search KLIPY", as their terms ask), what is trending when the
+ * box is empty, and the next page fetched as the grid nears its end. The
+ * results are shown in the order and number KLIPY sends them.
+ */
+@Composable
+private fun KlipyBrowser(onPick: (Klipy.Item) -> Unit) {
+    val context = LocalContext.current
+    var kind by rememberSaveable { mutableStateOf(Klipy.Kind.Gifs) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var items by remember { mutableStateOf(emptyList<Klipy.Item>()) }
+    var page by remember { mutableStateOf(1) }
+    var hasNext by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val names = mapOf(
+        Klipy.Kind.Gifs to stringResource(R.string.phoneStickers_klipyGifs),
+        Klipy.Kind.Stickers to stringResource(R.string.mediaPane_stickers),
+        Klipy.Kind.Memes to stringResource(R.string.phoneStickers_klipyMemes),
+        Klipy.Kind.Clips to stringResource(R.string.phoneStickers_klipyClips),
+    )
+    val grid = rememberLazyGridState()
+    // A new shelf or words: the first page, after a pause in the typing so
+    // each letter is not a request of the hundred an hour a test key has.
+    LaunchedEffect(kind, query) {
+        if (query.isNotBlank()) kotlinx.coroutines.delay(700)
+        loading = true
+        error = null
+        runCatching { Klipy.page(context, kind, query, 1) }
+            .onSuccess { items = it.items; hasNext = it.hasNext; page = 1; grid.scrollToItem(0) }
+            .onFailure { items = emptyList(); hasNext = false; error = it.message }
+        loading = false
+    }
+    val nearEnd by remember {
+        derivedStateOf { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= items.size - 6 }
+    }
+    LaunchedEffect(nearEnd, hasNext, loading) {
+        if (nearEnd && hasNext && !loading && items.isNotEmpty()) {
+            loading = true
+            runCatching { Klipy.page(context, kind, query, page + 1) }
+                .onSuccess { more -> items = items + more.items; hasNext = more.hasNext; page += 1 }
+                .onFailure { hasNext = false }
+            loading = false
+        }
+    }
+    Column {
+        ChoiceChips(Klipy.Kind.entries.toList(), kind, { names.getValue(it) }) { kind = it }
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs),
+            singleLine = true,
+            textStyle = ConcatType.body,
+            leadingIcon = { ConcatIcon(ConcatIcons.Search, tint = ConcatColors.fgMuted, size = 18.dp) },
+            placeholder = { Text("Search KLIPY", style = ConcatType.body) },
+        )
+        when {
+            error != null -> PanelLabel(error ?: "")
+            items.isEmpty() && loading -> PanelLabel(stringResource(R.string.phoneCommon_loading))
+            items.isEmpty() -> PanelLabel(stringResource(R.string.phoneCatalogue_nothingMatches))
+        }
+        LazyVerticalGrid(
+            GridCells.Adaptive(if (kind == Klipy.Kind.Stickers) 72.dp else 96.dp),
+            Modifier.fillMaxWidth().height(260.dp).padding(top = Spacing.xs),
+            state = grid,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+        ) {
+            items(items, key = { "${it.kind}-${it.id}" }) { item -> KlipyTile(item) { onPick(item) } }
+        }
+    }
+}
+
+@Composable
+private fun KlipyTile(item: Klipy.Item, onClick: () -> Unit) {
+    val picture by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, item.id) {
+        value = Klipy.thumb(item)?.asImageBitmap()
+    }
+    Box(
+        Modifier.aspectRatio(if (item.kind == Klipy.Kind.Clips) 0.75f else 1f).clip(RoundedCornerShape(Radii.md))
+            .background(ConcatColors.raised)
+            .clickable(onClickLabel = stringResource(R.string.phoneStickers_add, item.title), onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        picture?.let {
+            Image(
+                it,
+                contentDescription = item.title,
+                contentScale = if (item.kind == Klipy.Kind.Stickers) ContentScale.Fit else ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().padding(if (item.kind == Klipy.Kind.Stickers) 4.dp else 0.dp),
+            )
+        }
+        if (item.kind == Klipy.Kind.Clips) {
+            Text(
+                "\u25B6 " + item.title,
+                style = ConcatType.caption,
+                color = Color.White,
+                maxLines = 2,
+                modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth()
+                    .background(Color.Black.copy(alpha = 0.55f)).padding(4.dp),
+            )
+        }
+    }
+}
 
 /** A sticker's square: its picture, a star when kept, a tap to add and a long press to keep. */
 @OptIn(ExperimentalFoundationApi::class)

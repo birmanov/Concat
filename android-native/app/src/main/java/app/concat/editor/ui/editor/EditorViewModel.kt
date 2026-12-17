@@ -726,27 +726,53 @@ class EditorViewModel(application: Application, val path: String) : AndroidViewM
      */
     fun addAnimatedSticker(sticker: Library.Animated) {
         change(t(R.string.phoneEditor_sticker)) {
-            val file = Library.download(app.mediaDir, sticker)
-            val after = api.import(path, file.absolutePath)
-            val id = after.createdId ?: after.media.firstOrNull { it.path == file.absolutePath }?.id ?: return@change after
-            val lane = apply(Commands.addTrack(bottom = false))
-            val trackId = lane.createdId ?: lane.tracks.last().id
-            val start = _ui.value.position
-            var placed = apply(Commands.addClip(id, trackId, start, ripple = false))
-            val first = placed.createdId ?: return@change placed
-            apply(Commands.setClipTransform(first, STICKER_SCALE, 0.0, 0.0, 0.0))
-            var end = placed.clip(first)?.end ?: return@change placed
-            var copies = 1
-            while (end - start < STICKER_SECONDS && copies < 8) {
-                placed = apply(Commands.addClip(id, trackId, end, ripple = false))
-                val next = placed.createdId ?: break
-                placed = apply(Commands.setClipTransform(next, STICKER_SCALE, 0.0, 0.0, 0.0))
-                end = placed.clip(next)?.end ?: break
-                copies++
-            }
-            _ui.update { it.copy(selected = first) }
-            placed
+            placeOnTop(Library.download(app.mediaDir, sticker), STICKER_SCALE, STICKER_SECONDS)
         }
+    }
+
+    /**
+     * A GIF, sticker, meme picture or meme clip from KLIPY, fetched into the
+     * media folder and laid on a new lane on top at the playhead: a sticker
+     * a third of the frame wide, the rest bigger; a short moving one played
+     * again until it has run [STICKER_SECONDS].
+     */
+    fun addKlipy(item: Klipy.Item) {
+        change(t(R.string.phoneEditor_sticker)) {
+            val file = Klipy.download(app.mediaDir, item)
+            when (item.kind) {
+                Klipy.Kind.Stickers -> placeOnTop(file, STICKER_SCALE, STICKER_SECONDS)
+                Klipy.Kind.Gifs -> placeOnTop(file, 0.85, STICKER_SECONDS)
+                Klipy.Kind.Memes -> placeOnTop(file, 0.85, 0.0)
+                Klipy.Kind.Clips -> placeOnTop(file, 0.85, 0.0)
+            }
+        }
+    }
+
+    /**
+     * [file] imported and laid on a new lane on top at the playhead at
+     * [scale], then laid again back to back until it has run [atLeast]
+     * seconds (at most eight times); the first one selected.
+     */
+    private suspend fun placeOnTop(file: File, scale: Double, atLeast: Double): ProjectView? {
+        val after = api.import(path, file.absolutePath)
+        val id = after.createdId ?: after.media.firstOrNull { it.path == file.absolutePath }?.id ?: return after
+        val lane = apply(Commands.addTrack(bottom = false))
+        val trackId = lane.createdId ?: lane.tracks.last().id
+        val start = _ui.value.position
+        var placed = apply(Commands.addClip(id, trackId, start, ripple = false))
+        val first = placed.createdId ?: return placed
+        placed = apply(Commands.setClipTransform(first, scale, 0.0, 0.0, 0.0))
+        var end = placed.clip(first)?.end ?: return placed
+        var copies = 1
+        while (end - start < atLeast && copies < 8) {
+            placed = apply(Commands.addClip(id, trackId, end, ripple = false))
+            val next = placed.createdId ?: break
+            placed = apply(Commands.setClipTransform(next, scale, 0.0, 0.0, 0.0))
+            end = placed.clip(next)?.end ?: break
+            copies++
+        }
+        _ui.update { it.copy(selected = first) }
+        return placed
     }
 
     /** A sound effect from the APK's library at the playhead, selected. */

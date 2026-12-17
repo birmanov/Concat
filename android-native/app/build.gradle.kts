@@ -48,6 +48,11 @@ android {
         // CI's emulator build only (-Psmoke=true): exports a pushed clip on
         // launch, see Smoke.kt. The APK that ships never carries it.
         buildConfigField("boolean", "SMOKE", (findProperty("smoke") == "true").toString())
+        // The KLIPY key (https://partner.klipy.com) for the GIF, sticker and meme
+        // search: local.properties' `klipy.key`, never committed; empty turns the tab off.
+        val klipyKey = rootProject.file("local.properties").takeIf { it.isFile }?.readLines()
+            ?.firstOrNull { it.startsWith("klipy.key=") }?.substringAfter("=")?.trim().orEmpty()
+        buildConfigField("String", "KLIPY_KEY", "\"$klipyKey\"")
         manifestPlaceholders["appLabel"] = if (idSuffix != null) "Concat (dev)" else "Concat"
     }
 

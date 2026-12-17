@@ -413,7 +413,7 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
                                     onReset = model::resetCover,
                                     onClose = close,
                                 )
-                                Panel.Stickers -> StickersPanel(ui.stickers, { card -> model.addSticker(card, stickerName(application, card)) }, model::addPictureSticker, model::addAnimatedSticker, close)
+                                Panel.Stickers -> StickersPanel(ui.stickers, { card -> model.addSticker(card, stickerName(application, card)) }, model::addPictureSticker, model::addAnimatedSticker, model::addKlipy, close)
                                 Panel.Sounds -> SoundsPanel(model::addLibrarySound, close)
                                 Panel.Captions -> CaptionsSheet(captions, model, preferClip = selected?.id, onDismiss = close)
                                 Panel.Speech -> SpeechSheet(speech, model, onDismiss = close)
