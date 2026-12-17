@@ -48,6 +48,7 @@
 //! | `filters` | the sound chain, the same way |
 //! | `scale`, `offsetX`, `offsetY`, `rotation`, `opacity` | the placement as it is without its keys: a factor over the fitted size, shares of the frame's width and height (right and down), clockwise degrees, 0 to 1 |
 //! | `muted`, `flipH` | its own sound off; mirrored left to right |
+//! | `blend` | how its colour meets what is beneath: `normal`, `multiply`, `screen`, `add`, `lighten` or `darken` |
 //! | `fadeIn`, `fadeOut` | seconds |
 //! | `keys` | each key of its placement, opacity and level: `property` (as `setClipKey` names it), `at` (a share of the clip, 0 at its start and 1 at its end; outside that for a key left beyond a trim), `value`, `ease` (a timing function's two control points) |
 //! | `crop` | `left`, `top`, `right`, `bottom`, each a share cut off; absent for none |
@@ -271,6 +272,17 @@ fn clip(document: &Model, id: ItemId, item: &Item) -> Value {
     put("opacity", json!(picture.opacity.value));
     put("muted", json!(item.sound.muted));
     put("flipH", json!(picture.flip_h));
+    put(
+        "blend",
+        json!(match picture.blend {
+            concat_doc::model::Blend::Multiply => "multiply",
+            concat_doc::model::Blend::Screen => "screen",
+            concat_doc::model::Blend::Add => "add",
+            concat_doc::model::Blend::Lighten => "lighten",
+            concat_doc::model::Blend::Darken => "darken",
+            _ => "normal",
+        }),
+    );
     put("fadeIn", json!(item.sound.fade_in.display_seconds()));
     put("fadeOut", json!(item.sound.fade_out.display_seconds()));
     let numbers: [(&str, &Animated<f64>); 8] = [

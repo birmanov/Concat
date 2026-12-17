@@ -408,7 +408,16 @@ class EditorViewModel(application: Application, val path: String) : AndroidViewM
     fun delete() {
         val clip = selectedClip() ?: return
         _ui.update { it.copy(selected = null) }
-        change(t(R.string.common_delete)) { apply(Commands.removeClips(listOf(clip.id), ripple = true)) }
+        val view = _ui.value.view
+        // The lane goes with its last clip, in the same undo step, unless it
+        // is the main one: no empty rows left behind on the timeline.
+        val emptied = view != null && view.tracks.size > 1 &&
+            view.tracks.getOrNull(mainTrackIndex(view))?.id != clip.trackId &&
+            view.clips.none { it.trackId == clip.trackId && it.id != clip.id }
+        change(t(R.string.common_delete)) {
+            val remove = Commands.removeClips(listOf(clip.id), ripple = true)
+            apply(if (emptied) Commands.batch(listOf(remove, Commands.removeTrack(clip.trackId))) else remove)
+        }
     }
 
     /**

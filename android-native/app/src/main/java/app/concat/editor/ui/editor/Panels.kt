@@ -138,8 +138,7 @@ fun VolumePanel(clip: Clip, onApply: (Double) -> Unit, onMute: () -> Unit, onClo
 @Composable
 fun OpacityPanel(clip: Clip, onApply: (Double) -> Unit, onBlend: (String) -> Unit, onClose: () -> Unit) {
     var value by remember(clip.id) { mutableFloatStateOf(clip.opacity.toFloat()) }
-    // The engine's view carries no blend back, so the panel shows the last one picked here.
-    var blend by remember(clip.id) { mutableStateOf("normal") }
+    var blend by remember(clip.id) { mutableStateOf(clip.blend) }
     val names = mapOf(
         "normal" to R.string.clipInspector_normal,
         "multiply" to R.string.clipInspector_multiply,

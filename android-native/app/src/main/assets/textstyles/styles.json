@@ -4,6 +4,7 @@
       "id": "default",
       "language": "Latin",
       "name": "Title",
+      "ru": "Заголовок",
       "offsetY": 0.0,
       "order": 0.0,
       "style": {
@@ -17,6 +18,7 @@
       "id": "concat.poster",
       "language": "Latin",
       "name": "Poster",
+      "ru": "Постер",
       "offsetY": 0.0,
       "order": 1.0,
       "style": {
@@ -31,6 +33,7 @@
       "id": "concat.bold-caption",
       "language": "Latin",
       "name": "Bold caption",
+      "ru": "Жирная подпись",
       "offsetY": 0.3,
       "order": 2.0,
       "style": {
@@ -46,6 +49,7 @@
       "id": "concat.comic",
       "language": "Latin",
       "name": "Comic",
+      "ru": "Комикс",
       "offsetY": 0.0,
       "order": 3.0,
       "style": {
@@ -63,6 +67,7 @@
       "id": "concat.editorial",
       "language": "Latin",
       "name": "Editorial",
+      "ru": "Журнал",
       "offsetY": 0.0,
       "order": 4.0,
       "style": {
@@ -78,6 +83,7 @@
       "id": "concat.retro",
       "language": "Latin",
       "name": "Retro",
+      "ru": "Ретро",
       "offsetY": 0.0,
       "order": 5.0,
       "style": {
@@ -94,6 +100,7 @@
       "id": "concat.tech",
       "language": "Latin",
       "name": "Tech",
+      "ru": "Техно",
       "offsetY": 0.0,
       "order": 6.0,
       "style": {
@@ -110,6 +117,7 @@
       "id": "concat.block",
       "language": "Latin",
       "name": "Block",
+      "ru": "Блок",
       "offsetY": 0.0,
       "order": 7.0,
       "style": {
@@ -126,6 +134,7 @@
       "id": "concat.marker",
       "language": "Latin",
       "name": "Marker",
+      "ru": "Маркер",
       "offsetY": 0.0,
       "order": 8.0,
       "style": {
@@ -139,6 +148,7 @@
       "id": "concat.impact",
       "language": "Latin",
       "name": "Impact",
+      "ru": "Импакт",
       "offsetY": 0.0,
       "order": 9.0,
       "style": {
@@ -154,6 +164,7 @@
       "id": "concat.fashion",
       "language": "Latin",
       "name": "Fashion",
+      "ru": "Мода",
       "offsetY": 0.0,
       "order": 10.0,
       "style": {
@@ -168,6 +179,7 @@
       "id": "concat.pixel",
       "language": "Latin",
       "name": "Pixel",
+      "ru": "Пиксели",
       "offsetY": 0.0,
       "order": 11.0,
       "style": {
@@ -182,6 +194,7 @@
       "id": "concat.lower-third",
       "language": "Latin",
       "name": "Lower third",
+      "ru": "Плашка снизу",
       "offsetY": 0.32,
       "order": 12.0,
       "style": {
@@ -199,6 +212,7 @@
       "id": "concat.western",
       "language": "Latin",
       "name": "Western",
+      "ru": "Вестерн",
       "offsetY": 0.0,
       "order": 13.0,
       "style": {
@@ -215,6 +229,7 @@
       "id": "concat.diner",
       "language": "Latin",
       "name": "Diner",
+      "ru": "Закусочная",
       "offsetY": 0.0,
       "order": 14.0,
       "style": {
@@ -231,6 +246,7 @@
       "id": "concat.stencil",
       "language": "Latin",
       "name": "Stencil",
+      "ru": "Трафарет",
       "offsetY": 0.0,
       "order": 15.0,
       "style": {
@@ -245,6 +261,7 @@
       "id": "concat.cartoon",
       "language": "Latin",
       "name": "Cartoon",
+      "ru": "Мультик",
       "offsetY": 0.0,
       "order": 16.0,
       "style": {
@@ -261,6 +278,7 @@
       "id": "concat.handwritten",
       "language": "Latin",
       "name": "Handwritten",
+      "ru": "От руки",
       "offsetY": 0.0,
       "order": 17.0,
       "style": {
@@ -275,6 +293,7 @@
       "id": "concat.code",
       "language": "Latin",
       "name": "Code",
+      "ru": "Код",
       "offsetY": 0.0,
       "order": 18.0,
       "style": {
@@ -292,6 +311,7 @@
       "id": "concat.mission",
       "language": "Latin",
       "name": "Mission",
+      "ru": "Миссия",
       "offsetY": 0.0,
       "order": 19.0,
       "style": {
@@ -306,6 +326,7 @@
       "id": "concat.clean",
       "language": "Latin",
       "name": "Clean",
+      "ru": "Чистый",
       "offsetY": 0.0,
       "order": 20.0,
       "style": {
@@ -320,6 +341,7 @@
       "id": "concat.candy",
       "language": "Latin",
       "name": "Candy",
+      "ru": "Конфета",
       "offsetY": 0.0,
       "order": 21.0,
       "style": {
@@ -336,6 +358,7 @@
       "id": "concat.atomic",
       "language": "Latin",
       "name": "Atomic",
+      "ru": "Атом",
       "offsetY": 0.0,
       "order": 22.0,
       "style": {
@@ -350,6 +373,7 @@
       "id": "concat.blackletter",
       "language": "Latin",
       "name": "Blackletter",
+      "ru": "Готика",
       "offsetY": 0.0,
       "order": 23.0,
       "style": {
@@ -363,6 +387,7 @@
       "id": "concat.zoo",
       "language": "Latin",
       "name": "Zoo",
+      "ru": "Зоопарк",
       "offsetY": 0.0,
       "order": 24.0,
       "style": {
@@ -379,6 +404,7 @@
       "id": "concat.hairline",
       "language": "Latin",
       "name": "Hairline",
+      "ru": "Тонкий",
       "offsetY": 0.0,
       "order": 25.0,
       "style": {
@@ -393,6 +419,7 @@
       "id": "concat.scribble",
       "language": "Latin",
       "name": "Scribble",
+      "ru": "Каракули",
       "offsetY": 0.0,
       "order": 26.0,
       "style": {
@@ -406,6 +433,7 @@
       "id": "concat.mystery",
       "language": "Latin",
       "name": "Mystery",
+      "ru": "Тайна",
       "offsetY": 0.0,
       "order": 27.0,
       "style": {
@@ -420,6 +448,7 @@
       "id": "concat.friendly",
       "language": "Latin",
       "name": "Friendly",
+      "ru": "Добрый",
       "offsetY": 0.0,
       "order": 28.0,
       "style": {
@@ -433,6 +462,7 @@
       "id": "concat.notes",
       "language": "Latin",
       "name": "Notes",
+      "ru": "Заметки",
       "offsetY": 0.0,
       "order": 29.0,
       "style": {
@@ -447,6 +477,7 @@
       "id": "concat.japanese",
       "language": "Japanese",
       "name": "Japanese",
+      "ru": "Японский",
       "offsetY": 0.0,
       "order": 30.0,
       "style": {
@@ -460,6 +491,7 @@
       "id": "concat.hebrew",
       "language": "Hebrew",
       "name": "Hebrew",
+      "ru": "Иврит",
       "offsetY": 0.0,
       "order": 31.0,
       "style": {
@@ -473,6 +505,7 @@
       "id": "concat.chinese",
       "language": "Chinese",
       "name": "Chinese",
+      "ru": "Китайский",
       "offsetY": 0.0,
       "order": 32.0,
       "style": {
@@ -488,6 +521,7 @@
       "id": "concat.chinese-traditional",
       "language": "Chinese",
       "name": "Chinese (Traditional)",
+      "ru": "Китайский (традиц.)",
       "offsetY": 0.0,
       "order": 33.0,
       "style": {
@@ -504,6 +538,7 @@
       "id": "concat.korean",
       "language": "Korean",
       "name": "Korean",
+      "ru": "Корейский",
       "offsetY": 0.0,
       "order": 34.0,
       "style": {
@@ -519,6 +554,7 @@
       "id": "concat.arabic",
       "language": "Arabic",
       "name": "Arabic",
+      "ru": "Арабский",
       "offsetY": 0.0,
       "order": 40.0,
       "style": {
@@ -534,6 +570,7 @@
       "id": "concat.persian",
       "language": "Persian",
       "name": "Persian",
+      "ru": "Персидский",
       "offsetY": 0.0,
       "order": 41.0,
       "style": {
@@ -550,6 +587,7 @@
       "id": "concat.urdu",
       "language": "Urdu",
       "name": "Urdu",
+      "ru": "Урду",
       "offsetY": 0.0,
       "order": 42.0,
       "style": {
@@ -565,6 +603,7 @@
       "id": "concat.hindi",
       "language": "Hindi",
       "name": "Hindi",
+      "ru": "Хинди",
       "offsetY": 0.0,
       "order": 50.0,
       "style": {
@@ -580,6 +619,7 @@
       "id": "concat.bengali",
       "language": "Bengali",
       "name": "Bengali",
+      "ru": "Бенгальский",
       "offsetY": 0.0,
       "order": 51.0,
       "style": {
@@ -595,6 +635,7 @@
       "id": "concat.thai",
       "language": "Thai",
       "name": "Thai",
+      "ru": "Тайский",
       "offsetY": 0.0,
       "order": 52.0,
       "style": {
@@ -610,6 +651,7 @@
       "id": "concat.vietnamese",
       "language": "Vietnamese",
       "name": "Vietnamese",
+      "ru": "Вьетнамский",
       "offsetY": 0.0,
       "order": 60.0,
       "style": {
@@ -625,6 +667,7 @@
       "id": "concat.russian",
       "language": "Cyrillic",
       "name": "Russian",
+      "ru": "Русский",
       "offsetY": 0.0,
       "order": 61.0,
       "style": {
@@ -640,6 +683,7 @@
       "id": "concat.ukrainian",
       "language": "Cyrillic",
       "name": "Ukrainian",
+      "ru": "Украинский",
       "offsetY": 0.0,
       "order": 62.0,
       "style": {
@@ -656,6 +700,7 @@
       "id": "concat.greek",
       "language": "Greek",
       "name": "Greek",
+      "ru": "Греческий",
       "offsetY": 0.0,
       "order": 63.0,
       "style": {

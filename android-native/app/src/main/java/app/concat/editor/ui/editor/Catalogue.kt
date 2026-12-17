@@ -9,6 +9,7 @@ import app.concat.editor.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.State
@@ -304,13 +305,51 @@ private fun LinkCard(clip: Clip, field: String, index: Int, link: AppliedEffect,
     }
 }
 
-/** One knob: a slider for a number, a switch for a flag, chips for a choice. */
+/**
+ * A colour knob's choices, packed as the document keeps them (0xRRGGBBAA):
+ * a row of swatches, and where the colour left at none means "found by
+ * itself" (its default has no alpha - a key's screen) a first "Auto" one.
+ */
+@Composable
+private fun ColourSwatches(param: ParamInfo, value: Long, onChange: (Double) -> Unit) {
+    val auto = param.default.toLong() and 0xff == 0L
+    val colours = buildList {
+        if (auto) add(0L)
+        add(0x00b140ffL)
+        add(0x0047bbffL)
+        // A key takes out no grey, so no white or black for one.
+        if (!auto) addAll(listOf(0xffffffffL, 0x000000ffL))
+        addAll(listOf(0xff3b30ffL, 0xffcc00ffL, 0xff9500ffL, 0xaf52deffL, 0xff2d92ffL, 0x5ac8faffL))
+        if (!auto) add(0, param.default.toLong())
+    }.distinct()
+    androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(colours.size) { i ->
+            val colour = colours[i]
+            val selected = colour == value || (colour == 0L && value and 0xff == 0L)
+            Box(
+                Modifier.size(36.dp).clip(RoundedCornerShape(18.dp))
+                    .background(if (colour == 0L) Palette.raised else Color((colour shr 8 or (0xffL shl 24)).toInt()))
+                    .border(if (selected) 3.dp else 1.dp, if (selected) Palette.accent else Palette.text.copy(alpha = 0.3f), RoundedCornerShape(18.dp))
+                    .clickable { onChange(colour.toDouble()) },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (colour == 0L) Text(stringResource(R.string.phoneCatalogue_auto), color = Palette.text, fontSize = 10.sp)
+            }
+        }
+    }
+}
+
+/** One knob: a slider for a number, a switch for a flag, chips for a choice, swatches for a colour. */
 @Composable
 private fun ParamControl(param: ParamInfo, value: Double, onChange: (Double) -> Unit) {
     when (param.type) {
         "bool" -> Row(verticalAlignment = Alignment.CenterVertically) {
             Text(param.label, color = Palette.text, fontSize = 13.sp, modifier = Modifier.weight(1f))
             Switch(checked = value != 0.0, onCheckedChange = { onChange(if (it) 1.0 else 0.0) })
+        }
+        "color" -> Column {
+            SectionLabel(param.label)
+            ColourSwatches(param, value.toLong(), onChange)
         }
         "enum" -> Column {
             SectionLabel(param.label)
@@ -322,7 +361,10 @@ private fun ParamControl(param: ParamInfo, value: Double, onChange: (Double) -> 
             val low = param.min.toFloat()
             val high = param.max.toFloat().coerceAtLeast(low + 1e-3f)
             val step = if (param.type == "int") param.step.coerceAtLeast(1.0) else param.step
-            val steps = if (step > 0) (((high - low) / step).roundToInt() - 1).coerceIn(0, 200) else 0
+            // Only a handful of stops is drawn as ticks; finer ones are kept
+            // by rounding the value, so the track is not a row of beads.
+            val stops = if (step > 0) ((high - low) / step).roundToInt() - 1 else 0
+            val steps = if (stops in 1..10) stops else 0
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(param.label, color = Palette.text, fontSize = 13.sp, modifier = Modifier.weight(1f))
                 val shown = if (param.type == "int" || step >= 1) "%.0f".format(value) else "%.2f".format(value)
@@ -349,22 +391,36 @@ private fun ParamControl(param: ParamInfo, value: Double, onChange: (Double) -> 
  * name stays in the description, so a search finds it either way.
  */
 private object Russian {
-    @Volatile private var table: Pair<Map<String, String>, Map<String, String>>? = null
+    private class Table(
+        val names: Map<String, String>,
+        val categories: Map<String, String>,
+        val params: Map<String, String>,
+        val choices: Map<String, String>,
+    )
+
+    @Volatile private var table: Table? = null
 
     private fun table(context: android.content.Context) = table ?: run {
         val json = runCatching {
             org.json.JSONObject(context.assets.open("effects-ru.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
         }.getOrNull()
         fun map(key: String) = json?.optJSONObject(key)?.let { o -> o.keys().asSequence().associateWith { o.getString(it) } }.orEmpty()
-        (map("names") to map("categories")).also { table = it }
+        Table(map("names"), map("categories"), map("params"), map("choices")).also { table = it }
     }
 
     fun names(context: android.content.Context, packages: List<PackageInfo>): List<PackageInfo> {
         if (java.util.Locale.getDefault().language != "ru") return packages
-        val (names, categories) = table(context)
+        val table = table(context)
         return packages.map { pkg ->
-            val name = names[pkg.id] ?: return@map pkg.copy(category = categories[pkg.category] ?: pkg.category)
-            pkg.copy(name = name, category = categories[pkg.category] ?: pkg.category, description = "${pkg.name}. ${pkg.description}")
+            val params = pkg.params.map { param ->
+                param.copy(
+                    label = table.params[param.label] ?: param.label,
+                    labels = param.labels.map { table.choices[it] ?: it },
+                )
+            }
+            val category = table.categories[pkg.category] ?: pkg.category
+            val name = table.names[pkg.id] ?: return@map pkg.copy(category = category, params = params)
+            pkg.copy(name = name, category = category, params = params, description = "${pkg.name}. ${pkg.description}")
         }
     }
 }

@@ -58,7 +58,8 @@ object Library {
         val list = json.getJSONArray("styles").let { all ->
             (0 until all.length()).map { i ->
                 val item = all.getJSONObject(i)
-                TextLook(item.getString("id"), item.getString("name"), item.getJSONObject("style"), item.optDouble("offsetY", 0.0))
+                val name = item.optString("ru").takeIf { russian() && it.isNotBlank() } ?: item.getString("name")
+                TextLook(item.getString("id"), name, item.getJSONObject("style"), item.optDouble("offsetY", 0.0))
             }
         }
         looks = list

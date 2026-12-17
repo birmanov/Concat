@@ -119,6 +119,8 @@ data class Clip(
     val opacity: Double = 1.0,
     val muted: Boolean = false,
     val flipH: Boolean = false,
+    /** How its colour meets what is beneath: normal, multiply, screen, add, lighten or darken. */
+    val blend: String = "normal",
     val fadeIn: Double = 0.0,
     val fadeOut: Double = 0.0,
     /** The instants keyed, `0..=1` into the clip, of each property that has keys. */
@@ -237,6 +239,7 @@ data class ProjectView(
                         opacity = it.optDouble("opacity", 1.0).takeIf { v -> !v.isNaN() } ?: 1.0,
                         muted = it.optBoolean("muted"),
                         flipH = it.optBoolean("flipH"),
+                        blend = it.optString("blend", "normal").ifBlank { "normal" },
                         fadeIn = it.optDouble("fadeIn", 0.0).takeIf { v -> !v.isNaN() } ?: 0.0,
                         fadeOut = it.optDouble("fadeOut", 0.0).takeIf { v -> !v.isNaN() } ?: 0.0,
                         keys = keysOf(it.optJSONArray("keys")),
@@ -344,8 +347,8 @@ data class ParamInfo(
     val values: List<Double>,
     val labels: List<String>,
 ) {
-    /** What a slider can show: numbers, a switch, a choice. Colours and points are left to the desktop. */
-    val sliderable get() = type == "float" || type == "int" || type == "bool" || type == "enum"
+    /** What the phone can show: numbers, a switch, a choice, a colour. Points are left to the desktop. */
+    val sliderable get() = type == "float" || type == "int" || type == "bool" || type == "enum" || type == "color"
 
     companion object {
         fun from(json: JSONObject): ParamInfo {
