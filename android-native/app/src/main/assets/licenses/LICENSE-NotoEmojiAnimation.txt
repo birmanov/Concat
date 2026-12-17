@@ -1,0 +1,8 @@
+Noto Emoji animations
+Copyright Google LLC. https://googlefonts.github.io/noto-emoji-animation/
+
+The animated emoji (fetched as GIFs from fonts.gstatic.com) and the still
+thumbnails made from them (assets/stickers/animated) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Changes: the thumbnails are scaled down to 128 px and saved as WebP.

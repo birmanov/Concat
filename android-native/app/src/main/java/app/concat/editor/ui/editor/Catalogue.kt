@@ -92,7 +92,7 @@ class CatalogueViewModel(application: Application) : AndroidViewModel(applicatio
         if (_ui.value.loaded && _ui.value.error == null) return
         viewModelScope.launch {
             try {
-                val packages = api.catalogue()
+                val packages = Russian.names(getApplication(), api.catalogue())
                 _ui.update { CatalogueUi(packages, loaded = true) }
             } catch (error: CancellationException) {
                 throw error
@@ -338,6 +338,33 @@ private fun ParamControl(param: ParamInfo, value: Double, onChange: (Double) -> 
                 valueRange = low..high,
                 steps = steps,
             )
+        }
+    }
+}
+
+/**
+ * Russian names for the built-in effects, filters, transitions and their
+ * categories (assets/effects-ru.json), put on when the phone speaks
+ * Russian; a package it has no name for keeps the engine's. The English
+ * name stays in the description, so a search finds it either way.
+ */
+private object Russian {
+    @Volatile private var table: Pair<Map<String, String>, Map<String, String>>? = null
+
+    private fun table(context: android.content.Context) = table ?: run {
+        val json = runCatching {
+            org.json.JSONObject(context.assets.open("effects-ru.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
+        }.getOrNull()
+        fun map(key: String) = json?.optJSONObject(key)?.let { o -> o.keys().asSequence().associateWith { o.getString(it) } }.orEmpty()
+        (map("names") to map("categories")).also { table = it }
+    }
+
+    fun names(context: android.content.Context, packages: List<PackageInfo>): List<PackageInfo> {
+        if (java.util.Locale.getDefault().language != "ru") return packages
+        val (names, categories) = table(context)
+        return packages.map { pkg ->
+            val name = names[pkg.id] ?: return@map pkg.copy(category = categories[pkg.category] ?: pkg.category)
+            pkg.copy(name = name, category = categories[pkg.category] ?: pkg.category, description = "${pkg.name}. ${pkg.description}")
         }
     }
 }

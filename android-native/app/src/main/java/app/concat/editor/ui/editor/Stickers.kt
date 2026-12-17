@@ -21,6 +21,12 @@ import app.concat.editor.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.unit.sp
+import app.concat.editor.ui.components.ConcatIcon
+import app.concat.editor.ui.icons.ConcatIcons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -74,57 +80,157 @@ private val LOOKS = mapOf(
 fun stickerName(context: Context, card: ShapeCard): String = LOOKS[card.id]?.label?.let(context::getString) ?: card.id
 
 /**
- * The Stickers page: a row of shelves - the engine's figures
- * (`shapes.list`) first, then the picture stickers the APK carries
- * ([Library.stickers]) - over a grid of the shelf's stickers. A figure is
- * laid at the playhead as a shape clip; a picture as an image on a new lane
- * on top, a third of the frame wide. Either way it is selected.
+ * The Stickers page: a search over every sticker's Russian and English
+ * words, then a row of shelves - favourites (kept with a long press), the
+ * moving Noto emoji ([Library.animated]), the engine's figures
+ * (`shapes.list`) and the still picture stickers ([Library.stickers]) -
+ * over a grid of the shelf's stickers. A figure is laid at the playhead as
+ * a shape clip; a picture as an image, a moving one as its GIF, on a new
+ * lane on top, a third of the frame wide. Either way it is selected.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun StickersPanel(
     cards: List<ShapeCard>,
     onPick: (ShapeCard) -> Unit,
     onPickPicture: (Library.Sticker) -> Unit,
+    onPickAnimated: (Library.Animated) -> Unit,
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
     val shelves = remember { Library.stickers(context) }
-    var shelf by rememberSaveable { mutableStateOf(if (shelves.isNotEmpty()) shelves.first().id else SHAPES) }
+    val moving = remember { Library.animated(context) }
+    var favourites by remember { mutableStateOf(Library.favourites(context)) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var shelf by rememberSaveable { mutableStateOf(moving.firstOrNull()?.let { "a:${it.id}" } ?: SHAPES) }
+    val toggle = { key: String -> favourites = Library.toggleFavourite(context, key) }
     ToolPanel(stringResource(R.string.mediaPane_stickers), onClose = onClose, onConfirm = onClose, scroll = false) {
-        val names = listOf(SHAPES) + shelves.map { it.id }
-        val shapesName = stringResource(R.string.phoneStickers_shapes)
-        ChoiceChips(names, shelf, { id -> if (id == SHAPES) shapesName else shelves.first { it.id == id }.name }) { shelf = it }
-        val grid = Modifier.fillMaxWidth().height(232.dp).padding(top = Spacing.xs)
-        if (shelf == SHAPES) {
-            if (cards.isEmpty()) {
-                PanelLabel(stringResource(R.string.phoneStickers_none))
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.xs),
+            singleLine = true,
+            textStyle = ConcatType.body,
+            leadingIcon = { ConcatIcon(ConcatIcons.Search, tint = ConcatColors.fgMuted, size = 18.dp) },
+            placeholder = { Text(stringResource(R.string.phoneStickers_search), style = ConcatType.body) },
+        )
+        val grid = Modifier.fillMaxWidth().height(300.dp).padding(top = Spacing.xs)
+        val cell = GridCells.Adaptive(56.dp)
+        val gap = Arrangement.spacedBy(Spacing.xs)
+        if (query.isNotBlank()) {
+            val (found, still) = remember(query) { Library.search(context, query) }
+            if (found.isEmpty() && still.isEmpty()) {
+                PanelLabel(stringResource(R.string.phoneCatalogue_nothingMatches))
                 return@ToolPanel
             }
-            LazyVerticalGrid(GridCells.Adaptive(64.dp), grid, horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                items(cards, key = { it.id }) { card -> StickerCard(card) { onPick(card) } }
+            LazyVerticalGrid(cell, grid, horizontalArrangement = gap, verticalArrangement = gap) {
+                items(found, key = { "a:${it.id}" }) { AnimatedTile(it, "a:${it.id}" in favourites, { onPickAnimated(it) }) { toggle("a:${it.id}") } }
+                items(still, key = { "s:${it.asset}" }) { PictureSticker(it, "s:${it.asset}" in favourites, { onPickPicture(it) }) { toggle("s:${it.asset}") } }
             }
-        } else {
-            val items = shelves.firstOrNull { it.id == shelf }?.items.orEmpty()
-            LazyVerticalGrid(GridCells.Adaptive(56.dp), grid, horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                items(items, key = { it.asset }) { sticker -> PictureSticker(sticker) { onPickPicture(sticker) } }
+            return@ToolPanel
+        }
+        val names = buildList {
+            if (favourites.isNotEmpty()) add(FAVOURITES)
+            moving.forEach { add("a:${it.id}") }
+            add(SHAPES)
+            shelves.forEach { add("s:${it.id}") }
+        }
+        if (shelf !in names) shelf = names.first()
+        val shapesName = stringResource(R.string.phoneStickers_shapes)
+        val favouritesName = stringResource(R.string.phoneStickers_favourites)
+        ChoiceChips(names, shelf, { id ->
+            when {
+                id == SHAPES -> shapesName
+                id == FAVOURITES -> "\u2605 $favouritesName"
+                id.startsWith("a:") -> "GIF \u00b7 " + moving.first { "a:${it.id}" == id }.name
+                else -> shelves.first { "s:${it.id}" == id }.name
+            }
+        }) { shelf = it }
+        Text(
+            stringResource(R.string.phoneStickers_hint),
+            style = ConcatType.caption,
+            color = ConcatColors.fgDim,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = Spacing.xs),
+        )
+        when {
+            shelf == SHAPES -> {
+                if (cards.isEmpty()) {
+                    PanelLabel(stringResource(R.string.phoneStickers_none))
+                    return@ToolPanel
+                }
+                LazyVerticalGrid(GridCells.Adaptive(64.dp), grid, horizontalArrangement = gap, verticalArrangement = gap) {
+                    items(cards, key = { it.id }) { card -> StickerCard(card) { onPick(card) } }
+                }
+            }
+            shelf == FAVOURITES -> {
+                val allMoving = moving.flatMap { it.items }.filter { "a:${it.id}" in favourites }
+                val allStill = shelves.flatMap { it.items }.filter { "s:${it.asset}" in favourites }
+                LazyVerticalGrid(cell, grid, horizontalArrangement = gap, verticalArrangement = gap) {
+                    items(allMoving, key = { "a:${it.id}" }) { AnimatedTile(it, true, { onPickAnimated(it) }) { toggle("a:${it.id}") } }
+                    items(allStill, key = { "s:${it.asset}" }) { PictureSticker(it, true, { onPickPicture(it) }) { toggle("s:${it.asset}") } }
+                }
+            }
+            shelf.startsWith("a:") -> {
+                val items = moving.firstOrNull { "a:${it.id}" == shelf }?.items.orEmpty()
+                LazyVerticalGrid(cell, grid, horizontalArrangement = gap, verticalArrangement = gap) {
+                    items(items, key = { it.id }) { AnimatedTile(it, "a:${it.id}" in favourites, { onPickAnimated(it) }) { toggle("a:${it.id}") } }
+                }
+            }
+            else -> {
+                val items = shelves.firstOrNull { "s:${it.id}" == shelf }?.items.orEmpty()
+                LazyVerticalGrid(cell, grid, horizontalArrangement = gap, verticalArrangement = gap) {
+                    items(items, key = { it.asset }) { PictureSticker(it, "s:${it.asset}" in favourites, { onPickPicture(it) }) { toggle("s:${it.asset}") } }
+                }
             }
         }
     }
 }
 
 private const val SHAPES = "shapes"
+private const val FAVOURITES = "favourites"
 
+/** A sticker's square: its picture, a star when kept, a tap to add and a long press to keep. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun PictureSticker(sticker: Library.Sticker, onClick: () -> Unit) {
-    val picture = rememberStickerThumb(sticker.asset)
+private fun StickerTile(
+    picture: androidx.compose.ui.graphics.ImageBitmap?,
+    label: String,
+    favourite: Boolean,
+    moving: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+) {
     Box(
         Modifier.size(56.dp).clip(RoundedCornerShape(Radii.md)).background(ConcatColors.raised)
-            .clickable(onClickLabel = stringResource(R.string.phoneStickers_add, sticker.char), onClick = onClick)
-            .padding(6.dp),
+            .combinedClickable(onClickLabel = stringResource(R.string.phoneStickers_add, label), onClick = onClick, onLongClick = onLongClick),
         contentAlignment = Alignment.Center,
     ) {
-        if (picture != null) Image(picture, contentDescription = sticker.char, modifier = Modifier.fillMaxSize())
+        if (picture != null) Image(picture, contentDescription = label, modifier = Modifier.fillMaxSize().padding(6.dp))
+        if (moving) {
+            Text(
+                "GIF",
+                style = ConcatType.caption.copy(fontSize = 8.sp),
+                color = ConcatColors.onAccent,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(2.dp)
+                    .clip(RoundedCornerShape(3.dp)).background(ConcatColors.accent).padding(horizontal = 3.dp),
+            )
+        }
+        if (favourite) {
+            Text("\u2605", style = ConcatType.caption, color = ConcatColors.accent, modifier = Modifier.align(Alignment.TopEnd).padding(2.dp))
+        }
     }
+}
+
+@Composable
+private fun AnimatedTile(sticker: Library.Animated, favourite: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
+    StickerTile(rememberStickerThumb(sticker.thumb), sticker.name.ifBlank { sticker.char }, favourite, true, onClick, onLongClick)
+}
+
+@Composable
+private fun PictureSticker(sticker: Library.Sticker, favourite: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
+    StickerTile(rememberStickerThumb(sticker.asset), sticker.name.ifBlank { sticker.char }, favourite, false, onClick, onLongClick)
 }
 
 @Composable

@@ -136,10 +136,27 @@ fun VolumePanel(clip: Clip, onApply: (Double) -> Unit, onMute: () -> Unit, onClo
 
 /** How see-through a picture or title is. */
 @Composable
-fun OpacityPanel(clip: Clip, onApply: (Double) -> Unit, onClose: () -> Unit) {
+fun OpacityPanel(clip: Clip, onApply: (Double) -> Unit, onBlend: (String) -> Unit, onClose: () -> Unit) {
     var value by remember(clip.id) { mutableFloatStateOf(clip.opacity.toFloat()) }
+    // The engine's view carries no blend back, so the panel shows the last one picked here.
+    var blend by remember(clip.id) { mutableStateOf("normal") }
+    val names = mapOf(
+        "normal" to R.string.clipInspector_normal,
+        "multiply" to R.string.clipInspector_multiply,
+        "screen" to R.string.clipInspector_screen,
+        "add" to R.string.clipInspector_add,
+        "lighten" to R.string.clipInspector_lighten,
+        "darken" to R.string.clipInspector_darken,
+    )
     ToolPanel(stringResource(R.string.common_opacity), onClose = onClose, onConfirm = onClose) {
         ValueSlider(stringResource(R.string.common_opacity), value, 0f..1f, { "${(it * 100).toInt()}%" }, onChange = { value = it }, onDone = { onApply(value.toDouble()) })
+        PanelLabel(stringResource(R.string.clipInspector_blend), Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs))
+        Box(Modifier.padding(horizontal = Spacing.lg)) {
+            ChoiceChips(names.keys.toList(), blend, { stringResource(names.getValue(it)) }) {
+                blend = it
+                onBlend(it)
+            }
+        }
     }
 }
 

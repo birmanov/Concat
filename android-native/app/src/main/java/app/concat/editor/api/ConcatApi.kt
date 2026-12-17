@@ -348,6 +348,9 @@ object Commands {
 
     fun updateClip(clipId: String, patch: JSONObject) = op("updateClip").put("clipId", clipId).put("patch", patch)
 
+    /** The clip's sound on a lane of its own beneath it: concat-doc's `DetachAudio`. */
+    fun detachAudio(clipId: String) = op("detachAudio").put("clipId", clipId)
+
     /**
      * The picture's placement: concat-doc's `SetClipTransform` (the
      * transform is not in `ClipPatch`). Scale over the fitted size,

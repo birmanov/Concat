@@ -117,6 +117,9 @@ private enum class Panel { Speed, Volume, Opacity, Fade, Crop, Mask, Animation, 
 /** The panels that belong to the selected clip, closed when it is let go. */
 private val CLIP_PANELS = setOf(Panel.Speed, Panel.Volume, Panel.Opacity, Panel.Fade, Panel.Crop, Panel.Mask, Panel.Animation, Panel.TextEdit, Panel.Effects, Panel.Filters)
 
+/** The panels with a grid to browse: the preview steps back to give them room, as it does for the keyboard. */
+private val TALL_PANELS = setOf(Panel.Stickers, Panel.Sounds)
+
 /** One tool of the bottom toolbar. */
 private class Tool(val icon: ImageVector, val label: String, val enabled: Boolean = true, val active: Boolean = false, val onClick: () -> Unit)
 
@@ -259,7 +262,7 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
         val steady = total + keyboard
         val previewHeight: Dp = when {
             fullscreen -> total - Dimens.topBar - Dimens.transport
-            imeVisible -> steady * Dimens.PREVIEW_SHARE_TYPING
+            imeVisible || panel in TALL_PANELS -> steady * Dimens.PREVIEW_SHARE_TYPING
             else -> steady * Dimens.PREVIEW_SHARE
         }
         Column(Modifier.fillMaxSize()) {
@@ -374,7 +377,7 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
                             when (shownPanel) {
                                 Panel.Speed -> selected?.let { SpeedPanel(it, model::setSpeed, close) }
                                 Panel.Volume -> selected?.let { VolumePanel(it, model::setVolume, model::toggleMute, close) }
-                                Panel.Opacity -> selected?.let { OpacityPanel(it, model::setOpacity, close) }
+                                Panel.Opacity -> selected?.let { OpacityPanel(it, model::setOpacity, model::setBlend, close) }
                                 Panel.Fade -> selected?.let { FadePanel(it, model::setFades, close) }
                                 Panel.Crop -> selected?.let { CropPanel(it, { patch -> model.setLook(R.string.clipInspector_crop, patch) }, close) }
                                 Panel.Mask -> selected?.let { MaskPanel(it, { patch -> model.setLook(R.string.mask_title, patch) }, close) }
@@ -410,7 +413,7 @@ fun EditorScreen(path: String, session: Int, onClosed: () -> Unit, startTool: St
                                     onReset = model::resetCover,
                                     onClose = close,
                                 )
-                                Panel.Stickers -> StickersPanel(ui.stickers, { card -> model.addSticker(card, stickerName(application, card)) }, model::addPictureSticker, close)
+                                Panel.Stickers -> StickersPanel(ui.stickers, { card -> model.addSticker(card, stickerName(application, card)) }, model::addPictureSticker, model::addAnimatedSticker, close)
                                 Panel.Sounds -> SoundsPanel(model::addLibrarySound, close)
                                 Panel.Captions -> CaptionsSheet(captions, model, preferClip = selected?.id, onDismiss = close)
                                 Panel.Speech -> SpeechSheet(speech, model, onDismiss = close)
@@ -683,6 +686,7 @@ private fun toolsFor(selected: Clip?, menu: Menu, mainTrackId: String?, panel: P
             )
         }
     }
+    val context = androidx.compose.ui.platform.LocalContext.current
     val back = Tool(ConcatIcons.ChevronLeft, "", onClick = a.deselect)
     if (selected.kind == ClipKind.Transition) {
         return listOf(
@@ -714,6 +718,11 @@ private fun toolsFor(selected: Clip?, menu: Menu, mainTrackId: String?, panel: P
         if (picture) add(Tool(ConcatIcons.Frame, stringResource(R.string.clipInspector_crop), active = panel == Panel.Crop, onClick = open(Panel.Crop)))
         if (picture) add(Tool(ConcatIcons.MaskCircle, stringResource(R.string.mask_title), active = panel == Panel.Mask, onClick = open(Panel.Mask)))
         if (picture) add(Tool(ConcatIcons.Pause, stringResource(R.string.timelinePane_freeze), onClick = m::freeze))
+        if (picture) add(Tool(ConcatIcons.Pipette, stringResource(R.string.clipInspector_chromaKey)) {
+            m.applyPackage("effect", "concat.chroma-key", context.getString(R.string.clipInspector_chromaKey))
+            open(Panel.Effects)()
+        })
+        if (selected.kind == ClipKind.Video) add(Tool(ConcatIcons.Waveform, stringResource(R.string.studio_detachAudio), onClick = m::detachAudio))
         if (selected.kind == ClipKind.Video || selected.kind == ClipKind.Audio) {
             val running = a.reversing
             when {

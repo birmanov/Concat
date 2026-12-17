@@ -75,6 +75,9 @@ data class EditorUi(
 /** A picture sticker's width over the frame's fitted width, as it lands. */
 private const val STICKER_SCALE = 0.34
 
+/** How long a moving sticker plays, in copies of its GIF laid back to back. */
+private const val STICKER_SECONDS = 3.0
+
 class EditorViewModel(application: Application, val path: String) : AndroidViewModel(application) {
     private val app = application.concat
     private val api = app.api
@@ -520,6 +523,18 @@ class EditorViewModel(application: Application, val path: String) : AndroidViewM
         change(t(R.string.common_opacity)) { apply(Commands.updateClip(clip.id, JSONObject().put("opacity", opacity.coerceIn(0.0, 1.0)))) }
     }
 
+    /** How the clip mixes with what lies under it: normal, multiply, screen, add, lighten or darken. */
+    fun setBlend(mode: String) {
+        val clip = selectedClip() ?: return
+        change(t(R.string.clipInspector_blend)) { apply(Commands.updateClip(clip.id, JSONObject().put("blend", mode))) }
+    }
+
+    /** The selected clip's sound, moved to a lane of its own under it, as CapCut's "Extract audio". */
+    fun detachAudio() {
+        val clip = selectedClip() ?: return
+        change(t(R.string.studio_detachAudio)) { apply(Commands.detachAudio(clip.id)) }
+    }
+
     fun setFades(fadeIn: Double, fadeOut: Double) {
         val clip = selectedClip() ?: return
         change(t(R.string.motion_fade)) { apply(Commands.updateClip(clip.id, JSONObject().put("fadeIn", fadeIn).put("fadeOut", fadeOut))) }
@@ -700,6 +715,37 @@ class EditorViewModel(application: Application, val path: String) : AndroidViewM
             val clip = placed.createdId ?: return@change placed
             _ui.update { it.copy(selected = clip) }
             apply(Commands.setClipTransform(clip, STICKER_SCALE, 0.0, 0.0, 0.0))
+        }
+    }
+
+    /**
+     * A moving sticker: its GIF fetched once from Google's font CDN, laid
+     * on a new lane on top at the playhead and played again back to back
+     * until it has run [STICKER_SECONDS], as a sticker keeps moving; the
+     * first copy selected. Offline, the change fails with its message.
+     */
+    fun addAnimatedSticker(sticker: Library.Animated) {
+        change(t(R.string.phoneEditor_sticker)) {
+            val file = Library.download(app.mediaDir, sticker)
+            val after = api.import(path, file.absolutePath)
+            val id = after.createdId ?: after.media.firstOrNull { it.path == file.absolutePath }?.id ?: return@change after
+            val lane = apply(Commands.addTrack(bottom = false))
+            val trackId = lane.createdId ?: lane.tracks.last().id
+            val start = _ui.value.position
+            var placed = apply(Commands.addClip(id, trackId, start, ripple = false))
+            val first = placed.createdId ?: return@change placed
+            apply(Commands.setClipTransform(first, STICKER_SCALE, 0.0, 0.0, 0.0))
+            var end = placed.clip(first)?.end ?: return@change placed
+            var copies = 1
+            while (end - start < STICKER_SECONDS && copies < 8) {
+                placed = apply(Commands.addClip(id, trackId, end, ripple = false))
+                val next = placed.createdId ?: break
+                placed = apply(Commands.setClipTransform(next, STICKER_SCALE, 0.0, 0.0, 0.0))
+                end = placed.clip(next)?.end ?: break
+                copies++
+            }
+            _ui.update { it.copy(selected = first) }
+            placed
         }
     }
 
